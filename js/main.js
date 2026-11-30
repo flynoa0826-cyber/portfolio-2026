@@ -89,7 +89,7 @@
       return null;
     }
 
-    /* 조명에서 먼 글자는 뿌옇게, 가까운 글자는 선명하게 (마우스가 있는 기기에서만) */
+    /* 조명에서 먼 글자는 뿌옇게, 가까운 글자는 선명하게. 그림자는 조명 반대쪽으로 생깁니다 (마우스가 있는 기기에서만) */
     var blurEls = (!reduceMotion && finePointer) ? Array.prototype.slice.call(wrap.parentNode.querySelectorAll('[data-blur]')) : [];
     var state = { time: seed, last: 0, raf: 0, visible: false, mx: 0, my: 0, tx: 0, ty: 0, pointer: false };
 
@@ -134,7 +134,13 @@
           var dy = Math.max(rc.top - ly, 0, ly - rc.bottom);
           var d = Math.sqrt(dx * dx + dy * dy);
           var bl = focused ? 0 : Math.min(7, Math.max(0, (d - 88) / 34));
-          var val = bl < 0.15 ? 'none' : 'blur(' + bl.toFixed(1) + 'px)';
+          /* 조명 반대쪽으로 드리워지는 그림자: 조명에서 멀수록 길고 부드럽게 */
+          var vx = (rc.left + rc.right) / 2 - lx;
+          var vy = (rc.top + rc.bottom) / 2 - ly;
+          var vd = Math.sqrt(vx * vx + vy * vy) || 1;
+          var len = Math.min(22, vd * 0.045);
+          var sh = 'drop-shadow(' + (vx / vd * len).toFixed(1) + 'px ' + (vy / vd * len).toFixed(1) + 'px ' + (3 + len * 0.5).toFixed(1) + 'px rgba(0,0,0,0.6))';
+          var val = (bl < 0.15 ? '' : 'blur(' + bl.toFixed(1) + 'px) ') + sh;
           if (blurEls[bi].__bl !== val) { blurEls[bi].__bl = val; blurEls[bi].style.filter = val; blurEls[bi].style.webkitFilter = val; }
         }
       }

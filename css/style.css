@@ -54,6 +54,18 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--point); outline
 .nav a { padding: 8px 0; transition: color 0.2s ease; }
 .nav a:hover { color: var(--text); }
 
+/* 블러 효과 켜기/끄기 스위치 (상단 메뉴, Works 왼쪽) */
+.nav { align-items: center; }
+.blur-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 6px 0; margin: 0; border: 0; background: none; color: var(--text-sub); font: inherit; font-size: 15px; line-height: 1; cursor: pointer; transition: color 0.2s ease; }
+.blur-toggle:hover { color: var(--text); }
+.blur-toggle__track { position: relative; width: 36px; height: 20px; border-radius: 20px; background: #3a3a3a; transition: background-color 0.2s ease; }
+.blur-toggle__track i { position: absolute; left: 3px; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: transform 0.2s ease, background-color 0.2s ease; }
+.blur-toggle[aria-checked="true"] { color: var(--text); }
+.blur-toggle[aria-checked="true"] .blur-toggle__track { background: var(--point); }
+.blur-toggle[aria-checked="true"] .blur-toggle__track i { transform: translateX(16px); background: #000; }
+/* 스위치를 끄면 스크롤 초점 연출도 꺼집니다 (상단·하단 커서 블러는 JS에서 끕니다). */
+.no-blur .reveal { -webkit-filter: none; filter: none; opacity: 1; }
+
 /* ---------- Buttons ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center;

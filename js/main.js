@@ -124,8 +124,8 @@
       }
       state.mx += (state.tx - state.mx) * 0.09;
       state.my += (state.ty - state.my) * 0.09;
-      if (blurEls.length && !wideFine.matches) {
-        /* 좁은 화면(모바일 배치)에서는 블러·그림자 없이 항상 선명하게 */
+      if (blurEls.length && (!wideFine.matches || document.documentElement.classList.contains('no-blur'))) {
+        /* 좁은 화면(모바일 배치)이거나 블러 스위치를 끈 경우에는 블러·그림자 없이 항상 선명하게 */
         for (var ci = 0; ci < blurEls.length; ci++) {
           if (blurEls[ci].__bl !== 'none') { blurEls[ci].__bl = 'none'; blurEls[ci].style.filter = 'none'; blurEls[ci].style.webkitFilter = 'none'; }
         }
@@ -349,4 +349,25 @@
   }, { threshold: 0 });
 
   all.forEach(function (el) { enter.observe(el); leave.observe(el); });
+})();
+
+/* 블러 효과 스위치: 상단 메뉴의 스위치로 블러 연출(상단·하단 커서 블러와 그림자, 스크롤 초점 연출)을 켜고 끕니다.
+   선택은 이 브라우저에 기억됩니다. */
+(function () {
+  'use strict';
+  var btn = document.getElementById('blurToggle');
+  if (!btn) { return; }
+  var KEY = 'portfolio-blur';
+  function apply(on) {
+    document.documentElement.classList.toggle('no-blur', !on);
+    btn.setAttribute('aria-checked', on ? 'true' : 'false');
+  }
+  var saved = null;
+  try { saved = window.localStorage.getItem(KEY); } catch (e) { saved = null; }
+  apply(saved !== 'off');
+  btn.addEventListener('click', function () {
+    var on = btn.getAttribute('aria-checked') !== 'true';
+    apply(on);
+    try { window.localStorage.setItem(KEY, on ? 'on' : 'off'); } catch (e) { /* 저장이 막힌 환경에서는 이번 방문에만 적용 */ }
+  });
 })();

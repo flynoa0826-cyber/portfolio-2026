@@ -1,5 +1,6 @@
 /* 홀로그램 배경 (WebGL). 검은 액체 금속 표면에 무지갯빛 막이 도는 형태이며,
-   마우스 위치가 조명 방향이 되어 반사광과 색이 따라 움직입니다.
+   마우스 위치에 전구보다 조금 큰 조명이 놓여 그 주변만 밝아지고, 반사광과 색이 따라 움직입니다.
+   마우스가 없을 때(모바일 등)는 조명이 천천히 스스로 움직입니다.
    히어로와 하단 연락 영역에서 같은 셰이더를 씁니다. */
 (function () {
   'use strict';
@@ -20,7 +21,8 @@
     ' float e=.012;',
     ' float h0=hm(p,tt);float hx=hm(p+vec2(e,0.),tt);float hy=hm(p+vec2(0.,e),tt);',
     ' vec3 nn=normalize(vec3(-(hx-h0)/e*.55,-(hy-h0)/e*.55,1.));',
-    ' vec3 l=normalize(vec3(m.x*1.4+.2,m.y*1.4+.35,.75));',
+    ' vec3 lv=vec3(m-uv,.26);float d2=dot(lv.xy,lv.xy);vec3 l=normalize(lv);',
+    ' float att=exp(-d2*7.);',
     ' vec3 hv=normalize(l+vec3(0.,0.,1.));',
     ' float dif=max(dot(nn,l),0.);',
     ' float spec=pow(max(dot(nn,hv),0.),48.);',
@@ -28,7 +30,8 @@
     ' float ph=dot(nn.xy,vec2(1.2,.8))*1.4+h0*1.5+tt*.5;',
     ' vec3 ir=.5+.5*cos(6.2831*(ph+vec3(0.,.33,.67)));',
     ' float vg=mix(.6,1.,smoothstep(1.45,.15,length(uv*vec2(.62,1.))));',
-    ' vec3 col=(vec3(.015,.015,.03)+ir*pow(slope,.9)*2.4*(.25+.75*dif)+vec3(1.)*spec*.9)*vg;',
+    ' vec3 col=(vec3(.015,.015,.03)+ir*pow(slope,.9)*2.4*(.14+1.15*att*(.3+.7*dif))+vec3(1.)*spec*att*1.1)*vg;',
+    ' col+=vec3(1.,.97,.9)*exp(-d2*42.)*.08;',
     ' col+=(hash(gl_FragCoord.xy+fract(t)*91.)-.5)*.045;',
     ' gl_FragColor=vec4(clamp(col,0.,1.),1.);',
     '}'
@@ -78,7 +81,7 @@
       return null;
     }
 
-    var state = { time: seed, last: 0, raf: 0, visible: false, mx: 0, my: 0, tx: 0, ty: 0 };
+    var state = { time: seed, last: 0, raf: 0, visible: false, mx: 0, my: 0, tx: 0, ty: 0, pointer: false };
 
     function resize() {
       var dpr = Math.min(window.devicePixelRatio || 1, smallScreen ? 1 : 1.5);
@@ -104,8 +107,12 @@
       var dt = state.last ? Math.min((now - state.last) / 1000, 0.1) : 0;
       state.last = now;
       state.time += dt;
-      state.mx += (state.tx - state.mx) * 0.06;
-      state.my += (state.ty - state.my) * 0.06;
+      if (!state.pointer) {
+        state.tx = 0.5 * Math.sin(state.time * 0.3);
+        state.ty = 0.16 * Math.cos(state.time * 0.23);
+      }
+      state.mx += (state.tx - state.mx) * 0.09;
+      state.my += (state.ty - state.my) * 0.09;
       draw();
       state.raf = window.requestAnimationFrame(frame);
     }
@@ -141,11 +148,12 @@
     function point(clientX, clientY) {
       var rc = canvas.getBoundingClientRect();
       if (!rc.height) { return; }
+      state.pointer = true;
       state.tx = Math.max(-1.2, Math.min(1.2, (clientX - rc.left - rc.width / 2) / rc.height));
       state.ty = Math.max(-0.5, Math.min(0.5, -(clientY - rc.top - rc.height / 2) / rc.height));
     }
 
-    function rest() { state.tx = 0; state.ty = 0; }
+    function rest() { state.pointer = false; }
 
     return { start: start, stop: stop, draw: draw, state: state, point: point, rest: rest };
   }

@@ -1,4 +1,4 @@
-/* 홀로그램 배경 (WebGL). 밝은 홀로그램 포일(청록·핑크·연보라·노랑)이 비단처럼 접혀 흐르는 형태이며,
+/* 홀로그램 배경 (WebGL). 어두운 바탕에 홀로그램 포일(청록·핑크·연보라·노랑)이 비단처럼 접혀 흐르는 형태이며,
    마우스 위치에 전구보다 조금 큰 조명이 놓여 그 주변만 밝아지고, 반사광과 색이 따라 움직입니다.
    마우스가 없을 때(모바일 등)는 조명이 천천히 스스로 움직입니다.
    히어로와 하단 연락 영역에서 같은 셰이더를 씁니다. */
@@ -34,10 +34,10 @@
     ' float ph=h0*1.75+dot(nn.xy,vec2(.9,.7))*.8+tt*.4+att*.1;',
     ' vec3 col=foil(ph);',
     ' col=mix(col,vec3(1.),.10);',
-    ' col*=(.74+.34*dg)*(.94+.22*att*dif);',
+    ' col*=(.74+.34*dg)*(.10+1.0*att*(.55+.45*dif));',
     ' float crease=pow(1.-abs(sin(h0*10.+tt)),14.);',
-    ' col+=foil(ph+.25)*crease*.30;',
-    ' col+=vec3(1.)*pow(dg,18.)*.22+vec3(1.)*spec*att*1.2;',
+    ' col+=foil(ph+.25)*crease*(.05+.30*att);',
+    ' col+=vec3(1.)*pow(dg,18.)*(.02+.22*att)+vec3(1.)*spec*att*1.1;',
     ' col+=vec3(1.,.98,.94)*exp(-d2*29.2)*.04;',
     ' col+=(hash(gl_FragCoord.xy+fract(t)*91.)-.5)*.045;',
     ' gl_FragColor=vec4(clamp(col,0.,1.),1.);',
@@ -210,7 +210,7 @@
   });
 })();
 
-/* 작업물 카드 입체 반응: 마우스가 올라간 카드가 커서 쪽으로 기울고, 썸네일이 살짝 따라 움직입니다.
+/* 작업물 카드 입체 반응: 마우스가 올라간 카드가 커서 쪽으로 살짝 기웁니다.
    마우스가 있는 기기에서만 동작합니다. */
 (function () {
   'use strict';
@@ -221,7 +221,7 @@
   Array.prototype.forEach.call(cards, function (card) {
     function reset() {
       card.classList.remove('is-tilting');
-      ['--rx', '--ry', '--px', '--py', '--ps', '--glx'].forEach(function (k) { card.style.removeProperty(k); });
+      ['--rx', '--ry'].forEach(function (k) { card.style.removeProperty(k); });
     }
     card.addEventListener('pointermove', function (e) {
       if (e.pointerType && e.pointerType !== 'mouse') { return; }
@@ -233,10 +233,6 @@
       card.classList.add('is-tilting');
       card.style.setProperty('--ry', (x * 4.5 * k).toFixed(2) + 'deg');
       card.style.setProperty('--rx', (-y * 3.5 * k).toFixed(2) + 'deg');
-      card.style.setProperty('--px', (-x * 14).toFixed(1) + 'px');
-      card.style.setProperty('--py', (-y * 10).toFixed(1) + 'px');
-      card.style.setProperty('--ps', '1.05');
-      card.style.setProperty('--glx', (-146 - (x + 0.5) * 468).toFixed(0) + 'px');
     });
     card.addEventListener('pointerleave', reset);
     card.addEventListener('pointercancel', reset);

@@ -26,7 +26,7 @@
     ' vec2 gr=vec2(gp.x*.8*.75-gp.y*.6*2.1,gp.x*.6*.75+gp.y*.8*2.1);',
     ' vec3 nn=normalize(vec3(-gr*.5,1.));',
     ' vec3 lv=vec3(m-uv,.3);float d2=dot(lv.xy,lv.xy);vec3 l=normalize(lv);',
-    ' float att=exp(-d2*4.86);',
+    ' float att=exp(-d2*7.59);',
     ' vec3 hv=normalize(l+vec3(0.,0.,1.));',
     ' float dif=max(dot(nn,l),0.);',
     ' float spec=pow(max(dot(nn,hv),0.),60.);',
@@ -38,7 +38,7 @@
     ' float crease=pow(1.-abs(sin(h0*10.+tt)),14.);',
     ' col+=foil(ph+.25)*crease*(.05+.30*att);',
     ' col+=vec3(1.)*pow(dg,18.)*(.02+.22*att)+vec3(1.)*spec*att*1.1;',
-    ' col+=vec3(1.,.98,.94)*exp(-d2*29.2)*.04;',
+    ' col+=vec3(1.,.98,.94)*exp(-d2*45.6)*.04;',
     ' col+=(hash(gl_FragCoord.xy+fract(t)*91.)-.5)*.045;',
     ' gl_FragColor=vec4(clamp(col,0.,1.),1.);',
     '}'
@@ -133,7 +133,7 @@
           var dx = Math.max(rc.left - lx, 0, lx - rc.right);
           var dy = Math.max(rc.top - ly, 0, ly - rc.bottom);
           var d = Math.sqrt(dx * dx + dy * dy);
-          var bl = focused ? 0 : Math.min(7, Math.max(0, (d - 110) / 42));
+          var bl = focused ? 0 : Math.min(7, Math.max(0, (d - 88) / 34));
           var val = bl < 0.15 ? 'none' : 'blur(' + bl.toFixed(1) + 'px)';
           if (blurEls[bi].__bl !== val) { blurEls[bi].__bl = val; blurEls[bi].style.filter = val; blurEls[bi].style.webkitFilter = val; }
         }

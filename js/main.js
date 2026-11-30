@@ -321,8 +321,9 @@
   });
 })();
 
-/* 스크롤 초점 연출: 가운데 섹션의 제목·카드·표가 화면에 들어올 때 뿌옇다가 초점이 맞듯 선명해지고,
-   한 번 선명해지면 그대로 유지됩니다. (커서 블러는 상단·하단에만 있습니다.) */
+/* 스크롤 초점 연출: 가운데 섹션의 제목·카드·표가 화면에 들어올 때 뿌옇다가 초점이 맞듯 선명해집니다.
+   화면 밖으로 완전히 나가면 다시 뿌옇게 돌아가서, 위로 올라올 때도 같은 연출이 반복됩니다.
+   (커서 블러는 상단·하단에만 있습니다.) */
 (function () {
   'use strict';
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -330,27 +331,22 @@
   var SELECTOR = '.section .tag, .section__title, .section__desc, .stat, .work, .career__row, .now__title, .now__desc, .tool, .meta, .duty, .story, .skill';
   var all = Array.prototype.slice.call(document.querySelectorAll(SELECTOR));
   if (!all.length) { return; }
-  var vh = window.innerHeight || document.documentElement.clientHeight;
 
   all.forEach(function (el) {
-    if (el.getBoundingClientRect().top < vh * 0.9) { return; }
     var idx = Array.prototype.indexOf.call(el.parentNode.children, el);
-    el.style.transitionDelay = ((idx % 4) * 90) + 'ms';
+    el.style.setProperty('--reveal-delay', ((idx % 4) * 90) + 'ms');
     el.classList.add('reveal');
   });
 
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) {
-      if (!en.isIntersecting) { return; }
-      var el = en.target;
-      io.unobserve(el);
-      el.classList.add('is-in');
-      window.setTimeout(function () {
-        el.classList.remove('reveal', 'is-in');
-        el.style.transitionDelay = '';
-      }, 1400);
-    });
-  }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+  /* 들어올 때: 요소가 화면 안쪽으로 조금 들어오면 선명하게 */
+  var enter = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); } });
+  }, { rootMargin: '-6% 0px -10% 0px', threshold: 0.12 });
 
-  all.forEach(function (el) { if (el.classList.contains('reveal')) { io.observe(el); } });
+  /* 나갈 때: 화면 밖으로 완전히 나가면 다시 뿌옇게 */
+  var leave = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (!en.isIntersecting) { en.target.classList.remove('is-in'); } });
+  }, { threshold: 0 });
+
+  all.forEach(function (el) { enter.observe(el); leave.observe(el); });
 })();

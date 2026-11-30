@@ -216,9 +216,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--point); outline
 #skill { padding-bottom: calc(var(--section-y) * 2); background: linear-gradient(0deg, #000 0, rgba(0, 0, 0, 0) 160px); }
 .footer { background: #000; }
 
-/* 스크롤 초점 연출: 화면에 들어오기 전에는 뿌옇고, 들어오면 선명해집니다 (JS가 클래스를 붙였다 뗍니다). */
-.reveal { -webkit-filter: blur(9px); filter: blur(9px); opacity: 0.5; transition: filter 0.8s ease, -webkit-filter 0.8s ease, opacity 0.8s ease; will-change: filter, opacity; }
-.reveal.is-in { -webkit-filter: blur(0); filter: blur(0); opacity: 1; }
+/* 스크롤 초점 연출: 화면 밖에서는 뿌옇고, 화면에 들어오면 선명해집니다 (JS가 is-in 클래스를 붙였다 뗍니다). */
+.reveal { -webkit-filter: blur(9px); filter: blur(9px); opacity: 0.5; transition: filter 0.8s ease, -webkit-filter 0.8s ease, opacity 0.8s ease; }
+.reveal.is-in { -webkit-filter: none; filter: none; opacity: 1; transition-delay: var(--reveal-delay, 0ms); }
+.work.reveal { transition: transform 0.35s ease, filter 0.8s ease, -webkit-filter 0.8s ease, opacity 0.8s ease; }
+.work.reveal.is-tilting { transition: transform 0.08s linear, filter 0.8s ease, -webkit-filter 0.8s ease, opacity 0.8s ease; transition-delay: 0ms; }
 
 /* ---------- Toast ---------- */
 .toast { position: fixed; left: 50%; top: 50%; z-index: 50; transform: translate(-50%, -50%) scale(0.94); padding: 22px 40px; border-radius: 16px; background: #fff; color: #000; font-size: 22px; font-weight: 600; line-height: 1.2; letter-spacing: -0.015em; white-space: nowrap; box-shadow: 0 16px 60px rgba(0, 0, 0, 0.6); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s; }

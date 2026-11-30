@@ -241,3 +241,55 @@
     card.addEventListener('pointercancel', reset);
   });
 })();
+
+/* 작업물 미리보기: 카드에 마우스를 올리면 썸네일 자리에 프로젝트 전체 화면 캡처가 나타나
+   위에서 아래로 천천히 흘러갑니다. 이미지는 처음 올렸을 때 불러옵니다. 마우스가 있는 기기에서만 동작합니다. */
+(function () {
+  'use strict';
+  var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!fine || reduce) { return; }
+  var SPEED = 320;
+  Array.prototype.forEach.call(document.querySelectorAll('.work'), function (card) {
+    var thumb = card.querySelector('.work__thumb');
+    var img = card.querySelector('.work__preview');
+    if (!thumb || !img) { return; }
+    var over = false;
+    var resetTimer = 0;
+
+    function play() {
+      if (!over || !img.naturalHeight) { return; }
+      window.clearTimeout(resetTimer);
+      var dist = Math.max(0, img.offsetHeight - thumb.clientHeight);
+      img.style.transition = 'opacity 0.35s ease';
+      img.style.transform = 'translateY(0)';
+      img.classList.add('is-on');
+      void img.offsetHeight;
+      img.style.transition = 'opacity 0.35s ease, transform ' + (dist / SPEED).toFixed(2) + 's linear 0.25s';
+      img.style.transform = 'translateY(' + (-dist) + 'px)';
+    }
+
+    function stop() {
+      over = false;
+      img.classList.remove('is-on');
+      window.clearTimeout(resetTimer);
+      resetTimer = window.setTimeout(function () {
+        img.style.transition = 'opacity 0.35s ease';
+        img.style.transform = 'translateY(0)';
+      }, 380);
+    }
+
+    card.addEventListener('pointerenter', function (e) {
+      if (e.pointerType && e.pointerType !== 'mouse') { return; }
+      over = true;
+      if (!img.getAttribute('src')) {
+        img.addEventListener('load', play, { once: true });
+        img.setAttribute('src', img.getAttribute('data-src'));
+      } else if (img.complete) {
+        play();
+      }
+    });
+    card.addEventListener('pointerleave', stop);
+    card.addEventListener('pointercancel', stop);
+  });
+})();

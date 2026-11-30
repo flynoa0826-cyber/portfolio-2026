@@ -128,9 +128,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--point); outline
 .works { perspective: 1400px; }
 .work { position: relative; z-index: 1; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0); transition: transform 0.35s ease; }
 .work.is-tilting { z-index: 0; transition: transform 0.08s linear; }
-.work__thumb { overflow: hidden; }
-.work__thumb img { transform: translate(var(--px, 0px), var(--py, 0px)) scale(var(--ps, 1)); transition: transform 0.35s ease; }
-.work.is-tilting .work__thumb img { transition: transform 0.08s linear; }
+.work__thumb { position: relative; overflow: hidden; }
+.work__thumb > img:first-child { transform: translate(var(--px, 0px), var(--py, 0px)) scale(var(--ps, 1)); transition: transform 0.35s ease; }
+.work.is-tilting .work__thumb > img:first-child { transition: transform 0.08s linear; }
+/* 마우스를 올리면 썸네일 자리에 프로젝트 전체 화면이 위에서 아래로 흘러갑니다 (JS가 이동 거리와 시간을 넣습니다). */
+.work__thumb .work__preview { position: absolute; left: 0; top: 0; width: 100%; height: auto; object-fit: fill; opacity: 0; transform: translateY(0); transition: opacity 0.35s ease; will-change: transform; }
+.work__thumb .work__preview.is-on { opacity: 1; }
 
 /* ---------- Career ---------- */
 .career__row { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; }

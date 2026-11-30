@@ -231,8 +231,8 @@
       var y = (e.clientY - rc.top) / rc.height - 0.5;
       var k = Math.min(1, 560 / rc.width);
       card.classList.add('is-tilting');
-      card.style.setProperty('--ry', (x * 9 * k).toFixed(2) + 'deg');
-      card.style.setProperty('--rx', (-y * 7 * k).toFixed(2) + 'deg');
+      card.style.setProperty('--ry', (x * 4.5 * k).toFixed(2) + 'deg');
+      card.style.setProperty('--rx', (-y * 3.5 * k).toFixed(2) + 'deg');
       card.style.setProperty('--px', (-x * 14).toFixed(1) + 'px');
       card.style.setProperty('--py', (-y * 10).toFixed(1) + 'px');
       card.style.setProperty('--ps', '1.05');

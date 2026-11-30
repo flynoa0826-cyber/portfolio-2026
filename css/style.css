@@ -113,7 +113,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--point); outline
 
 /* ---------- Works ---------- */
 .works { display: grid; gap: 16px; }
-.work { display: flex; flex-direction: column; }
+.work { display: flex; }
+.work__inner { position: relative; z-index: 1; flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .work__thumb { aspect-ratio: 5 / 3; background: #111; }
 .work__thumb img { width: 100%; height: 100%; object-fit: cover; }
 .work__body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
@@ -123,22 +124,18 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--point); outline
 .work__btns .btn:first-child { grid-column: 1 / -1; }
 .work__btns .btn { padding: 0 8px; }
 
-/* 작업물 카드: 마우스 위치에 따라 입체적으로 기울어집니다 (JS가 --rx 등 값을 넣습니다). */
+/* 작업물 카드: 마우스 위치에 따라 입체적으로 기울고, 카드 뒤에서 홀로그램 빛이 번져 나옵니다
+   (JS가 --rx 등 값을 넣습니다). 카드 표면에는 홀로그램을 얹지 않습니다. */
 .works { perspective: 1400px; }
-.work { position: relative; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0); transition: transform 0.35s ease, box-shadow 0.35s ease; }
-.work.is-tilting { transition: transform 0.08s linear, box-shadow 0.2s ease; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55); z-index: 1; }
+.work { position: relative; z-index: 1; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0); transition: transform 0.35s ease; }
+.work.is-tilting { z-index: 0; transition: transform 0.08s linear; }
+.work::before { content: ""; position: absolute; inset: -8px; z-index: 0; border-radius: calc(var(--radius-card) + 8px); pointer-events: none; opacity: 0; transition: opacity 0.35s ease;
+  background: conic-gradient(from 20deg at var(--gx, 50%) var(--gy, 50%), #5aebf5, #ff66e6, #b89eff, #fff58f, #5aebf5, #ff66e6, #b89eff, #fff58f, #5aebf5);
+  -webkit-filter: blur(26px); filter: blur(26px); }
+.work.is-tilting::before { opacity: 0.9; }
 .work__thumb { overflow: hidden; }
 .work__thumb img { transform: translate(var(--px, 0px), var(--py, 0px)) scale(var(--ps, 1)); transition: transform 0.35s ease; }
 .work.is-tilting .work__thumb img { transition: transform 0.08s linear; }
-.work::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.3s ease; mix-blend-mode: screen;
-  background:
-    radial-gradient(360px circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0) 60%),
-    linear-gradient(115deg, rgba(90, 235, 245, 0) 22%, rgba(90, 235, 245, 0.8) 34%, rgba(255, 102, 230, 0.8) 44%, rgba(184, 158, 255, 0.8) 53%, rgba(255, 245, 143, 0.8) 62%, rgba(90, 235, 245, 0.8) 71%, rgba(255, 102, 230, 0) 84%);
-  background-size: 100% 100%, 220% 220%;
-  background-position: 0 0, var(--hx, 50%) var(--hy, 50%);
-  -webkit-mask-image: radial-gradient(560px circle at var(--gx, 50%) var(--gy, 50%), #000 0%, rgba(0, 0, 0, 0.3) 55%, transparent 100%);
-  mask-image: radial-gradient(560px circle at var(--gx, 50%) var(--gy, 50%), #000 0%, rgba(0, 0, 0, 0.3) 55%, transparent 100%); }
-.work.is-tilting::after { opacity: 0.9; }
 
 /* ---------- Career ---------- */
 .career__row { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; }
@@ -254,7 +251,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--point); outline
   .stat__label { margin-top: 20px; font-size: 18px; }
   .stat__desc { margin-top: 10px; font-size: 16px; }
 
-  .work--featured { grid-column: 1 / -1; flex-direction: row; align-items: center; }
+  .work--featured { grid-column: 1 / -1; }
+  .work--featured .work__inner { flex-direction: row; align-items: center; }
   .work--featured .work__thumb { width: 60%; flex: none; }
   .work--featured .work__body { padding: 40px; }
   .work--featured .work__name { font-size: 34px; }
@@ -313,5 +311,5 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--point); outline
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .btn, .toast, .work, .work__thumb img { transition: none; }
+  .btn, .toast, .work, .work::before, .work__thumb img { transition: none; }
 }

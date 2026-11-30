@@ -211,7 +211,7 @@
 })();
 
 /* 작업물 카드 입체 반응: 마우스가 올라간 카드가 커서 쪽으로 기울고, 썸네일이 살짝 따라 움직이며,
-   커서 위치에 홀로그램 광택(청록·핑크·연보라·노랑)이 돕니다. 마우스가 있는 기기에서만 동작합니다. */
+   카드 뒤에서 홀로그램 빛(청록·핑크·연보라·노랑)이 번져 나옵니다. 마우스가 있는 기기에서만 동작합니다. */
 (function () {
   'use strict';
   var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;

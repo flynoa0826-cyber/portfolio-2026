@@ -202,9 +202,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--point); outline
 .contact__title { font-size: 22px; font-weight: 800; line-height: 1.32; letter-spacing: -0.015em; }
 .contact__desc { margin-top: 10px; font-size: 15px; color: var(--text-soft); }
 .contact__info { margin-top: 28px; padding-top: 26px; border-top: 1px solid rgba(255, 255, 255, 0.3); }
-.contact__name { font-size: 30px; font-weight: 500; line-height: 1.15; letter-spacing: -0.015em; }
-.contact__role { margin-top: 6px; font-size: 14px; color: #e6e6e6; }
-.contact__list { margin-top: 20px; display: grid; gap: 16px; justify-content: center; }
+.contact__list { display: grid; gap: 18px; justify-content: center; }
 .contact__list dt { font-size: 14px; color: #e6e6e6; }
 .contact__list dd { margin-top: 6px; font-size: 22px; font-weight: 500; line-height: 1.2; letter-spacing: -0.015em; }
 
@@ -237,7 +235,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--point); outline
   .hero__cta { width: auto; }
   .hero__cta .btn { width: auto; }
   .contact__list { grid-auto-flow: column; gap: 0; }
-  .contact__list > div { padding: 0 28px; }
+  .contact__list > div { padding: 0 32px; }
   .contact__list > div + div { border-left: 1px solid rgba(255, 255, 255, 0.3); }
   .footer__inner { flex-direction: row; justify-content: space-between; }
 }
@@ -323,9 +321,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--point); outline
   .contact__title { font-size: 46px; line-height: 1.18; letter-spacing: -0.02em; }
   .contact__desc { margin-top: 16px; font-size: 18px; }
   .contact__info { margin-top: 48px; padding-top: 40px; }
-  .contact__name { font-size: 44px; }
-  .contact__role { font-size: 17px; }
-  .contact__list { margin-top: 28px; }
   .contact__list dd { font-size: 30px; }
 
   .footer__inner { padding-top: 32px; padding-bottom: 32px; }

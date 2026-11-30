@@ -236,7 +236,7 @@
       card.style.setProperty('--px', (-x * 14).toFixed(1) + 'px');
       card.style.setProperty('--py', (-y * 10).toFixed(1) + 'px');
       card.style.setProperty('--ps', '1.05');
-      card.style.setProperty('--glx', (78 - (x + 0.5) * 56).toFixed(1) + '%');
+      card.style.setProperty('--glx', (-146 - (x + 0.5) * 468).toFixed(0) + 'px');
     });
     card.addEventListener('pointerleave', reset);
     card.addEventListener('pointercancel', reset);

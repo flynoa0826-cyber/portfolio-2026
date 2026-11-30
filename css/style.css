@@ -104,7 +104,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--point); outline
 .hero__contact .dot { width: 4px; height: 4px; border-radius: 50%; background: rgba(255, 255, 255, 0.6); }
 .hero__scroll { display: none; }
 
-/* 상단 글자는 조명(커서)에서 멀면 뿌옇고 가까우면 선명해집니다 (JS가 요소별 blur 값을 넣습니다). */
+/* 상단·하단 글자는 조명(커서)에서 멀면 뿌옇고 가까우면 선명해집니다 (JS가 요소별 blur 값을 넣습니다). */
 .hero__line { display: inline-block; }
 [data-blur] { will-change: filter; }
 

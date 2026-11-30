@@ -4,10 +4,10 @@
 
 | 작업물 | 파일명 |
 |---|---|
-| 환경사이버대학 | `eco-univ.png` |
-| 트렌드 스튜디오 | `trend-studio.png` |
-| 들살이 캠핑샵 | `camping.png` |
-| 육커머스 | `yuk-commerce.png` |
-| 떠날셈 | `tteonalsem.png` |
-| 디자인R | `designr.png` |
-| 몇달버틸까 | `dadalla.png` |
+| 환경사이버대학 | `eco-univ.jpg` |
+| 트렌드 스튜디오 | `trend-studio.jpg` |
+| 들살이 캠핑샵 | `camping.jpg` |
+| 육커머스 | `yuk-commerce.jpg` |
+| 떠날셈 | `tteonalsem.jpg` |
+| 디자인R | `designr.jpg` |
+| 몇달버틸까 | `dadalla.jpg` |

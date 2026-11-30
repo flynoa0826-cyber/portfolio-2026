@@ -1,31 +1,34 @@
-/* 홀로그램 물결 배경 (WebGL). 히어로와 하단 연락 카드에서 같은 셰이더를 씁니다. */
+/* 홀로그램 배경 (WebGL). 파스텔 무지개 위에 세로 유리결을 얹고, 마우스 위치에 따라
+   좌우로 기울고 위아래로 원근이 생깁니다. 히어로와 하단 연락 영역에서 같은 셰이더를 씁니다. */
 (function () {
   'use strict';
 
   var VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
   var FS = [
     'precision highp float;',
-    'uniform vec2 r;uniform float t;uniform float sc;',
+    'uniform vec2 r;uniform float t;uniform float sc;uniform vec2 m;uniform float n;',
     'float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453123);}',
     'float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);',
     ' return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}',
-    'float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*noise(p);p=p*2.02+vec2(1.7,9.2);a*=.5;}return s;}',
+    'float sfbm(vec2 p){return noise(p)*.62+noise(p*2.03+vec2(3.1,7.7))*.28+noise(p*4.1+vec2(9.4,1.3))*.10;}',
     'void main(){',
     ' vec2 uv=(gl_FragCoord.xy-.5*r)/r.y;',
-    ' vec2 p=uv/sc;',
     ' float tt=t*.05;',
-    ' vec2 q=vec2(fbm(p*1.1+vec2(0.,tt)),fbm(p*1.1+vec2(5.2,-tt)));',
-    ' vec2 w=vec2(fbm(p*1.3+3.*q+vec2(1.7,9.2)+tt*.7),fbm(p*1.3+3.*q+vec2(8.3,2.8)-tt*.5));',
-    ' float f=fbm(p*1.05+3.4*w);',
-    ' float band=smoothstep(.34,.62,f)*smoothstep(.95,.6,f);',
-    ' float edge=pow(clamp(1.-abs(f-.52)*5.5,0.,1.),3.);',
-    ' float v=band*.42+edge*.5+pow(f,4.)*.6;',
-    ' v*=smoothstep(1.45,.15,length(uv*vec2(.62,1.)));',
-    ' v=pow(clamp(v,0.,1.),1.25);',
-    ' float ph=f*2.2+w.x*.8+uv.x*.3+uv.y*.15+tt*.9;',
+    ' vec2 md=uv-m;float mph=exp(-dot(md,md)*2.6)*.5+m.x*.3+m.y*.18;',
+    ' float tilt=clamp(m.x*.45,-.4,.4);',
+    ' float pk=clamp(m.y*1.5,-.75,.75);',
+    ' float pf=1./(1.-pk*uv.y);',
+    ' float sx=((uv.x-tilt*uv.y)*pf*r.y/r.x+.5)*n;',
+    ' float fx=fract(sx);',
+    ' float xi=(floor(sx)+fx*.3)/n;',
+    ' vec2 pos=vec2((xi-.5)*r.x/r.y,uv.y);',
+    ' vec2 pp=pos/sc*1.9;',
+    ' float g=sfbm(pp+vec2(tt*.6,-tt*.4));',
+    ' float g2=sfbm(pp*.7+vec2(4.,tt*.5));',
+    ' float ph=g*2.3+g2*1.1+pos.x*.2+pos.y*.3+tt*.4+mph;',
     ' vec3 pal=.5+.5*cos(6.2831*(ph+vec3(0.,.33,.67)));',
-    ' vec3 pastel=mix(vec3(1.),pal,.42);',
-    ' gl_FragColor=vec4(clamp(pastel*v*1.4,0.,1.),1.);',
+    ' float sh=1.-.11*smoothstep(.5,1.,fx)+.05*(1.-smoothstep(0.,.25,fx));',
+    ' gl_FragColor=vec4(clamp(mix(vec3(1.),pal,.42)*sh*(1.-.22*pk*uv.y),0.,1.),1.);',
     '}'
   ].join('\n');
 
@@ -50,7 +53,7 @@
       return s;
     }
 
-    var prog, uR, uT, uS;
+    var prog, uR, uT, uS, uM, uN;
     try {
       prog = gl.createProgram();
       gl.attachShader(prog, compile(gl.VERTEX_SHADER, VS));
@@ -67,12 +70,14 @@
       uR = gl.getUniformLocation(prog, 'r');
       uT = gl.getUniformLocation(prog, 't');
       uS = gl.getUniformLocation(prog, 'sc');
+      uM = gl.getUniformLocation(prog, 'm');
+      uN = gl.getUniformLocation(prog, 'n');
     } catch (e) {
       wrap.classList.add('is-fallback');
       return null;
     }
 
-    var state = { time: seed, last: 0, raf: 0, visible: false };
+    var state = { time: seed, last: 0, raf: 0, visible: false, mx: 0, my: 0, tx: 0, ty: 0 };
 
     function resize() {
       var dpr = Math.min(window.devicePixelRatio || 1, smallScreen ? 1 : 1.5);
@@ -90,6 +95,8 @@
       gl.uniform2f(uR, canvas.width, canvas.height);
       gl.uniform1f(uT, state.time);
       gl.uniform1f(uS, 1.8);
+      gl.uniform2f(uM, state.mx, state.my);
+      gl.uniform1f(uN, Math.max(12, Math.round(canvas.clientWidth / 34)));
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     }
 
@@ -97,6 +104,8 @@
       var dt = state.last ? Math.min((now - state.last) / 1000, 0.1) : 0;
       state.last = now;
       state.time += dt;
+      state.mx += (state.tx - state.mx) * 0.06;
+      state.my += (state.ty - state.my) * 0.06;
       draw();
       state.raf = window.requestAnimationFrame(frame);
     }
@@ -129,7 +138,16 @@
       start();
     }
 
-    return { start: start, stop: stop, draw: draw, state: state };
+    function point(clientX, clientY) {
+      var rc = canvas.getBoundingClientRect();
+      if (!rc.height) { return; }
+      state.tx = Math.max(-1.2, Math.min(1.2, (clientX - rc.left - rc.width / 2) / rc.height));
+      state.ty = Math.max(-0.5, Math.min(0.5, -(clientY - rc.top - rc.height / 2) / rc.height));
+    }
+
+    function rest() { state.tx = 0; state.ty = 0; }
+
+    return { start: start, stop: stop, draw: draw, state: state, point: point, rest: rest };
   }
 
   var holos = [];
@@ -137,6 +155,15 @@
   for (var i = 0; i < wraps.length; i++) {
     var h = createHolo(wraps[i]);
     if (h) { holos.push(h); }
+  }
+
+  if (!reduceMotion) {
+    window.addEventListener('pointermove', function (e) {
+      holos.forEach(function (h) { if (h.state.visible) { h.point(e.clientX, e.clientY); } });
+    }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', function () {
+      holos.forEach(function (h) { h.rest(); });
+    });
   }
 
   document.addEventListener('visibilitychange', function () {

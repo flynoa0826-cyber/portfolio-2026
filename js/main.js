@@ -47,6 +47,7 @@
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var smallScreen = window.matchMedia && window.matchMedia('(max-width: 639px)').matches;
   var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var wideFine = window.matchMedia ? window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1024px)') : { matches: false };
 
   function createHolo(wrap) {
     var canvas = wrap.querySelector('canvas');
@@ -123,7 +124,12 @@
       }
       state.mx += (state.tx - state.mx) * 0.09;
       state.my += (state.ty - state.my) * 0.09;
-      if (blurEls.length) {
+      if (blurEls.length && !wideFine.matches) {
+        /* 좁은 화면(모바일 배치)에서는 블러·그림자 없이 항상 선명하게 */
+        for (var ci = 0; ci < blurEls.length; ci++) {
+          if (blurEls[ci].__bl !== 'none') { blurEls[ci].__bl = 'none'; blurEls[ci].style.filter = 'none'; blurEls[ci].style.webkitFilter = 'none'; }
+        }
+      } else if (blurEls.length) {
         var crc = canvas.getBoundingClientRect();
         var lx = crc.left + crc.width / 2 + state.mx * crc.height;
         var ly = crc.top + crc.height / 2 - state.my * crc.height;

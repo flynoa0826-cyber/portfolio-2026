@@ -187,8 +187,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--point); outline
 .footer__inner { display: flex; flex-direction: column; gap: 8px; padding-top: 24px; padding-bottom: 24px; font-size: 14px; color: var(--text-sub); }
 
 /* ---------- Toast ---------- */
-.toast { position: fixed; left: 50%; bottom: 32px; z-index: 50; transform: translate(-50%, 12px); padding: 14px 24px; border-radius: 12px; background: #fff; color: #000; font-size: 15px; font-weight: 500; line-height: 1.2; white-space: nowrap; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s; }
-.toast.is-show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.toast { position: fixed; left: 50%; top: 50%; z-index: 50; transform: translate(-50%, -50%) scale(0.94); padding: 22px 40px; border-radius: 16px; background: #fff; color: #000; font-size: 22px; font-weight: 600; line-height: 1.2; letter-spacing: -0.015em; white-space: nowrap; box-shadow: 0 16px 60px rgba(0, 0, 0, 0.6); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s; }
+.toast.is-show { opacity: 1; visibility: visible; transform: translate(-50%, -50%) scale(1); }
 
 /* ---------- Tablet ---------- */
 @media (min-width: 640px) {
@@ -282,6 +282,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--point); outline
   .skill__desc { font-size: 16px; }
 
   .contact__inner { padding-top: 190px; padding-bottom: 180px; }
+  .toast { padding: 30px 64px; border-radius: 20px; font-size: 32px; }
   .contact__title { font-size: 46px; line-height: 1.18; letter-spacing: -0.02em; }
   .contact__desc { margin-top: 16px; font-size: 18px; }
   .contact__info { margin-top: 48px; padding-top: 40px; }

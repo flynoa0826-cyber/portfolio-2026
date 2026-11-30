@@ -54,7 +54,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--point); outline
 .nav a { padding: 8px 0; transition: color 0.2s ease; }
 .nav a:hover { color: var(--text); }
 
-/* 블러 효과 켜기/끄기 스위치 (상단 메뉴, Works 왼쪽) */
+/* 블러 효과 켜기/끄기 스위치 (PC: 상단 메뉴 Works 왼쪽, 모바일: 작업물 보기 버튼 왼쪽) */
+.header__mobile { display: flex; align-items: center; gap: 10px; }
+.header__mobile .blur-toggle { font-size: 14px; }
 .nav { align-items: center; }
 .blur-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 6px 0; margin: 0; border: 0; background: none; color: var(--text-sub); font: inherit; font-size: 15px; line-height: 1; cursor: pointer; transition: color 0.2s ease; }
 .blur-toggle:hover { color: var(--text); }
@@ -260,7 +262,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--point); outline
   body { font-size: 16px; }
   .logo { font-size: 18px; }
   .nav { display: flex; }
-  .header__cta { display: none; }
+  .header__mobile { display: none; }
   .header__inner { min-height: 61px; }
 
   .hero__inner { padding-top: 150px; padding-bottom: 120px; }

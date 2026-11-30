@@ -355,19 +355,22 @@
    선택은 이 브라우저에 기억됩니다. */
 (function () {
   'use strict';
-  var btn = document.getElementById('blurToggle');
-  if (!btn) { return; }
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.blur-toggle'));
+  if (!btns.length) { return; }
   var KEY = 'portfolio-blur';
+  var state = true;
   function apply(on) {
+    state = on;
     document.documentElement.classList.toggle('no-blur', !on);
-    btn.setAttribute('aria-checked', on ? 'true' : 'false');
+    btns.forEach(function (b) { b.setAttribute('aria-checked', on ? 'true' : 'false'); });
   }
   var saved = null;
   try { saved = window.localStorage.getItem(KEY); } catch (e) { saved = null; }
   apply(saved !== 'off');
-  btn.addEventListener('click', function () {
-    var on = btn.getAttribute('aria-checked') !== 'true';
-    apply(on);
-    try { window.localStorage.setItem(KEY, on ? 'on' : 'off'); } catch (e) { /* 저장이 막힌 환경에서는 이번 방문에만 적용 */ }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      apply(!state);
+      try { window.localStorage.setItem(KEY, state ? 'on' : 'off'); } catch (e) { /* 저장이 막힌 환경에서는 이번 방문에만 적용 */ }
+    });
   });
 })();

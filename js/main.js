@@ -1,34 +1,36 @@
-/* 홀로그램 배경 (WebGL). 파스텔 무지개 위에 세로 유리결을 얹고, 마우스 위치에 따라
-   좌우로 기울고 위아래로 원근이 생깁니다. 히어로와 하단 연락 영역에서 같은 셰이더를 씁니다. */
+/* 홀로그램 배경 (WebGL). 검은 액체 금속 표면에 무지갯빛 막이 도는 형태이며,
+   마우스 위치가 조명 방향이 되어 반사광과 색이 따라 움직입니다.
+   히어로와 하단 연락 영역에서 같은 셰이더를 씁니다. */
 (function () {
   'use strict';
 
   var VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
   var FS = [
     'precision highp float;',
-    'uniform vec2 r;uniform float t;uniform float sc;uniform vec2 m;uniform float n;',
+    'uniform vec2 r;uniform float t;uniform float sc;uniform vec2 m;',
     'float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453123);}',
     'float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);',
     ' return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}',
     'float sfbm(vec2 p){return noise(p)*.62+noise(p*2.03+vec2(3.1,7.7))*.28+noise(p*4.1+vec2(9.4,1.3))*.10;}',
+    'float hm(vec2 p,float tt){vec2 w=vec2(sfbm(p+vec2(0.,tt)),sfbm(p+vec2(5.2,-tt)));return sfbm(p*1.1+2.2*w+vec2(tt*.5,0.));}',
     'void main(){',
     ' vec2 uv=(gl_FragCoord.xy-.5*r)/r.y;',
     ' float tt=t*.05;',
-    ' vec2 md=uv-m;float mph=exp(-dot(md,md)*2.6)*.5+m.x*.3+m.y*.18;',
-    ' float tilt=clamp(m.x*.45,-.4,.4);',
-    ' float pk=clamp(m.y*1.5,-.75,.75);',
-    ' float pf=1./(1.-pk*uv.y);',
-    ' float sx=((uv.x-tilt*uv.y)*pf*r.y/r.x+.5)*n;',
-    ' float fx=fract(sx);',
-    ' float xi=(floor(sx)+fx*.3)/n;',
-    ' vec2 pos=vec2((xi-.5)*r.x/r.y,uv.y);',
-    ' vec2 pp=pos/sc*1.9;',
-    ' float g=sfbm(pp+vec2(tt*.6,-tt*.4));',
-    ' float g2=sfbm(pp*.7+vec2(4.,tt*.5));',
-    ' float ph=g*2.3+g2*1.1+pos.x*.2+pos.y*.3+tt*.4+mph;',
-    ' vec3 pal=.5+.5*cos(6.2831*(ph+vec3(0.,.33,.67)));',
-    ' float sh=1.-.11*smoothstep(.5,1.,fx)+.05*(1.-smoothstep(0.,.25,fx));',
-    ' gl_FragColor=vec4(clamp(mix(vec3(1.),pal,.42)*sh*(1.-.22*pk*uv.y),0.,1.),1.);',
+    ' vec2 p=uv/sc*2.2;',
+    ' float e=.012;',
+    ' float h0=hm(p,tt);float hx=hm(p+vec2(e,0.),tt);float hy=hm(p+vec2(0.,e),tt);',
+    ' vec3 nn=normalize(vec3(-(hx-h0)/e*.55,-(hy-h0)/e*.55,1.));',
+    ' vec3 l=normalize(vec3(m.x*1.4+.2,m.y*1.4+.35,.75));',
+    ' vec3 hv=normalize(l+vec3(0.,0.,1.));',
+    ' float dif=max(dot(nn,l),0.);',
+    ' float spec=pow(max(dot(nn,hv),0.),48.);',
+    ' float slope=1.-nn.z;',
+    ' float ph=dot(nn.xy,vec2(1.2,.8))*1.4+h0*1.5+tt*.5;',
+    ' vec3 ir=.5+.5*cos(6.2831*(ph+vec3(0.,.33,.67)));',
+    ' float vg=mix(.6,1.,smoothstep(1.45,.15,length(uv*vec2(.62,1.))));',
+    ' vec3 col=(vec3(.015,.015,.03)+ir*pow(slope,.9)*2.4*(.25+.75*dif)+vec3(1.)*spec*.9)*vg;',
+    ' col+=(hash(gl_FragCoord.xy+fract(t)*91.)-.5)*.045;',
+    ' gl_FragColor=vec4(clamp(col,0.,1.),1.);',
     '}'
   ].join('\n');
 
@@ -53,7 +55,7 @@
       return s;
     }
 
-    var prog, uR, uT, uS, uM, uN;
+    var prog, uR, uT, uS, uM;
     try {
       prog = gl.createProgram();
       gl.attachShader(prog, compile(gl.VERTEX_SHADER, VS));
@@ -71,7 +73,6 @@
       uT = gl.getUniformLocation(prog, 't');
       uS = gl.getUniformLocation(prog, 'sc');
       uM = gl.getUniformLocation(prog, 'm');
-      uN = gl.getUniformLocation(prog, 'n');
     } catch (e) {
       wrap.classList.add('is-fallback');
       return null;
@@ -96,7 +97,6 @@
       gl.uniform1f(uT, state.time);
       gl.uniform1f(uS, 1.8);
       gl.uniform2f(uM, state.mx, state.my);
-      gl.uniform1f(uN, Math.max(12, Math.round(canvas.clientWidth / 34)));
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     }
 

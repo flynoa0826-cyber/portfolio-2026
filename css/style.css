@@ -11,7 +11,7 @@
   --container: 1200px;
   --gutter: 16px;
   --radius-card: 20px;
-  --section-y: 56px;
+  --section-y: 32px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -28,7 +28,7 @@ body {
   overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
 }
-h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+h1, h2, h3, h4, p, ul, ol, dl, dt, dd { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 img { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
@@ -173,7 +173,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--point); outline
 .skill__desc { margin-top: 12px; font-size: 14px; color: var(--text-sub); }
 
 /* ---------- Contact ---------- */
-.contact { position: relative; overflow: hidden; border-radius: 24px; border: 1px solid var(--line); background: var(--card); text-align: center; scroll-margin-top: 84px; }
+.contact { margin-top: var(--section-y); position: relative; overflow: hidden; border-radius: 24px; border: 1px solid var(--line); background: var(--card); text-align: center; scroll-margin-top: 84px; }
 .contact__shade { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(70% 70% at 50% 50%, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.05) 100%); }
 .contact__inner { position: relative; padding: 48px 22px; }
 .contact__title { font-size: 22px; font-weight: 800; line-height: 1.32; letter-spacing: -0.015em; }
@@ -208,7 +208,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--point); outline
 
 /* ---------- Desktop ---------- */
 @media (min-width: 1024px) {
-  :root { --radius-card: 30px; --section-y: 110px; }
+  :root { --radius-card: 30px; --section-y: 50px; }
   body { font-size: 16px; }
   .logo { font-size: 18px; }
   .nav { display: flex; }
@@ -252,7 +252,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--point); outline
 
   .career__row { flex-direction: row; align-items: center; gap: 32px; padding: 28px 36px; }
   .career__desc { flex: 1; font-size: 18px; }
-  .career__tools { width: 170px; flex: none; text-align: right; font-size: 15px; }
+  .career__tools { width: 210px; white-space: nowrap; flex: none; text-align: right; font-size: 15px; }
   .career__period { order: 0; width: 130px; flex: none; text-align: right; }
 
   .now { margin-top: 40px; }

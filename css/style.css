@@ -74,26 +74,22 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--point); outline
 .holo canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .holo__fallback {
   position: absolute; inset: 0; opacity: 0; transition: opacity 0.4s ease;
-  background:
-    radial-gradient(55% 60% at 22% 38%, rgba(150, 110, 255, 0.5) 0%, transparent 70%),
-    radial-gradient(45% 55% at 74% 30%, rgba(60, 210, 220, 0.4) 0%, transparent 70%),
-    radial-gradient(50% 55% at 60% 82%, rgba(240, 120, 190, 0.35) 0%, transparent 70%),
-    #05050a;
+  background: linear-gradient(100deg, #f7c6e0 0%, #d9c8f5 22%, #bfe0f7 44%, #c8f2dc 64%, #f4f0c0 82%, #f7cfc2 100%);
 }
 .holo.is-fallback .holo__fallback { opacity: 1; }
 .holo.is-fallback canvas { display: none; }
 
 /* ---------- Hero ---------- */
 .hero { position: relative; overflow: hidden; text-align: center; }
-.hero__shade { position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(62% 62% at 50% 46%, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.35) 55%, rgba(0, 0, 0, 0) 100%), linear-gradient(180deg, rgba(0, 0, 0, 0) 62%, #000 100%); }
+.hero__shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 78%, #000 100%); }
 .hero__inner { position: relative; display: flex; flex-direction: column; align-items: center; padding-top: 64px; padding-bottom: 56px; }
-.hero__title { margin-top: 20px; font-size: 32px; font-weight: 700; line-height: 1.18; letter-spacing: -0.02em; }
-.hero__desc { margin-top: 14px; max-width: 620px; font-size: 15px; color: var(--text-soft); }
+.hero__title { margin-top: 20px; font-size: 32px; font-weight: 700; line-height: 1.18; letter-spacing: -0.02em; color: #111; }
+.hero__title .point { color: #111; }
+.hero__desc { margin-top: 14px; max-width: 620px; font-size: 15px; color: #222; }
 .hero__cta { margin-top: 24px; width: 100%; }
-.hero__cta .btn { width: 100%; }
-.hero__contact { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; font-size: 15px; font-weight: 500; line-height: 1.2; }
-.hero__contact .dot { width: 4px; height: 4px; border-radius: 50%; background: rgba(255, 255, 255, 0.6); }
+.hero__cta .btn { width: 100%; background: #111; color: #fff; }
+.hero__contact { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; font-size: 15px; font-weight: 500; line-height: 1.2; color: #111; }
+.hero__contact .dot { width: 4px; height: 4px; border-radius: 50%; background: rgba(0, 0, 0, 0.55); }
 .hero__scroll { display: none; }
 
 /* ---------- Section ---------- */
@@ -173,17 +169,16 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--point); outline
 .skill__desc { margin-top: 12px; font-size: 14px; color: var(--text-sub); }
 
 /* ---------- Contact ---------- */
-.contact { margin-top: var(--section-y); position: relative; overflow: hidden; text-align: center; scroll-margin-top: 64px; }
-.contact__shade { position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(70% 70% at 50% 54%, rgba(0, 0, 0, 0.66) 0%, rgba(0, 0, 0, 0.45) 55%, rgba(0, 0, 0, 0) 100%), linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0) 26%, rgba(0, 0, 0, 0) 72%, #000 100%); }
+.contact { color: #111; margin-top: var(--section-y); position: relative; overflow: hidden; text-align: center; scroll-margin-top: 64px; }
+.contact__shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0) 14%, rgba(0, 0, 0, 0) 88%, #000 100%); }
 .contact__inner { position: relative; max-width: calc(var(--container) + var(--gutter) * 2); margin: 0 auto; padding: 96px var(--gutter) 88px; }
 .contact__title { font-size: 22px; font-weight: 800; line-height: 1.32; letter-spacing: -0.015em; }
-.contact__desc { margin-top: 10px; font-size: 15px; color: var(--text-soft); }
-.contact__info { margin-top: 28px; padding-top: 26px; border-top: 1px solid rgba(255, 255, 255, 0.3); }
+.contact__desc { margin-top: 10px; font-size: 15px; color: #222; }
+.contact__info { margin-top: 28px; padding-top: 26px; border-top: 1px solid rgba(0, 0, 0, 0.3); }
 .contact__name { font-size: 30px; font-weight: 500; line-height: 1.15; letter-spacing: -0.015em; }
-.contact__role { margin-top: 6px; font-size: 14px; color: #e6e6e6; }
+.contact__role { margin-top: 6px; font-size: 14px; color: #222; }
 .contact__list { margin-top: 20px; display: grid; gap: 16px; justify-content: center; }
-.contact__list dt { font-size: 14px; color: #e6e6e6; }
+.contact__list dt { font-size: 14px; color: #333; }
 .contact__list dd { margin-top: 6px; font-size: 22px; font-weight: 500; line-height: 1.2; letter-spacing: -0.015em; }
 
 /* ---------- Footer ---------- */
@@ -207,7 +202,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--point); outline
   .hero__cta .btn { width: auto; }
   .contact__list { grid-auto-flow: column; gap: 0; }
   .contact__list > div { padding: 0 28px; }
-  .contact__list > div + div { border-left: 1px solid rgba(255, 255, 255, 0.3); }
+  .contact__list > div + div { border-left: 1px solid rgba(0, 0, 0, 0.3); }
   .footer__inner { flex-direction: row; justify-content: space-between; }
 }
 
@@ -226,8 +221,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--point); outline
   .hero__cta { margin-top: 40px; }
   .hero__cta .btn { height: 56px; font-size: 17px; }
   .hero__contact { margin-top: 22px; gap: 16px; font-size: 18px; }
-  .hero__scroll { display: flex; align-items: center; gap: 24px; margin-top: 90px; font-size: 15px; line-height: 1.2; color: var(--text-soft); }
-  .hero__scroll i { display: block; width: 520px; max-width: 40vw; height: 1px; background: rgba(255, 255, 255, 0.4); }
+  .hero__scroll { display: flex; align-items: center; gap: 24px; margin-top: 90px; font-size: 15px; line-height: 1.2; color: #111; }
+  .hero__scroll i { display: block; width: 520px; max-width: 40vw; height: 1px; background: rgba(0, 0, 0, 0.45); }
 
   .section { scroll-margin-top: 61px; }
   .section__title { margin-top: 24px; font-size: 56px; line-height: 1.18; letter-spacing: -0.02em; }

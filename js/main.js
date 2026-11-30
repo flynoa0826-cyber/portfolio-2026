@@ -46,6 +46,7 @@
 
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var smallScreen = window.matchMedia && window.matchMedia('(max-width: 639px)').matches;
+  var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   function createHolo(wrap) {
     var canvas = wrap.querySelector('canvas');
@@ -88,6 +89,8 @@
       return null;
     }
 
+    /* 조명에서 먼 글자는 뿌옇게, 가까운 글자는 선명하게 (마우스가 있는 기기에서만) */
+    var blurEls = (!reduceMotion && finePointer) ? Array.prototype.slice.call(wrap.parentNode.querySelectorAll('[data-blur]')) : [];
     var state = { time: seed, last: 0, raf: 0, visible: false, mx: 0, my: 0, tx: 0, ty: 0, pointer: false };
 
     function resize() {
@@ -120,6 +123,21 @@
       }
       state.mx += (state.tx - state.mx) * 0.09;
       state.my += (state.ty - state.my) * 0.09;
+      if (blurEls.length) {
+        var crc = canvas.getBoundingClientRect();
+        var lx = crc.left + crc.width / 2 + state.mx * crc.height;
+        var ly = crc.top + crc.height / 2 - state.my * crc.height;
+        var focused = wrap.parentNode.contains(document.activeElement);
+        for (var bi = 0; bi < blurEls.length; bi++) {
+          var rc = blurEls[bi].getBoundingClientRect();
+          var dx = Math.max(rc.left - lx, 0, lx - rc.right);
+          var dy = Math.max(rc.top - ly, 0, ly - rc.bottom);
+          var d = Math.sqrt(dx * dx + dy * dy);
+          var bl = focused ? 0 : Math.min(7, Math.max(0, (d - 110) / 42));
+          var val = bl < 0.15 ? 'none' : 'blur(' + bl.toFixed(1) + 'px)';
+          if (blurEls[bi].__bl !== val) { blurEls[bi].__bl = val; blurEls[bi].style.filter = val; blurEls[bi].style.webkitFilter = val; }
+        }
+      }
       draw();
       state.raf = window.requestAnimationFrame(frame);
     }

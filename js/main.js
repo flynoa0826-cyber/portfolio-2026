@@ -221,7 +221,7 @@
   Array.prototype.forEach.call(cards, function (card) {
     function reset() {
       card.classList.remove('is-tilting');
-      ['--rx', '--ry', '--px', '--py', '--ps'].forEach(function (k) { card.style.removeProperty(k); });
+      ['--rx', '--ry', '--px', '--py', '--ps', '--glx'].forEach(function (k) { card.style.removeProperty(k); });
     }
     card.addEventListener('pointermove', function (e) {
       if (e.pointerType && e.pointerType !== 'mouse') { return; }
@@ -236,6 +236,7 @@
       card.style.setProperty('--px', (-x * 14).toFixed(1) + 'px');
       card.style.setProperty('--py', (-y * 10).toFixed(1) + 'px');
       card.style.setProperty('--ps', '1.05');
+      card.style.setProperty('--glx', (78 - (x + 0.5) * 56).toFixed(1) + '%');
     });
     card.addEventListener('pointerleave', reset);
     card.addEventListener('pointercancel', reset);

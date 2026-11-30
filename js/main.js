@@ -210,8 +210,8 @@
   });
 })();
 
-/* 작업물 카드 입체 반응: 마우스가 올라간 카드가 커서 쪽으로 기울고, 썸네일이 살짝 따라 움직이며,
-   카드 뒤에서 홀로그램 빛(청록·핑크·연보라·노랑)이 번져 나옵니다. 빛은 커서 쪽이 가장 강하고 반대쪽은 약 1/10입니다. 마우스가 있는 기기에서만 동작합니다. */
+/* 작업물 카드 입체 반응: 마우스가 올라간 카드가 커서 쪽으로 기울고, 썸네일이 살짝 따라 움직입니다.
+   마우스가 있는 기기에서만 동작합니다. */
 (function () {
   'use strict';
   var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -221,7 +221,7 @@
   Array.prototype.forEach.call(cards, function (card) {
     function reset() {
       card.classList.remove('is-tilting');
-      ['--rx', '--ry', '--px', '--py', '--ps', '--gx', '--gy', '--mx', '--my', '--mr'].forEach(function (k) { card.style.removeProperty(k); });
+      ['--rx', '--ry', '--px', '--py', '--ps'].forEach(function (k) { card.style.removeProperty(k); });
     }
     card.addEventListener('pointermove', function (e) {
       if (e.pointerType && e.pointerType !== 'mouse') { return; }
@@ -236,11 +236,6 @@
       card.style.setProperty('--px', (-x * 14).toFixed(1) + 'px');
       card.style.setProperty('--py', (-y * 10).toFixed(1) + 'px');
       card.style.setProperty('--ps', '1.05');
-      card.style.setProperty('--gx', ((x + 0.5) * 100).toFixed(1) + '%');
-      card.style.setProperty('--gy', ((y + 0.5) * 100).toFixed(1) + '%');
-      card.style.setProperty('--mx', ((x + 0.5) * card.offsetWidth + 72).toFixed(0) + 'px');
-      card.style.setProperty('--my', ((y + 0.5) * card.offsetHeight + 72).toFixed(0) + 'px');
-      card.style.setProperty('--mr', (Math.max(card.offsetWidth, card.offsetHeight) * 0.72).toFixed(0) + 'px');
     });
     card.addEventListener('pointerleave', reset);
     card.addEventListener('pointercancel', reset);

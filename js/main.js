@@ -309,68 +309,36 @@
   });
 })();
 
-/* 전체 블러 연출: 가운데 섹션의 제목·카드·표가 평소에는 뿌옇고, 커서 가까이 있는 것만 선명해집니다.
-   상단·하단과 같은 수치를 씁니다. 마우스가 있는 기기에서만 동작하고, 키보드 포커스가 들어간 요소는 항상 선명합니다. */
+/* 스크롤 초점 연출: 가운데 섹션의 제목·카드·표가 화면에 들어올 때 뿌옇다가 초점이 맞듯 선명해지고,
+   한 번 선명해지면 그대로 유지됩니다. (커서 블러는 상단·하단에만 있습니다.) */
 (function () {
   'use strict';
-  var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!fine || reduce || !('IntersectionObserver' in window)) { return; }
-  var SELECTOR = '.section .tag, .section__title, .section__desc, .stat, .work, .career__row, .now__title, .now__desc, .tool, .meta, .duty, .story, .skill, .footer__inner p';
+  if (reduce || !('IntersectionObserver' in window)) { return; }
+  var SELECTOR = '.section .tag, .section__title, .section__desc, .stat, .work, .career__row, .now__title, .now__desc, .tool, .meta, .duty, .story, .skill';
   var all = Array.prototype.slice.call(document.querySelectorAll(SELECTOR));
   if (!all.length) { return; }
-  var FAR = -99999;
-  var cur = { x: FAR, y: FAR, tx: FAR, ty: FAR, on: false };
-  var visible = [];
-  var raf = 0;
+  var vh = window.innerHeight || document.documentElement.clientHeight;
 
-  all.forEach(function (el) { el.style.willChange = 'filter'; el.style.filter = 'blur(7px)'; el.__bl = 'blur(7.0px)'; });
-
-  function frame() {
-    raf = 0;
-    if (cur.on) {
-      if (cur.x === FAR) { cur.x = cur.tx; cur.y = cur.ty; }
-      cur.x += (cur.tx - cur.x) * 0.18;
-      cur.y += (cur.ty - cur.y) * 0.18;
-    }
-    var active = document.activeElement;
-    for (var i = 0; i < visible.length; i++) {
-      var el = visible[i];
-      var bl = 7;
-      if (active && active !== document.body && el.contains(active)) {
-        bl = 0;
-      } else if (cur.on) {
-        var rc = el.getBoundingClientRect();
-        var dx = Math.max(rc.left - cur.x, 0, cur.x - rc.right);
-        var dy = Math.max(rc.top - cur.y, 0, cur.y - rc.bottom);
-        bl = Math.min(7, Math.max(0, (Math.sqrt(dx * dx + dy * dy) - 88) / 34));
-      }
-      var val = bl < 0.15 ? 'none' : 'blur(' + bl.toFixed(1) + 'px)';
-      if (el.__bl !== val) { el.__bl = val; el.style.filter = val; el.style.webkitFilter = val; }
-    }
-    if (visible.length && !document.hidden) { raf = window.requestAnimationFrame(frame); }
-  }
-  function kick() { if (!raf && visible.length && !document.hidden) { raf = window.requestAnimationFrame(frame); } }
+  all.forEach(function (el) {
+    if (el.getBoundingClientRect().top < vh * 0.9) { return; }
+    var idx = Array.prototype.indexOf.call(el.parentNode.children, el);
+    el.style.transitionDelay = ((idx % 4) * 90) + 'ms';
+    el.classList.add('reveal');
+  });
 
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) {
-      var idx = visible.indexOf(en.target);
-      if (en.isIntersecting && idx < 0) { visible.push(en.target); }
-      if (!en.isIntersecting && idx >= 0) {
-        visible.splice(idx, 1);
-        if (en.target.__bl !== 'blur(7.0px)') { en.target.__bl = 'blur(7.0px)'; en.target.style.filter = 'blur(7px)'; }
-      }
+      if (!en.isIntersecting) { return; }
+      var el = en.target;
+      io.unobserve(el);
+      el.classList.add('is-in');
+      window.setTimeout(function () {
+        el.classList.remove('reveal', 'is-in');
+        el.style.transitionDelay = '';
+      }, 1400);
     });
-    kick();
-  }, { rootMargin: '120px' });
-  all.forEach(function (el) { io.observe(el); });
+  }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
 
-  window.addEventListener('pointermove', function (e) {
-    if (e.pointerType && e.pointerType !== 'mouse') { return; }
-    cur.tx = e.clientX; cur.ty = e.clientY; cur.on = true;
-    kick();
-  }, { passive: true });
-  document.documentElement.addEventListener('pointerleave', function () { cur.on = false; cur.x = FAR; kick(); });
-  document.addEventListener('visibilitychange', kick);
-  document.addEventListener('focusin', kick);
+  all.forEach(function (el) { if (el.classList.contains('reveal')) { io.observe(el); } });
 })();

@@ -214,3 +214,37 @@
     timer = window.setTimeout(function () { toast.classList.remove('is-show'); }, 2000);
   });
 })();
+
+/* 작업물 카드 입체 반응: 마우스가 올라간 카드가 커서 쪽으로 기울고, 썸네일이 살짝 따라 움직이며,
+   커서 위치에 빛이 비칩니다. 마우스가 있는 기기에서만 동작합니다. */
+(function () {
+  'use strict';
+  var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!fine || reduce) { return; }
+  var cards = document.querySelectorAll('.work');
+  Array.prototype.forEach.call(cards, function (card) {
+    function reset() {
+      card.classList.remove('is-tilting');
+      ['--rx', '--ry', '--px', '--py', '--ps', '--gx', '--gy'].forEach(function (k) { card.style.removeProperty(k); });
+    }
+    card.addEventListener('pointermove', function (e) {
+      if (e.pointerType && e.pointerType !== 'mouse') { return; }
+      var rc = card.getBoundingClientRect();
+      if (!rc.width || !rc.height) { return; }
+      var x = (e.clientX - rc.left) / rc.width - 0.5;
+      var y = (e.clientY - rc.top) / rc.height - 0.5;
+      var k = Math.min(1, 560 / rc.width);
+      card.classList.add('is-tilting');
+      card.style.setProperty('--ry', (x * 9 * k).toFixed(2) + 'deg');
+      card.style.setProperty('--rx', (-y * 7 * k).toFixed(2) + 'deg');
+      card.style.setProperty('--px', (-x * 14).toFixed(1) + 'px');
+      card.style.setProperty('--py', (-y * 10).toFixed(1) + 'px');
+      card.style.setProperty('--ps', '1.05');
+      card.style.setProperty('--gx', ((x + 0.5) * 100).toFixed(1) + '%');
+      card.style.setProperty('--gy', ((y + 0.5) * 100).toFixed(1) + '%');
+    });
+    card.addEventListener('pointerleave', reset);
+    card.addEventListener('pointercancel', reset);
+  });
+})();

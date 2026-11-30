@@ -249,7 +249,7 @@
   var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!fine || reduce) { return; }
-  var SPEED = 192;
+  var SPEED = 100;
   Array.prototype.forEach.call(document.querySelectorAll('.work'), function (card) {
     var thumb = card.querySelector('.work__thumb');
     var img = card.querySelector('.work__preview');

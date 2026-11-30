@@ -22,7 +22,7 @@
     ' float h0=hm(p,tt);float hx=hm(p+vec2(e,0.),tt);float hy=hm(p+vec2(0.,e),tt);',
     ' vec3 nn=normalize(vec3(-(hx-h0)/e*.55,-(hy-h0)/e*.55,1.));',
     ' vec3 lv=vec3(m-uv,.26);float d2=dot(lv.xy,lv.xy);vec3 l=normalize(lv);',
-    ' float att=exp(-d2*7.);',
+    ' float att=exp(-d2*4.86);',
     ' vec3 hv=normalize(l+vec3(0.,0.,1.));',
     ' float dif=max(dot(nn,l),0.);',
     ' float spec=pow(max(dot(nn,hv),0.),48.);',
@@ -31,7 +31,7 @@
     ' vec3 ir=.5+.5*cos(6.2831*(ph+vec3(0.,.33,.67)));',
     ' float vg=mix(.6,1.,smoothstep(1.45,.15,length(uv*vec2(.62,1.))));',
     ' vec3 col=(vec3(.015,.015,.03)+ir*pow(slope,.9)*2.4*(.14+1.15*att*(.3+.7*dif))+vec3(1.)*spec*att*1.1)*vg;',
-    ' col+=vec3(1.,.97,.9)*exp(-d2*42.)*.08;',
+    ' col+=vec3(1.,.97,.9)*exp(-d2*29.2)*.08;',
     ' col+=(hash(gl_FragCoord.xy+fract(t)*91.)-.5)*.045;',
     ' gl_FragColor=vec4(clamp(col,0.,1.),1.);',
     '}'

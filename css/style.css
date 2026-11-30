@@ -18,7 +18,15 @@
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  background: var(--bg);
+  background-color: var(--bg);
+  /* 모눈종이 패턴: 24px 작은 칸, 5칸(120px)마다 굵은 선 */
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.10) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  background-position: center top;
   color: var(--text);
   font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
   font-size: 15px;
@@ -188,7 +196,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--point); outline
 .skill__desc { margin-top: 12px; font-size: 14px; color: var(--text-sub); }
 
 /* ---------- Contact ---------- */
-.contact { color: #111; margin-top: var(--section-y); position: relative; overflow: hidden; text-align: center; scroll-margin-top: 64px; }
+.contact { color: #111; position: relative; overflow: hidden; text-align: center; scroll-margin-top: 64px; }
 .contact__shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0) 14%, rgba(0, 0, 0, 0) 88%, #000 100%); }
 .contact__inner { position: relative; max-width: calc(var(--container) + var(--gutter) * 2); margin: 0 auto; padding: 96px var(--gutter) 88px; }
 .contact__title { font-size: 22px; font-weight: 800; line-height: 1.32; letter-spacing: -0.015em; }
@@ -204,6 +212,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--point); outline
 .footer { padding-top: 0; }
 .footer__bar { border-top: 1px solid var(--line); }
 .footer__inner { display: flex; flex-direction: column; gap: 8px; padding-top: 24px; padding-bottom: 24px; font-size: 14px; color: var(--text-sub); }
+
+/* 모눈종이가 홀로그램 영역의 검정 경계에서 갑자기 시작하지 않도록 서서히 나타나게 합니다. */
+#numbers { background: linear-gradient(180deg, #000 0, rgba(0, 0, 0, 0) 160px); }
+#skill { padding-bottom: calc(var(--section-y) * 2); background: linear-gradient(0deg, #000 0, rgba(0, 0, 0, 0) 160px); }
+.footer { background: #000; }
 
 /* ---------- Toast ---------- */
 .toast { position: fixed; left: 50%; top: 50%; z-index: 50; transform: translate(-50%, -50%) scale(0.94); padding: 22px 40px; border-radius: 16px; background: #fff; color: #000; font-size: 22px; font-weight: 600; line-height: 1.2; letter-spacing: -0.015em; white-space: nowrap; box-shadow: 0 16px 60px rgba(0, 0, 0, 0.6); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s; }

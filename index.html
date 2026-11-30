@@ -116,7 +116,7 @@
             <h3 class="work__name">육커머스</h3>
             <p class="work__desc">커머스 쇼핑몰 디자인</p>
             <div class="work__btns">
-              <a class="btn btn--white" href="https://aimeetmall.vercel.app/" target="_blank" rel="noopener">사이트 보기<span class="sr-only"> — 육커머스 (새 창)</span></a>
+              <button type="button" class="btn btn--white" data-toast="진행 중">사이트 보기<span class="sr-only"> — 육커머스 (진행 중)</span></button>
               <a class="btn btn--glass" href="https://www.figma.com/design/Pcabpte7UosDsyCG6WyGWF/" target="_blank" rel="noopener">Figma 보기<span class="sr-only"> — 육커머스 (새 창)</span></a>
               <a class="btn btn--glass" href="portfolio/yuk-commerce.jpg" download>포트폴리오 다운로드<span class="sr-only"> — 육커머스</span></a>
             </div>
@@ -353,6 +353,8 @@
     </div>
   </div>
 </footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="js/main.js" defer></script>
 </body>

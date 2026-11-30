@@ -151,3 +151,19 @@
 
   window.__holos = holos;
 })();
+
+/* 토스트 안내: data-toast 속성이 있는 버튼을 누르면 문구를 잠깐 보여 줍니다. */
+(function () {
+  'use strict';
+  var toast = document.getElementById('toast');
+  if (!toast) { return; }
+  var timer = 0;
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('[data-toast]') : null;
+    if (!btn) { return; }
+    toast.textContent = btn.getAttribute('data-toast');
+    toast.classList.add('is-show');
+    window.clearTimeout(timer);
+    timer = window.setTimeout(function () { toast.classList.remove('is-show'); }, 2000);
+  });
+})();

@@ -190,6 +190,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--point); outline
 .footer__bar { border-top: 1px solid var(--line); }
 .footer__inner { display: flex; flex-direction: column; gap: 8px; padding-top: 24px; padding-bottom: 24px; font-size: 14px; color: var(--text-sub); }
 
+/* ---------- Toast ---------- */
+.toast { position: fixed; left: 50%; bottom: 32px; z-index: 50; transform: translate(-50%, 12px); padding: 14px 24px; border-radius: 12px; background: #fff; color: #000; font-size: 15px; font-weight: 500; line-height: 1.2; white-space: nowrap; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s; }
+.toast.is-show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+
 /* ---------- Tablet ---------- */
 @media (min-width: 640px) {
   :root { --gutter: 24px; }
@@ -297,5 +301,5 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--point); outline
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .btn { transition: none; }
+  .btn, .toast { transition: none; }
 }

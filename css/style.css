@@ -173,9 +173,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--point); outline
 .skill__desc { margin-top: 12px; font-size: 14px; color: var(--text-sub); }
 
 /* ---------- Contact ---------- */
-.contact { margin-top: var(--section-y); position: relative; overflow: hidden; border-radius: 24px; border: 1px solid var(--line); background: var(--card); text-align: center; scroll-margin-top: 84px; }
-.contact__shade { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(70% 70% at 50% 50%, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.05) 100%); }
-.contact__inner { position: relative; padding: 48px 22px; }
+.contact { margin-top: var(--section-y); position: relative; overflow: hidden; text-align: center; scroll-margin-top: 64px; }
+.contact__shade { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(62% 62% at 50% 50%, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 100%), linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0) 28%, rgba(0, 0, 0, 0) 68%, #000 100%); }
+.contact__inner { position: relative; max-width: calc(var(--container) + var(--gutter) * 2); margin: 0 auto; padding: 96px var(--gutter) 88px; }
 .contact__title { font-size: 22px; font-weight: 800; line-height: 1.32; letter-spacing: -0.015em; }
 .contact__desc { margin-top: 10px; font-size: 15px; color: var(--text-soft); }
 .contact__info { margin-top: 28px; padding-top: 26px; border-top: 1px solid rgba(255, 255, 255, 0.3); }
@@ -186,7 +187,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--point); outline
 .contact__list dd { margin-top: 6px; font-size: 22px; font-weight: 500; line-height: 1.2; letter-spacing: -0.015em; }
 
 /* ---------- Footer ---------- */
-.footer { padding-top: 80px; }
+.footer { padding-top: 0; }
 .footer__bar { border-top: 1px solid var(--line); }
 .footer__inner { display: flex; flex-direction: column; gap: 8px; padding-top: 24px; padding-bottom: 24px; font-size: 14px; color: var(--text-sub); }
 
@@ -285,8 +286,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--point); outline
   .skill__name { margin-top: 28px; font-size: 24px; }
   .skill__desc { font-size: 16px; }
 
-  .contact { border-radius: 40px; }
-  .contact__inner { padding: 110px 80px; }
+  .contact__inner { padding-top: 190px; padding-bottom: 180px; }
   .contact__title { font-size: 46px; line-height: 1.18; letter-spacing: -0.02em; }
   .contact__desc { margin-top: 16px; font-size: 18px; }
   .contact__info { margin-top: 48px; padding-top: 40px; }
@@ -295,7 +295,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--point); outline
   .contact__list { margin-top: 28px; }
   .contact__list dd { font-size: 30px; }
 
-  .footer { padding-top: 120px; }
   .footer__inner { padding-top: 32px; padding-bottom: 32px; }
 }
 

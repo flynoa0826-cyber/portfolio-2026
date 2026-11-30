@@ -211,7 +211,7 @@
 })();
 
 /* 작업물 카드 입체 반응: 마우스가 올라간 카드가 커서 쪽으로 기울고, 썸네일이 살짝 따라 움직이며,
-   커서 위치에 빛이 비칩니다. 마우스가 있는 기기에서만 동작합니다. */
+   커서 위치에 홀로그램 광택(청록·핑크·연보라·노랑)이 돕니다. 마우스가 있는 기기에서만 동작합니다. */
 (function () {
   'use strict';
   var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -221,7 +221,7 @@
   Array.prototype.forEach.call(cards, function (card) {
     function reset() {
       card.classList.remove('is-tilting');
-      ['--rx', '--ry', '--px', '--py', '--ps', '--gx', '--gy'].forEach(function (k) { card.style.removeProperty(k); });
+      ['--rx', '--ry', '--px', '--py', '--ps', '--gx', '--gy', '--hx', '--hy'].forEach(function (k) { card.style.removeProperty(k); });
     }
     card.addEventListener('pointermove', function (e) {
       if (e.pointerType && e.pointerType !== 'mouse') { return; }
@@ -238,6 +238,8 @@
       card.style.setProperty('--ps', '1.05');
       card.style.setProperty('--gx', ((x + 0.5) * 100).toFixed(1) + '%');
       card.style.setProperty('--gy', ((y + 0.5) * 100).toFixed(1) + '%');
+      card.style.setProperty('--hx', ((0.5 - x) * 100).toFixed(1) + '%');
+      card.style.setProperty('--hy', ((0.5 - y) * 100).toFixed(1) + '%');
     });
     card.addEventListener('pointerleave', reset);
     card.addEventListener('pointercancel', reset);

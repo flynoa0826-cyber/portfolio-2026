@@ -387,11 +387,10 @@
   var P = function (t) { return '<span class="point">' + t + '</span>'; };
   var OPTIONS = [
     { key: 'now', label: '현재', l1: P('도구') + '를 고르는 순간부터', l2: P('디자인') + '입니다.' },
-    { key: 'a', label: 'A안', l1: 'UX/UI 디자인 ' + P('17년') + ',', l2: 'AI 기반 서비스 ' + P('7개') + ' 구축' },
-    { key: 'b', label: 'B안', l1: 'AI 기반 서비스 ' + P('7개') + ',', l2: '기획부터 배포까지 단독 수행' },
-    { key: 'c', label: 'C안', l1: '금융 플랫폼 운영 ' + P('7년') + ',', l2: P('AI') + ' 기반 서비스 제작으로 확장' },
-    { key: 'd', label: 'D안', l1: '시안 제작을 넘어', l2: P('실서비스 배포') + '까지 수행합니다.' },
-    { key: 'e', label: 'E안', l1: P('17년') + ' 경력의 설계 역량으로', l2: 'AI 서비스 ' + P('7개') + '를 구축했습니다.' }
+    { key: 'c', label: 'C안 국문', l1: '금융 플랫폼 운영 ' + P('7년') + ',', l2: P('AI') + ' 기반 서비스 제작으로 확장' },
+    { key: 'e1', label: '영문 A', l1: P('7 Years') + ' in Fintech Operations,', l2: 'Now Building with ' + P('AI') },
+    { key: 'e2', label: '영문 B', l1: P('7 Years') + ' in Financial Platforms,', l2: 'Expanding into ' + P('AI') + ' Services' },
+    { key: 'e3', label: '영문 C', l1: 'From ' + P('7 Years') + ' in Fintech', l2: 'to ' + P('AI') + '-Powered Services' }
   ];
   var bar = document.createElement('div');
   bar.className = 'copy-pick';

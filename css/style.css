@@ -378,3 +378,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--point); outline
   background: radial-gradient(360px circle at var(--lx, -9999px) var(--ly, -9999px), rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.45) 30%, rgba(255, 255, 255, 0) 70%), var(--line);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+
+/* 카드 테두리가 밝아지는 구간에 번지는 빛(글로우) */
+.work::before { content: ""; position: absolute; inset: 0; z-index: 0; border-radius: var(--radius-card); pointer-events: none;
+  background: radial-gradient(300px circle at var(--lx, -9999px) var(--ly, -9999px), rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.3) 35%, rgba(255, 255, 255, 0) 70%);
+  -webkit-filter: blur(14px); filter: blur(14px); }

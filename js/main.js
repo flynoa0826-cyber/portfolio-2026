@@ -377,7 +377,7 @@
 
 /* 작업물 카드 테두리 조명: 커서 위치를 각 카드 좌표로 전달 */
 (function () {
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.work__inner'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.work'));
   if (!cards.length || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) { return; }
   var px = 0, py = 0, queued = false;
   function apply() {

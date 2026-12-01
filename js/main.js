@@ -374,3 +374,51 @@
     });
   });
 })();
+
+/* 헤드라인 문구 시안 비교: 주소 뒤에 ?copy 를 붙이면(예: /?copy=a) 화면 아래에 선택 막대가 나타나고,
+   버튼을 누르면 상단 헤드라인이 그 문구로 바뀝니다. 평소 방문자에게는 보이지 않습니다. */
+(function () {
+  'use strict';
+  var params = null;
+  try { params = new URLSearchParams(window.location.search); } catch (e) { params = null; }
+  if (!params || !params.has('copy')) { return; }
+  var lines = document.querySelectorAll('.hero__title .hero__line');
+  if (lines.length < 2) { return; }
+  var P = function (t) { return '<span class="point">' + t + '</span>'; };
+  var OPTIONS = [
+    { key: 'now', label: '현재', l1: P('도구') + '를 고르는 순간부터', l2: P('디자인') + '입니다.' },
+    { key: 'a', label: 'A안', l1: P('17년') + '의 눈으로 고르고,', l2: P('AI') + '의 속도로 만듭니다.' },
+    { key: 'b', label: 'B안', l1: 'AI가 만들고,', l2: '디자이너가 ' + P('완성') + '합니다.' },
+    { key: 'c', label: 'C안', l1: '시안에서 멈추지 않습니다.', l2: P('배포') + '까지 갑니다.' },
+    { key: 'd', label: 'D안', l1: '디자이너 ' + P('한 명') + '이', l2: P('팀 하나') + '의 일을 합니다.' },
+    { key: 'e', label: 'E안', l1: '잘 만든 화면은', l2: P('검수') + '에서 완성됩니다.' }
+  ];
+  var bar = document.createElement('div');
+  bar.className = 'copy-pick';
+  bar.setAttribute('role', 'group');
+  bar.setAttribute('aria-label', '헤드라인 문구 시안');
+  var label = document.createElement('span');
+  label.className = 'copy-pick__label';
+  label.textContent = '문구';
+  bar.appendChild(label);
+  var buttons = [];
+  function pick(key) {
+    var opt = OPTIONS[0];
+    OPTIONS.forEach(function (o) { if (o.key === key) { opt = o; } });
+    lines[0].innerHTML = opt.l1;
+    lines[1].innerHTML = opt.l2;
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-key') === opt.key ? 'true' : 'false'); });
+    try { window.history.replaceState(null, '', '?copy=' + opt.key + window.location.hash); } catch (e) { /* 주소 갱신이 막힌 환경에서는 화면만 바꿉니다 */ }
+  }
+  OPTIONS.forEach(function (o) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = o.label;
+    b.setAttribute('data-key', o.key);
+    b.addEventListener('click', function () { pick(o.key); });
+    bar.appendChild(b);
+    buttons.push(b);
+  });
+  document.body.appendChild(bar);
+  pick(params.get('copy') || 'now');
+})();

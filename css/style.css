@@ -390,3 +390,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--point); outline
 .spline-on .hero__title { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .spline-on .hero__inner { padding-top: 80px; padding-bottom: 110px; }
 .spline-on .hero__lead { margin-top: 28px; }
+/* Spline 장면 아래 경계: 아래쪽으로 서서히 사라지며 모눈 배경과 이어짐 */
+.hero__spline { -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 68%, rgba(0, 0, 0, 0.6) 82%, rgba(0, 0, 0, 0.18) 93%, rgba(0, 0, 0, 0) 100%); mask-image: linear-gradient(180deg, #000 0%, #000 68%, rgba(0, 0, 0, 0.6) 82%, rgba(0, 0, 0, 0.18) 93%, rgba(0, 0, 0, 0) 100%); }
+.spline-on .hero__inner { padding-top: 40px; }

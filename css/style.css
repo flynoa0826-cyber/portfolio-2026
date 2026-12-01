@@ -360,3 +360,21 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--point); outline
   html { scroll-behavior: auto; }
   .btn, .toast, .work, .work__thumb img { transition: none; }
 }
+
+/* 하단 연락처: 같은 폭 3칸 + 위아래 선으로 한 묶음 */
+.contact__info { max-width: 1080px; margin-left: auto; margin-right: auto; padding-bottom: 26px; border-bottom: 1px solid rgba(255, 255, 255, 0.3); }
+.contact__list dt { letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.72); }
+.contact__list dd.is-point, .contact__list dd.is-point a { color: var(--point); }
+@media (min-width: 1024px) {
+  .contact__info { padding-bottom: 40px; }
+  .contact__list { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); justify-content: stretch; }
+  .contact__list > div { padding: 6px 24px; }
+  .contact__list dd { margin-top: 10px; }
+}
+
+/* 작업물 카드: 2px 테두리 + 커서 위치에 반응하는 라인 조명 */
+.work__inner { border: 0; }
+.work__inner::after { content: ""; position: absolute; inset: 0; z-index: 3; padding: 2px; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(360px circle at var(--lx, -9999px) var(--ly, -9999px), rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.45) 30%, rgba(255, 255, 255, 0) 70%), var(--line);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }

@@ -374,3 +374,27 @@
     });
   });
 })();
+
+/* 작업물 카드 테두리 조명: 커서 위치를 각 카드 좌표로 전달 */
+(function () {
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.work__inner'));
+  if (!cards.length || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) { return; }
+  var px = 0, py = 0, queued = false;
+  function apply() {
+    queued = false;
+    cards.forEach(function (c) {
+      var r = c.getBoundingClientRect();
+      if (r.bottom < -400 || r.top > window.innerHeight + 400) { return; }
+      c.style.setProperty('--lx', (px - r.left).toFixed(0) + 'px');
+      c.style.setProperty('--ly', (py - r.top).toFixed(0) + 'px');
+    });
+  }
+  function clear() { cards.forEach(function (c) { c.style.removeProperty('--lx'); c.style.removeProperty('--ly'); }); }
+  window.addEventListener('pointermove', function (e) {
+    if (e.pointerType && e.pointerType !== 'mouse') { return; }
+    px = e.clientX; py = e.clientY;
+    if (!queued) { queued = true; requestAnimationFrame(apply); }
+  }, { passive: true });
+  window.addEventListener('scroll', function () { if (!queued && (px || py)) { queued = true; requestAnimationFrame(apply); } }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', clear);
+})();

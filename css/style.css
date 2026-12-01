@@ -107,8 +107,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--point); outline
 
 /* ---------- Hero ---------- */
 .hero { position: relative; overflow: hidden; text-align: center; }
+/* 홀로그램 아래쪽 경계는 가운데가 가장 낮고 좌우로 갈수록 올라가는 곡선입니다 (타원의 아랫변). */
 .hero__shade { position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(60% 60% at 50% 46%, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.25) 55%, rgba(0, 0, 0, 0) 100%), linear-gradient(180deg, rgba(0, 0, 0, 0) 62%, #000 100%); }
+  background:
+    radial-gradient(60% 60% at 50% 46%, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.25) 55%, rgba(0, 0, 0, 0) 100%),
+    radial-gradient(ellipse 76% 100% at 50% 0%, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 86%, #000 99%); }
 .hero__inner { position: relative; display: flex; flex-direction: column; align-items: center; padding-top: 64px; padding-bottom: 56px; }
 .hero__title { margin-top: 20px; font-size: 42px; font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; }
 .hero__lead { margin-top: 14px; font-size: 20px; font-weight: 600; line-height: 1.4; letter-spacing: -0.02em; }
@@ -211,8 +214,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--point); outline
 
 /* ---------- Contact ---------- */
 .contact { position: relative; overflow: hidden; text-align: center; scroll-margin-top: 64px; }
+/* 하단은 반대로, 위쪽 경계가 가운데가 가장 높고 좌우로 갈수록 내려가는 곡선입니다 (타원의 윗변). */
 .contact__shade { position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(68% 68% at 50% 54%, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.3) 55%, rgba(0, 0, 0, 0) 100%), linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0) 22%, rgba(0, 0, 0, 0) 76%, #000 100%); }
+  background:
+    radial-gradient(68% 68% at 50% 54%, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.3) 55%, rgba(0, 0, 0, 0) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0) 76%, #000 100%),
+    radial-gradient(ellipse 76% 100% at 50% 100%, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 86%, #000 99%); }
 .contact__inner { position: relative; max-width: calc(var(--container) + var(--gutter) * 2); margin: 0 auto; padding: 96px var(--gutter) 88px; }
 .contact__title { font-size: 22px; font-weight: 800; line-height: 1.32; letter-spacing: -0.015em; }
 .contact__desc { margin-top: 10px; font-size: 15px; color: var(--text-soft); }

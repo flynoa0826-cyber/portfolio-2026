@@ -107,11 +107,14 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--point); outline
 
 /* ---------- Hero ---------- */
 .hero { position: relative; overflow: hidden; text-align: center; }
-/* 홀로그램 아래쪽 경계는 가운데가 가장 낮고 좌우로 갈수록 올라가는 곡선입니다 (타원의 아랫변). */
+/* 홀로그램 아래쪽 경계는 가운데가 가장 낮고 좌우로 갈수록 올라가는 완만한 곡선입니다.
+   검정으로 덮지 않고 홀로그램 자체를 곡선으로 잘라내서, 곡선 바깥에는 바닥의 모눈종이가 그대로 보입니다. */
+.hero .holo {
+  -webkit-mask-image: radial-gradient(ellipse 110% 100% at 50% 0%, #000 0%, #000 86%, rgba(0, 0, 0, 0) 99%);
+  mask-image: radial-gradient(ellipse 110% 100% at 50% 0%, #000 0%, #000 86%, rgba(0, 0, 0, 0) 99%);
+}
 .hero__shade { position: absolute; inset: 0; pointer-events: none;
-  background:
-    radial-gradient(60% 60% at 50% 46%, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.25) 55%, rgba(0, 0, 0, 0) 100%),
-    radial-gradient(ellipse 110% 100% at 50% 0%, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 86%, #000 99%); }
+  background: radial-gradient(60% 60% at 50% 46%, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.25) 55%, rgba(0, 0, 0, 0) 100%); }
 .hero__inner { position: relative; display: flex; flex-direction: column; align-items: center; padding-top: 64px; padding-bottom: 56px; }
 .hero__title { margin-top: 20px; font-size: 42px; font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; }
 .hero__lead { margin-top: 14px; font-size: 20px; font-weight: 600; line-height: 1.4; letter-spacing: -0.02em; }
@@ -214,12 +217,15 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--point); outline
 
 /* ---------- Contact ---------- */
 .contact { position: relative; overflow: hidden; text-align: center; scroll-margin-top: 64px; }
-/* 하단은 반대로, 위쪽 경계가 가운데가 가장 높고 좌우로 갈수록 내려가는 곡선입니다 (타원의 윗변). */
+/* 하단은 반대로, 위쪽 경계가 가운데가 가장 높고 좌우로 갈수록 내려가는 곡선입니다. 아래쪽은 푸터로 서서히 사라집니다. */
+.contact .holo {
+  -webkit-mask-image: radial-gradient(ellipse 110% 100% at 50% 100%, #000 0%, #000 86%, rgba(0, 0, 0, 0) 99%), linear-gradient(180deg, #000 76%, rgba(0, 0, 0, 0) 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: radial-gradient(ellipse 110% 100% at 50% 100%, #000 0%, #000 86%, rgba(0, 0, 0, 0) 99%), linear-gradient(180deg, #000 76%, rgba(0, 0, 0, 0) 100%);
+  mask-composite: intersect;
+}
 .contact__shade { position: absolute; inset: 0; pointer-events: none;
-  background:
-    radial-gradient(68% 68% at 50% 54%, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.3) 55%, rgba(0, 0, 0, 0) 100%),
-    linear-gradient(180deg, rgba(0, 0, 0, 0) 76%, #000 100%),
-    radial-gradient(ellipse 110% 100% at 50% 100%, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 86%, #000 99%); }
+  background: radial-gradient(68% 68% at 50% 54%, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.3) 55%, rgba(0, 0, 0, 0) 100%); }
 .contact__inner { position: relative; max-width: calc(var(--container) + var(--gutter) * 2); margin: 0 auto; padding: 96px var(--gutter) 88px; }
 .contact__title { font-size: 22px; font-weight: 800; line-height: 1.32; letter-spacing: -0.015em; }
 .contact__desc { margin-top: 10px; font-size: 15px; color: var(--text-soft); }
@@ -233,9 +239,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--point); outline
 .footer__bar { border-top: 1px solid var(--line); }
 .footer__inner { display: flex; flex-direction: column; gap: 8px; padding-top: 24px; padding-bottom: 24px; font-size: 14px; color: var(--text-sub); }
 
-/* 모눈종이가 홀로그램 영역의 검정 경계에서 갑자기 시작하지 않도록 서서히 나타나게 합니다. */
-#numbers { background: linear-gradient(180deg, #000 0, rgba(0, 0, 0, 0) 160px); }
-#skill { padding-bottom: calc(var(--section-y) * 2); background: linear-gradient(0deg, #000 0, rgba(0, 0, 0, 0) 160px); }
+/* 하단 홀로그램과 스킬 카드 사이 여백, 푸터는 모눈종이 없이 검정 */
+#skill { padding-bottom: calc(var(--section-y) * 2); }
 .footer { background: #000; }
 
 /* 스크롤 초점 연출: 화면 밖에서는 뿌옇고, 화면에 들어오면 선명해집니다 (JS가 is-in 클래스를 붙였다 뗍니다). */

@@ -110,7 +110,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--point); outline
 .hero__shade { position: absolute; inset: 0; pointer-events: none;
   background: radial-gradient(60% 60% at 50% 46%, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.25) 55%, rgba(0, 0, 0, 0) 100%), linear-gradient(180deg, rgba(0, 0, 0, 0) 62%, #000 100%); }
 .hero__inner { position: relative; display: flex; flex-direction: column; align-items: center; padding-top: 64px; padding-bottom: 56px; }
-.hero__title { margin-top: 20px; font-size: 32px; font-weight: 700; line-height: 1.18; letter-spacing: -0.02em; }
+.hero__title { margin-top: 20px; font-size: 42px; font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; }
+.hero__lead { margin-top: 14px; font-size: 20px; font-weight: 600; line-height: 1.4; letter-spacing: -0.02em; }
 .hero__desc { margin-top: 14px; max-width: 760px; font-size: 15px; color: var(--text-soft); }
 .hero__cta { margin-top: 24px; width: 100%; }
 .hero__cta .btn { width: 100%; }
@@ -236,13 +237,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--point); outline
 .work.reveal { transition: transform 0.35s ease, filter 0.8s ease, -webkit-filter 0.8s ease, opacity 0.8s ease; }
 .work.reveal.is-tilting { transition: transform 0.08s linear, filter 0.8s ease, -webkit-filter 0.8s ease, opacity 0.8s ease; transition-delay: 0ms; }
 
-/* 헤드라인 문구 시안 비교용 선택 막대: 주소 뒤에 ?copy 를 붙였을 때만 나타납니다. */
-.copy-pick { position: fixed; left: 50%; bottom: 20px; z-index: 40; transform: translateX(-50%); display: flex; align-items: center; gap: 6px; max-width: calc(100vw - 24px); padding: 8px; border-radius: 14px; background: rgba(20, 20, 20, 0.92); border: 1px solid var(--line-strong); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6); }
-.copy-pick__label { padding: 0 8px 0 6px; font-size: 14px; color: var(--text-sub); white-space: nowrap; }
-.copy-pick button { height: 36px; min-width: 44px; padding: 0 12px; border-radius: 9px; border: 1px solid transparent; background: transparent; color: #fff; font: inherit; font-size: 14px; font-weight: 500; white-space: nowrap; cursor: pointer; }
-.copy-pick button:hover { background: rgba(255, 255, 255, 0.1); }
-.copy-pick button[aria-pressed="true"] { background: var(--point); color: #000; }
-
 /* ---------- Toast ---------- */
 .toast { position: fixed; left: 50%; top: 50%; z-index: 50; transform: translate(-50%, -50%) scale(0.94); padding: 22px 40px; border-radius: 16px; background: #fff; color: #000; font-size: 22px; font-weight: 600; line-height: 1.2; letter-spacing: -0.015em; white-space: nowrap; box-shadow: 0 16px 60px rgba(0, 0, 0, 0.6); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s; }
 .toast.is-show { opacity: 1; visibility: visible; transform: translate(-50%, -50%) scale(1); }
@@ -273,7 +267,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--point); outline
   .header__inner { min-height: 61px; }
 
   .hero__inner { padding-top: 150px; padding-bottom: 120px; }
-  .hero__title { margin-top: 32px; font-size: 76px; }
+  .hero__title { margin-top: 32px; font-size: 120px; }
+  .hero__lead { margin-top: 22px; font-size: 36px; line-height: 1.35; }
   .hero__desc { margin-top: 24px; font-size: 18px; }
   .hero__cta { margin-top: 40px; }
   .hero__cta .btn { height: 56px; font-size: 17px; }

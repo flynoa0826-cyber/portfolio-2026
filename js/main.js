@@ -6,7 +6,6 @@
   if (!hero || !window.matchMedia) { return; }
   if (!window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1024px)').matches) { return; }
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
-  ['.holo', '.hero__shade'].forEach(function (s) { var n = hero.querySelector(s); if (n) { n.parentNode.removeChild(n); } });
   Array.prototype.forEach.call(hero.querySelectorAll('[data-blur]'), function (n) { n.removeAttribute('data-blur'); });
   var box = document.createElement('div');
   box.className = 'hero__spline';

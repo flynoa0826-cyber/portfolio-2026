@@ -144,8 +144,8 @@
           var vx = (rc.left + rc.right) / 2 - lx;
           var vy = (rc.top + rc.bottom) / 2 - ly;
           var vd = Math.sqrt(vx * vx + vy * vy) || 1;
-          var len = Math.min(46, vd * 0.12);
-          var sh = 'drop-shadow(' + (vx / vd * len).toFixed(1) + 'px ' + (vy / vd * len).toFixed(1) + 'px ' + (2 + len * 0.22).toFixed(1) + 'px rgba(0,0,0,0.9))';
+          var len = Math.min(34, vd * 0.085);
+          var sh = 'drop-shadow(' + (vx / vd * len).toFixed(1) + 'px ' + (vy / vd * len).toFixed(1) + 'px ' + (6 + len * 0.5).toFixed(1) + 'px rgba(0,0,0,0.7))';
           var val = (bl < 0.15 ? '' : 'blur(' + bl.toFixed(1) + 'px) ') + sh;
           if (blurEls[bi].__bl !== val) { blurEls[bi].__bl = val; blurEls[bi].style.filter = val; blurEls[bi].style.webkitFilter = val; }
         }

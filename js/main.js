@@ -437,7 +437,7 @@
   if (!section || !window.matchMedia) { return; }
   var mq = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1024px)');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var KEY = 'portfolio-lens', ZOOM = 1.6, SIZES = [220, 280, 340, 420, 500];
+  var KEY = 'portfolio-lens', ZOOM = 2, SIZES = [260, 340, 420, 500, 580];
   var sizeIdx = 2, enabled = true, built = false;
   try { enabled = window.localStorage.getItem(KEY) !== 'off'; } catch (e) {}
   var lens, stage, world, sizeBox, D = SIZES[sizeIdx], S = 0;
@@ -459,7 +459,7 @@
     for (var py = 0; py < N; py++) {
       for (var px = 0; px < N; px++) {
         var dx = px + 0.5 - N / 2, dy = py + 0.5 - N / 2, r = Math.sqrt(dx * dx + dy * dy), k = Math.min(1, r / R);
-        var a = k * k * k, ux = r ? dx / r : 0, uy = r ? dy / r : 0, i = (py * N + px) * 4;
+        var a = Math.pow(k, 2.4), ux = r ? dx / r : 0, uy = r ? dy / r : 0, i = (py * N + px) * 4;
         d[i] = Math.round(128 + 127 * a * ux); d[i + 1] = Math.round(128 + 127 * a * uy); d[i + 2] = 128; d[i + 3] = 255;
       }
     }
@@ -473,7 +473,7 @@
     }
     svg.innerHTML = '<filter id="lens-warp" x="0" y="0" width="100%" height="100%" filterUnits="objectBoundingBox" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">' +
       '<feImage href="' + cv.toDataURL() + '" x="0" y="0" width="' + S + '" height="' + S + '" preserveAspectRatio="none" result="map"/>' +
-      '<feDisplacementMap in="SourceGraphic" in2="map" scale="' + Math.round(D * 0.36) + '" xChannelSelector="R" yChannelSelector="G"/></filter>';
+      '<feDisplacementMap in="SourceGraphic" in2="map" scale="' + Math.round(D * 0.48) + '" xChannelSelector="R" yChannelSelector="G"/></filter>';
     stage.style.filter = 'url(#lens-warp)';
   }
 

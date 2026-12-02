@@ -428,3 +428,125 @@
   window.addEventListener('scroll', function () { if (!queued && (px || py)) { queued = true; requestAnimationFrame(apply); } }, { passive: true });
   document.documentElement.addEventListener('pointerleave', clear);
 })();
+
+/* ── 돋보기 렌즈 (테스트): AI 작업물 영역에서 커서를 따라다니며 확대·굴절 ── */
+(function () {
+  'use strict';
+  var section = document.getElementById('works');
+  var toggles = Array.prototype.slice.call(document.querySelectorAll('.lens-toggle'));
+  if (!section || !window.matchMedia) { return; }
+  var mq = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1024px)');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var KEY = 'portfolio-lens', ZOOM = 1.6, SIZES = [220, 280, 340, 420, 500];
+  var sizeIdx = 2, enabled = true, built = false;
+  try { enabled = window.localStorage.getItem(KEY) !== 'off'; } catch (e) {}
+  var lens, stage, world, sizeBox, D = SIZES[sizeIdx], S = 0;
+  var tx = 0, ty = 0, x = 0, y = 0, inside = false, raf = 0, have = false;
+
+  function setToggles() {
+    toggles.forEach(function (b) { b.setAttribute('aria-checked', enabled ? 'true' : 'false'); });
+    document.documentElement.classList.toggle('lens-on', enabled);
+  }
+
+  /* 굴절 지도: 가장자리로 갈수록 바깥쪽 화면을 끌어와 구슬처럼 휘어 보이게 함 */
+  function buildMap() {
+    D = SIZES[sizeIdx]; S = Math.round(D * 1.5);
+    lens.style.setProperty('--lens-d', D + 'px');
+    stage.style.width = S + 'px'; stage.style.height = S + 'px';
+    stage.style.marginLeft = (-S / 2) + 'px'; stage.style.marginTop = (-S / 2) + 'px';
+    var N = 256, cv = document.createElement('canvas'); cv.width = N; cv.height = N;
+    var ctx = cv.getContext('2d'), img = ctx.createImageData(N, N), d = img.data, R = (D / 2) / S * N;
+    for (var py = 0; py < N; py++) {
+      for (var px = 0; px < N; px++) {
+        var dx = px + 0.5 - N / 2, dy = py + 0.5 - N / 2, r = Math.sqrt(dx * dx + dy * dy), k = Math.min(1, r / R);
+        var a = k * k * k, ux = r ? dx / r : 0, uy = r ? dy / r : 0, i = (py * N + px) * 4;
+        d[i] = Math.round(128 + 127 * a * ux); d[i + 1] = Math.round(128 + 127 * a * uy); d[i + 2] = 128; d[i + 3] = 255;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    var svg = document.getElementById('lens-svg');
+    if (!svg) {
+      svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.id = 'lens-svg'; svg.setAttribute('width', '0'); svg.setAttribute('height', '0'); svg.setAttribute('aria-hidden', 'true');
+      svg.style.position = 'absolute';
+      document.body.appendChild(svg);
+    }
+    svg.innerHTML = '<filter id="lens-warp" x="0" y="0" width="100%" height="100%" filterUnits="objectBoundingBox" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">' +
+      '<feImage href="' + cv.toDataURL() + '" x="0" y="0" width="' + S + '" height="' + S + '" preserveAspectRatio="none" result="map"/>' +
+      '<feDisplacementMap in="SourceGraphic" in2="map" scale="' + Math.round(D * 0.36) + '" xChannelSelector="R" yChannelSelector="G"/></filter>';
+    stage.style.filter = 'url(#lens-warp)';
+  }
+
+  function build() {
+    if (built) { return; }
+    built = true;
+    lens = document.createElement('div'); lens.className = 'lens'; lens.setAttribute('aria-hidden', 'true');
+    stage = document.createElement('div'); stage.className = 'lens__stage';
+    world = document.createElement('div'); world.className = 'lens__world';
+    var copy = section.cloneNode(true);
+    copy.removeAttribute('id');
+    Array.prototype.forEach.call(copy.querySelectorAll('[id]'), function (n) { n.removeAttribute('id'); });
+    Array.prototype.forEach.call(copy.querySelectorAll('.reveal'), function (n) { n.classList.remove('reveal'); n.classList.remove('is-in'); n.style.removeProperty('--reveal-delay'); });
+    Array.prototype.forEach.call(copy.querySelectorAll('.work, .work__inner'), function (n) { n.removeAttribute('style'); n.classList.remove('is-tilting'); });
+    Array.prototype.forEach.call(copy.querySelectorAll('.work__preview'), function (n) { n.parentNode.removeChild(n); });
+    Array.prototype.forEach.call(copy.querySelectorAll('a, button'), function (n) { n.setAttribute('tabindex', '-1'); });
+    world.appendChild(copy); stage.appendChild(world);
+    var clip = document.createElement('div'); clip.className = 'lens__clip'; clip.appendChild(stage); lens.appendChild(clip);
+    var glass = document.createElement('div'); glass.className = 'lens__glass'; lens.appendChild(glass);
+    document.body.appendChild(lens);
+    sizeBox = document.createElement('div'); sizeBox.className = 'lens-size';
+    sizeBox.innerHTML = '<button type="button" data-d="1" aria-label="렌즈 크게">+</button><button type="button" data-d="-1" aria-label="렌즈 작게">−</button><span>bigger / smaller lens</span>';
+    sizeBox.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) { return; }
+      sizeIdx = Math.max(0, Math.min(SIZES.length - 1, sizeIdx + Number(b.getAttribute('data-d'))));
+      buildMap(); render();
+    });
+    document.body.appendChild(sizeBox);
+    buildMap();
+  }
+
+  function render() {
+    var rc = section.getBoundingClientRect();
+    world.style.width = rc.width + 'px';
+    lens.style.transform = 'translate3d(' + (x - D / 2).toFixed(1) + 'px,' + (y - D / 2).toFixed(1) + 'px,0)';
+    world.style.transform = 'translate(' + (S / 2 - (x - rc.left) * ZOOM).toFixed(1) + 'px,' + (S / 2 - (y - rc.top) * ZOOM).toFixed(1) + 'px) scale(' + ZOOM + ')';
+  }
+
+  function check() {
+    var rc = section.getBoundingClientRect();
+    var on = enabled && mq.matches && have && tx >= rc.left && tx <= rc.right && ty >= rc.top && ty <= rc.bottom;
+    if (on && !built) { build(); x = tx; y = ty; }
+    if (!built) { return; }
+    if (on && !inside) { x = tx; y = ty; }
+    inside = on;
+    lens.classList.toggle('is-on', on);
+    sizeBox.classList.toggle('is-on', on);
+    if (on && !raf) { raf = window.requestAnimationFrame(tick); }
+  }
+
+  function tick() {
+    raf = 0;
+    if (!inside) { return; }
+    var e = reduce ? 1 : 0.22;
+    x += (tx - x) * e; y += (ty - y) * e;
+    render();
+    raf = window.requestAnimationFrame(tick);
+  }
+
+  window.addEventListener('pointermove', function (e) {
+    if (e.pointerType && e.pointerType !== 'mouse') { return; }
+    tx = e.clientX; ty = e.clientY; have = true; check();
+  }, { passive: true });
+  window.addEventListener('scroll', check, { passive: true });
+  window.addEventListener('resize', check);
+  document.documentElement.addEventListener('pointerleave', function () { have = false; check(); });
+  toggles.forEach(function (b) {
+    b.addEventListener('click', function () {
+      enabled = !enabled;
+      try { window.localStorage.setItem(KEY, enabled ? 'on' : 'off'); } catch (e) {}
+      setToggles(); check();
+    });
+  });
+  setToggles();
+  window.__lens = { check: check };
+})();

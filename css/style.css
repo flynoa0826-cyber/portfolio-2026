@@ -395,3 +395,48 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--point); outline
   .spline-on .hero__inner { padding-top: 40px; padding-bottom: 110px; }
   .spline-on .hero__lead { margin-top: 28px; }
 }
+
+/* ── 돋보기 렌즈 (테스트) ── */
+.lens-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 6px 0; margin: 0; border: 0; background: none; color: var(--text-sub); font: inherit; font-size: 15px; line-height: 1; cursor: pointer; transition: color 0.2s ease; }
+.lens-toggle:hover, .lens-toggle[aria-checked="true"] { color: var(--text); }
+.lens-toggle[aria-checked="true"] .blur-toggle__track { background: var(--point); }
+.lens-toggle[aria-checked="true"] .blur-toggle__track i { transform: translateX(16px); background: #000; }
+.lens { position: fixed; left: 0; top: 0; z-index: 15; width: var(--lens-d, 320px); height: var(--lens-d, 320px); border-radius: 50%; overflow: hidden; pointer-events: none; opacity: 0; background: #020202; will-change: transform, opacity; transition: opacity 0.25s ease;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.22); }
+.lens.is-on { opacity: 1; }
+.lens__stage { position: absolute; left: 50%; top: 50%; overflow: hidden; background: #020202; }
+.lens__world { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px); background-size: 120px 120px; background-position: center top; }
+.lens__world .section { padding-top: var(--section-y); padding-bottom: var(--section-y); }
+.lens__world .work { transform: none; }
+.lens__world .work::before { display: none; }
+.lens__glass { position: absolute; inset: 0; border-radius: 50%;
+  background:
+    radial-gradient(60% 34% at 50% 9%, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.08) 55%, rgba(255, 255, 255, 0) 72%),
+    radial-gradient(40% 16% at 62% 93%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 70%),
+    radial-gradient(closest-side, rgba(0, 0, 0, 0) 72%, rgba(0, 0, 0, 0.28) 92%, rgba(0, 0, 0, 0.5) 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28), inset 6px 0 14px -6px rgba(120, 220, 255, 0.55), inset -6px 0 14px -6px rgba(255, 110, 200, 0.5), inset 0 -10px 24px -10px rgba(255, 255, 255, 0.35); }
+.lens-size { position: fixed; left: 50%; bottom: 24px; z-index: 16; display: none; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; transform: translateX(-50%); border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 100px; background: rgba(0, 0, 0, 0.7); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-size: 14px; color: var(--text-soft); }
+.lens-size.is-on { display: flex; }
+.lens-size button { width: 28px; height: 28px; border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 50%; background: none; color: #fff; font: inherit; font-size: 18px; line-height: 1; cursor: pointer; }
+.lens-size button:hover { background: #fff; color: #000; }
+@media (max-width: 1023px) { .lens, .lens-size, .nav .lens-toggle { display: none !important; } }
+@media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+  /* 렌즈가 켜져 있는 동안에는 카드 기울기·썸네일 스크롤 미리보기를 쉬게 함(렌즈 속 화면과 어긋나지 않도록) */
+  .lens-on .work { transform: none !important; }
+  .lens-on .work__thumb .work__preview { opacity: 0 !important; }
+}
+.lens__glass { background:
+    radial-gradient(58% 30% at 46% 8%, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.12) 55%, rgba(255, 255, 255, 0) 74%),
+    radial-gradient(36% 14% at 64% 94%, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 70%),
+    radial-gradient(closest-side, rgba(0, 0, 0, 0) 78%, rgba(0, 0, 0, 0.2) 94%, rgba(0, 0, 0, 0.4) 100%); }
+.lens { overflow: visible; }
+.lens__clip { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; -webkit-clip-path: circle(50% at 50% 50%); clip-path: circle(50% at 50% 50%); background: #020202; }
+.lens__clip { -webkit-filter: brightness(1.14) saturate(1.12); filter: brightness(1.14) saturate(1.12); }
+.lens__glass { background:
+    radial-gradient(54% 26% at 44% 9%, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.16) 52%, rgba(255, 255, 255, 0) 74%),
+    radial-gradient(10% 5% at 24% 24%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 100%),
+    radial-gradient(34% 12% at 64% 94%, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0) 70%),
+    radial-gradient(closest-side, rgba(255, 255, 255, 0) 80%, rgba(255, 255, 255, 0.07) 92%, rgba(255, 255, 255, 0.2) 100%);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.5), inset 10px 0 18px -8px rgba(110, 225, 255, 0.75), inset -10px 0 18px -8px rgba(255, 105, 205, 0.7), inset 0 -14px 26px -12px rgba(255, 255, 255, 0.45), inset 0 14px 26px -14px rgba(255, 255, 255, 0.5); }
+.lens { box-shadow: 0 34px 70px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.3), 0 0 40px rgba(255, 255, 255, 0.08); }

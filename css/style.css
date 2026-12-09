@@ -383,15 +383,3 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--point); outline
 .work::before { content: ""; position: absolute; inset: 0; z-index: 0; border-radius: var(--radius-card); pointer-events: none;
   background: radial-gradient(300px circle at var(--lx, -9999px) var(--ly, -9999px), rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.3) 35%, rgba(255, 255, 255, 0) 70%);
   -webkit-filter: blur(14px); filter: blur(14px); }
-
-/* PC 빌보드 Spline 장면 — 화면 폭 1024px 이상에서만 표시. 그보다 좁으면 홀로그램 빌보드로 돌아감 */
-.hero__spline { display: none; }
-@media (min-width: 1024px) {
-  .hero__spline { display: block; position: relative; width: 100%; height: min(calc((100vh - 64px) * 1.1), 61.875vw); min-height: 572px; background: #000;
-    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 68%, rgba(0, 0, 0, 0.6) 82%, rgba(0, 0, 0, 0.18) 93%, rgba(0, 0, 0, 0) 100%); mask-image: linear-gradient(180deg, #000 0%, #000 68%, rgba(0, 0, 0, 0.6) 82%, rgba(0, 0, 0, 0.18) 93%, rgba(0, 0, 0, 0) 100%); }
-  .hero__spline iframe { display: block; width: 100%; height: 100%; border: 0; }
-  .spline-on .hero .holo, .spline-on .hero__shade { display: none; }
-  .spline-on .hero__title { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .spline-on .hero__inner { padding-top: 40px; padding-bottom: 110px; }
-  .spline-on .hero__lead { margin-top: 28px; }
-}

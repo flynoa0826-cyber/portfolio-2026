@@ -1,33 +1,3 @@
-/* PC 빌보드: Spline 3D 장면 — 화면 폭 1024px 이상이면 불러옴(좁은 화면은 홀로그램 빌보드 유지).
-   처음에 좁았다가 넓어지면 그때 불러옵니다. */
-(function () {
-  'use strict';
-  var SCENE = 'https://my.spline.design/untitled-i3WXhXbt92JsIwcAPvdUHDK6/';
-  var hero = document.querySelector('.hero');
-  if (!hero || !window.matchMedia) { return; }
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
-  var mq = window.matchMedia('(min-width: 1024px)');
-  var mounted = false;
-  function mount() {
-    if (mounted || !mq.matches) { return; }
-    mounted = true;
-    Array.prototype.forEach.call(hero.querySelectorAll('[data-blur]'), function (n) {
-      n.removeAttribute('data-blur'); n.style.filter = 'none'; n.style.webkitFilter = 'none';
-    });
-    var box = document.createElement('div');
-    box.className = 'hero__spline';
-    var f = document.createElement('iframe');
-    f.src = SCENE; f.title = 'UX UI AFFORDANCE — Where Vision Meets Creation'; f.setAttribute('frameborder', '0'); f.setAttribute('allow', 'fullscreen');
-    box.appendChild(f);
-    hero.insertBefore(box, hero.firstChild);
-    document.documentElement.classList.add('spline-on');
-  }
-  mount();
-  if (!mounted) {
-    if (mq.addEventListener) { mq.addEventListener('change', mount); } else if (mq.addListener) { mq.addListener(mount); }
-  }
-})();
-
 /* 홀로그램 배경 (WebGL). 어두운 바탕에 홀로그램 포일(청록·핑크·연보라·노랑)이 비단처럼 접혀 흐르는 형태이며,
    마우스 위치에 전구보다 조금 큰 조명이 놓여 그 주변만 밝아지고, 반사광과 색이 따라 움직입니다.
    마우스가 없을 때(모바일 등)는 조명이 천천히 스스로 움직입니다.

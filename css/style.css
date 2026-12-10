@@ -150,6 +150,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--point); outline
 
 /* ---------- Works ---------- */
 .works { display: grid; gap: 16px; }
+.works__head { order: -1; grid-column: 1 / -1; margin-bottom: 12px; }
 .work { display: flex; }
 .work__inner { position: relative; z-index: 1; flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .work__thumb { aspect-ratio: 5 / 3; background: #111; }
@@ -301,19 +302,17 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--point); outline
   .stat__label { margin-top: 20px; font-size: 18px; }
   .stat__desc { margin-top: 10px; font-size: 16px; }
 
-  .work--featured { grid-column: 1 / -1; }
-  .work--featured .work__inner { flex-direction: row; align-items: center; }
-  .work--featured .work__thumb { width: 60%; flex: none; }
-  .work--featured .work__body { padding: 40px; }
-  .work--featured .work__name { font-size: 34px; }
-  .work--featured .work__desc { font-size: 18px; }
-  .work__body { padding: 28px; }
+  .work__body { padding: 24px; }
   .work__name { font-size: 26px; }
   .work__desc { font-size: 16px; }
-  .work__btns { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 14px; }
-  .work__btns .btn { height: 48px; padding: 0 22px; }
-  .work__btns .btn:last-child { padding: 0 18px; }
-  .work--featured .work__btns .btn { padding: 0 16px; }
+  .work__btns { margin-top: 28px; gap: 12px; }
+  .work__btns .btn { height: 48px; padding: 0 8px; font-size: 14px; }
+
+  /* 작업물 3×3 — 가운데 칸에 제목 */
+  .works { grid-template-columns: repeat(3, 1fr); }
+  .works__head { order: 0; grid-column: auto; margin-bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 12px; }
+  .works__head .section__title { margin-top: 16px; }
+  .works__head .section__desc { margin-top: 16px; }
 
   .career__row { flex-direction: row; align-items: center; gap: 32px; padding: 28px 36px; }
   .career__desc { flex: 1; font-size: 18px; }

@@ -4,6 +4,7 @@
 
 | 작업물 | 파일명 |
 |---|---|
+| 봄직 | `bomjik.jpg` |
 | 환경사이버대학 | `eco-univ.jpg` |
 | 트렌드 스튜디오 | `trend-studio.jpg` |
 | 들살이 캠핑샵 | `camping.jpg` |

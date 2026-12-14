@@ -308,9 +308,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--point); outline
   .work__btns { margin-top: 28px; gap: 12px; }
   .work__btns .btn { height: 48px; padding: 0 8px; font-size: 14px; }
 
-  /* 작업물 3×3 — 가운데 칸에 제목 */
+  /* 작업물 3×3 — 제목은 격자 위 한 줄(왼쪽 정렬), 작업물 9개가 3칸 × 3줄을 채움 */
   .works { grid-template-columns: repeat(3, 1fr); }
-  .works__head { order: 0; grid-column: auto; margin-bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 12px; }
+  .works__head { order: -1; grid-column: 1 / -1; margin-bottom: 32px; }
   .works__head .section__title { margin-top: 16px; }
   .works__head .section__desc { margin-top: 16px; }
 

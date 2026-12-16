@@ -210,8 +210,9 @@ h1,h2,h3,h4,p,ul,ol,dl,dd { margin:0; padding:0; } ul,ol { list-style:none; } a 
   .hero__desc { margin-top:clamp(14px, 2.6vh, 28px); }
   /* 썸네일은 원본 비율(1080:1458) 그대로 보여 줍니다. 이미지 안 글자가 잘리지 않습니다.
      화면이 낮으면 --th(썸네일에 쓸 수 있는 높이, js에서 계산)에 맞춰 폭을 줄이고 좌우 끝은 본문 폭에 맞춥니다. */
-  .hero__works { display:flex; justify-content:space-between; align-items:flex-end; align-self:end; gap:0; margin-top:0; --g:16px; }
-  .hero__works li { flex:0 0 auto; width:min(calc((100% - 4 * var(--g)) / 5), calc(var(--th, 40svh) * 1080 / 1458)); }
+  .hero__works { display:flex; justify-content:flex-start; align-items:flex-end; align-self:end; gap:var(--g); margin-top:0; --g:24px; }
+  .hero__works li { flex:0 0 auto; width:min(calc((100% - 2 * var(--g)) / 3), calc(var(--th, 40svh) * 1080 / 1458)); }
+  .hero__works li:nth-child(n+4) { display:none; }
   .hero__works a { display:block; aspect-ratio:1080 / 1458; height:auto; }
   .hero__works img { object-fit:contain; }
   /* 아래 섹션도 같은 12fr 기준(좌우 1fr 여백)으로 맞춥니다. */
@@ -246,9 +247,9 @@ h1,h2,h3,h4,p,ul,ol,dl,dd { margin:0; padding:0; } ul,ol { list-style:none; } a 
 @media (min-width:768px) {
   .has-parallax .hero__main { transform:translate3d(0, calc(var(--p, 0) * -140px), 0); }
   .has-parallax .hero__side { transform:translate3d(0, calc(var(--p, 0) * -70px), 0); }
-  .has-parallax .hero__works li:nth-child(1) { transform:translate3d(0, calc(var(--p, 0) * 30px), 0); }
-  .has-parallax .hero__works li:nth-child(2) { transform:translate3d(0, calc(var(--p, 0) * 70px), 0); }
-  .has-parallax .hero__works li:nth-child(3) { transform:translate3d(0, calc(var(--p, 0) * 110px), 0); }
+  .has-parallax .hero__works li:nth-child(1) { transform:translate3d(0, calc(var(--p, 0) * 40px), 0); }
+  .has-parallax .hero__works li:nth-child(2) { transform:translate3d(0, calc(var(--p, 0) * 100px), 0); }
+  .has-parallax .hero__works li:nth-child(3) { transform:translate3d(0, calc(var(--p, 0) * 40px), 0); }
   .has-parallax .hero__works li:nth-child(4) { transform:translate3d(0, calc(var(--p, 0) * 70px), 0); }
   .has-parallax .hero__works li:nth-child(5) { transform:translate3d(0, calc(var(--p, 0) * 30px), 0); }
   .has-parallax .lead, .has-parallax .screen .head, .has-parallax #skill .head, .has-parallax #works .head > * { transform:translate3d(0, calc(var(--p, 0) * 50px), 0); }

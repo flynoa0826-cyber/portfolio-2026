@@ -339,7 +339,7 @@
   var mq = window.matchMedia('(min-width: 768px) and (hover: hover) and (pointer: fine)');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var header = document.querySelector('.header');
-  var els = Array.prototype.slice.call(document.querySelectorAll('.hero, #numbers, #works, .screen--career, .screen--brands, .screen--finance, .screen--stories, #skill, .contact'));
+  var els = Array.prototype.slice.call(document.querySelectorAll('.hero, #numbers, #works, .screen--career, .screen--brands, .screen--finance, .screen--stories, #skill, .contact, .footer'));
   if (!els.length) { return; }
   var busy = false, lockUntil = 0;
   function hh() { return header ? header.offsetHeight : 0; }
@@ -402,7 +402,7 @@
   var mq = window.matchMedia('(min-width: 768px)');
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
   var header = document.querySelector('.header');
-  var screens = Array.prototype.slice.call(document.querySelectorAll('.hero, #numbers, .screen--career, .screen--brands, .screen--finance, .screen--stories, #skill, .contact, #works .head'));
+  var screens = Array.prototype.slice.call(document.querySelectorAll('.hero, #numbers, .screen--career, .screen--brands, .screen--finance, .screen--stories, #skill, .contact, .footer, #works .head'));
   var medias = Array.prototype.slice.call(document.querySelectorAll('.work'));
   var ticking = false;
   function update() {

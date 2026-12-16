@@ -389,3 +389,11 @@ h1,h2,h3,h4,p,ul,ol,dl,dd { margin:0; padding:0; } ul,ol { list-style:none; } a 
   .work__cap { margin-top:76px; }
   .works { row-gap:72px; }
 }
+
+/* 모바일 경력 표: 첫 줄은 연도(왼쪽)와 도구(오른쪽), 둘째 줄부터 설명. 왼쪽 시작선을 하나로 맞춥니다. */
+@media (max-width:767px) {
+  .career__row { align-items:baseline; gap:8px 12px; padding:18px 20px; }
+  .career__period { order:1; flex:none; font-size:16px; font-weight:600; text-align:left; }
+  .career__tools { order:2; flex:1; font-size:13px; text-align:right; }
+  .career__desc { order:3; flex:0 0 100%; font-size:15px; line-height:1.55; word-break:keep-all; }
+}

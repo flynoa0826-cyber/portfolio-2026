@@ -383,9 +383,9 @@ h1,h2,h3,h4,p,ul,ol,dl,dd { margin:0; padding:0; } ul,ol { list-style:none; } a 
   .work__media { overflow:visible; background:none; }
   .work__media img { border-radius:16px; filter:none; }
   .work__media::after { display:none; }
-  .work__actions { top:100%; bottom:auto; left:0; right:0; margin-top:10px; padding:0; opacity:1; transform:none; flex-direction:row; justify-content:stretch; gap:6px; }
+  .work__actions { top:100%; bottom:auto; left:0; right:0; margin-top:20px; padding:0; opacity:1; transform:none; flex-direction:row; justify-content:stretch; gap:6px; }
   .work__actions .btn { flex:1 1 0; width:auto; min-width:0; height:40px; padding:0; font-size:12px; letter-spacing:-0.02em; white-space:nowrap; }
   .work__actions .btn:last-child { flex:1.5 1 0; }
-  .work__cap { margin-top:66px; }
-  .works { row-gap:48px; }
+  .work__cap { margin-top:76px; }
+  .works { row-gap:72px; }
 }

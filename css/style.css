@@ -275,6 +275,16 @@ h1,h2,h3,h4,p,ul,ol,dl,dd { margin:0; padding:0; } ul,ol { list-style:none; } a 
 .contact .tag { border-color:#3a3a3a; background:#141414; color:#fff; }
 .contact .tag::before { background:var(--point); }
 
+/* 묶은 화면(768px 이상): 경력 + 브랜드, 하나멤버스 두 묶음은 각각 하나의 fr입니다. 한 화면보다 길어서 안에서 스크롤됩니다. */
+@media (min-width:768px) {
+  #about, #finance { min-height:100vh; min-height:100svh; }
+  #about .screen, #finance .screen { min-height:0; }
+  #about .screen + .screen, #finance .screen + .screen { padding-top:clamp(24px, 4vh, 48px); }
+  #about .screen:first-child, #finance .screen:first-child { padding-bottom:clamp(24px, 4vh, 48px); }
+  #about .screen:last-child, #finance .screen:last-child { padding-bottom:clamp(64px, 10vh, 120px); }
+  .screen--brands .marquee { flex:0 0 auto; height:clamp(260px, 34vh, 400px); max-height:none; }
+}
+
 /* 패럴럭스(768px 이상): --p, --q 값은 js/main.js에서 넣습니다. */
 @media (min-width:768px) {
   .has-parallax .hero__main { transform:translate3d(0, calc(var(--p, 0) * -140px), 0); }

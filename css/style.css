@@ -266,27 +266,6 @@ h1,h2,h3,h4,p,ul,ol,dl,dd { margin:0; padding:0; } ul,ol { list-style:none; } a 
   .stat__bars { width:100%; }
 }
 
-/* 화면 채우기(768px 이상): 제목은 위쪽 같은 위치에 두고, 카드·표가 남은 높이를 채웁니다. 위아래 여백은 화면마다 같습니다. */
-@media (min-width:768px) {
-  .section--numbers, .screen--career, #skill, .contact { justify-content:flex-start; padding:clamp(40px, 7vh, 80px) 0 clamp(32px, 6vh, 64px); }
-  .section--numbers > .container { justify-content:flex-start; }
-  .stats { flex:1 1 auto; height:auto; min-height:300px; }
-  .screen--career > .container, #skill > .container { flex:1; display:flex; flex-direction:column; }
-  .screen--career .career { flex:1; display:flex; flex-direction:column; margin-top:clamp(28px, 5vh, 56px); }
-  .screen--career .career__row { flex:1; padding:16px 40px; }
-  .screen--career .career__period { font-size:18px; }
-  #skill .skills { flex:1; margin-top:clamp(28px, 5vh, 56px); }
-  #skill .skills { grid-template-columns:repeat(3, minmax(0, 1fr)); }
-  #skill .skill { min-height:240px; padding:40px; }
-  #skill .skill svg { width:40px; height:40px; }
-  #skill .skill__name { font-size:28px; }
-  #skill .skill__desc { margin-top:18px; }
-  .contact > .container { flex:1; display:flex; }
-  .contact__card { flex:1; display:flex; align-items:center; justify-content:center; }
-  .contact__inner { width:100%; }
-  .contact__title { font-size:48px; }
-}
-
 /* 패럴럭스(768px 이상): --p, --q 값은 js/main.js에서 넣습니다. */
 @media (min-width:768px) {
   .has-parallax .hero__main { transform:translate3d(0, calc(var(--p, 0) * -140px), 0); }

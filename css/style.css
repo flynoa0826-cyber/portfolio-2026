@@ -241,11 +241,18 @@ h1,h2,h3,h4,p,ul,ol,dl,dd { margin:0; padding:0; } ul,ol { list-style:none; } a 
   /* 숫자 카드 3개는 가로로 나란히(같은 폭) 놓습니다. 올리면 해당 카드만 검은 배경으로 바뀝니다. */
   .section--numbers > .container { justify-content:center; }
   .stats { flex:0 0 auto; flex-direction:row; gap:16px; height:clamp(300px, 54vh, 540px); margin-top:clamp(20px, 4vh, 40px); }
-  .stat, .stat.is-open { flex:1 1 0; min-width:0; height:auto; flex-direction:column; padding:40px 36px; transition:background-color .5s, color .5s; }
-  .stat__label { font-size:26px; }
-  .stat__desc { margin-top:16px; font-size:16px; line-height:1.5; }
-  .stat__num, .stat.is-open .stat__num { font-size:36px; }
-  .stat__num b, .stat.is-open .stat__num b { font-size:1.7em; font-weight:700; }
+  /* 활성 카드는 가로로 길게, 나머지는 같은 폭 3등분의 1/3(본문 1200 기준 약 130px)로 줄입니다. */
+  .stat, .stat.is-open { flex:0 0 calc((100% - 32px) / 9); min-width:0; height:auto; flex-direction:column; padding:40px 16px; transition:flex-grow .7s var(--ease), padding .7s var(--ease), background-color .5s, color .5s; }
+  .stat.is-open { flex-grow:1; padding:40px 44px; }
+  .stat__label { font-size:22px; white-space:nowrap; writing-mode:vertical-rl; text-orientation:sideways; align-self:center; animation:statA .6s var(--ease); }
+  .stat.is-open .stat__label { font-size:34px; writing-mode:horizontal-tb; align-self:flex-start; animation:statB .6s var(--ease); }
+  .stat__text { align-self:stretch; display:flex; flex-direction:column; }
+  .stat__desc { display:none; margin-top:18px; font-size:18px; line-height:1.5; white-space:nowrap; }
+  .stat.is-open .stat__desc { display:block; animation:statB .6s var(--ease); }
+  .stat__num { align-self:center; font-size:13px; animation:statA .6s var(--ease); }
+  .stat__num b { font-size:1.6em; font-weight:700; }
+  .stat.is-open .stat__num { align-self:flex-end; font-size:56px; animation:statB .6s var(--ease); }
+  .stat.is-open .stat__num b { font-size:1.7em; font-weight:700; }
   .stat__bars { width:100%; }
 }
 
@@ -315,3 +322,6 @@ h1,h2,h3,h4,p,ul,ol,dl,dd { margin:0; padding:0; } ul,ol { list-style:none; } a 
   .footer { padding-top:80px; } .footer__inner { flex-direction:column; gap:4px; padding-top:24px; padding-bottom:24px; }
 }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .reveal { opacity:1; transform:none; transition:none; } .stat, .stat__num, .story, .work__media img { transition:none; } }
+
+@keyframes statA { from { opacity:0; } to { opacity:1; } }
+@keyframes statB { 0%, 35% { opacity:0; } 100% { opacity:1; } }

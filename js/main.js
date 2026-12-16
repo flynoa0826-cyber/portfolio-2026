@@ -441,3 +441,21 @@
   document.documentElement.classList.add('has-parallax');
   update();
 })();
+
+
+/* 모바일 첫 화면 썸네일: 옆으로 넘길 때 아래 점 표시를 현재 카드에 맞춥니다. */
+(function () {
+  'use strict';
+  var list = document.querySelector('.hero__works'), dots = document.querySelectorAll('.hero__dots i');
+  if (!list || !dots.length) { return; }
+  var t = false;
+  function sync() {
+    t = false;
+    var first = list.children[0], step = first ? first.offsetWidth + 10 : 1;
+    var max = list.scrollWidth - list.clientWidth;
+    var i = max > 0 && list.scrollLeft >= max - 4 ? dots.length - 1 : Math.round(list.scrollLeft / step);
+    i = Math.max(0, Math.min(dots.length - 1, i));
+    for (var k = 0; k < dots.length; k++) { dots[k].classList.toggle('is-on', k === i); }
+  }
+  list.addEventListener('scroll', function () { if (!t) { t = true; window.requestAnimationFrame(sync); } }, { passive: true });
+})();

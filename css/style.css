@@ -285,6 +285,14 @@ h1,h2,h3,h4,p,ul,ol,dl,dd { margin:0; padding:0; } ul,ol { list-style:none; } a 
   .screen--brands .marquee { flex:0 0 auto; height:clamp(260px, 34vh, 400px); max-height:none; }
 }
 
+/* 첫 화면 + 숫자(768px 이상): 하나의 fr로 묶습니다. 첫 화면은 그대로 한 화면이고, 숫자 카드가 그 아래로 이어집니다. */
+@media (min-width:768px) {
+  .section--numbers { min-height:0; padding:clamp(24px, 4vh, 48px) 0 clamp(64px, 10vh, 120px); }
+  .section--numbers .sub-head { margin-top:0; }
+  .section--numbers > .container::after { content:none; }
+  .stats { margin-top:clamp(24px, 4vh, 40px); }
+}
+
 /* 패럴럭스(768px 이상): --p, --q 값은 js/main.js에서 넣습니다. */
 @media (min-width:768px) {
   .has-parallax .hero__main { transform:translate3d(0, calc(var(--p, 0) * -140px), 0); }

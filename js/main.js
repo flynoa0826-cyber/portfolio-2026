@@ -339,7 +339,7 @@
   var mq = window.matchMedia('(min-width: 768px) and (hover: hover) and (pointer: fine)');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var header = document.querySelector('.header');
-  var els = Array.prototype.slice.call(document.querySelectorAll('.hero, #numbers, #works, #about, #finance, #skill, .contact'));
+  var els = Array.prototype.slice.call(document.querySelectorAll('#intro, #works, #about, #finance, #skill, .contact'));
   if (!els.length) { return; }
   var busy = false, lockUntil = 0;
   function hh() { return header ? header.offsetHeight : 0; }
@@ -402,7 +402,7 @@
   var mq = window.matchMedia('(min-width: 768px)');
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
   var header = document.querySelector('.header');
-  var screens = Array.prototype.slice.call(document.querySelectorAll('.hero, #numbers, #skill, .contact, #works .head'));
+  var screens = Array.prototype.slice.call(document.querySelectorAll('.hero, #skill, .contact, #works .head'));
   var medias = Array.prototype.slice.call(document.querySelectorAll('.work'));
   var ticking = false;
   function update() {

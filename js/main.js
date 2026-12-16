@@ -241,160 +241,79 @@
 })();
 
 /* 작업물 카드 입체 반응: 마우스가 올라간 카드가 커서 쪽으로 살짝 기웁니다.
-   마우스가 있는 기기에서만 동작합니다. */
+
+/* 숫자로 보는 경력: 마우스를 올리거나 누른 카드만 펼칩니다(한 번에 1개). */
 (function () {
   'use strict';
-  var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!fine || reduce) { return; }
-  var cards = document.querySelectorAll('.work');
-  Array.prototype.forEach.call(cards, function (card) {
-    function reset() {
-      card.classList.remove('is-tilting');
-      ['--rx', '--ry'].forEach(function (k) { card.style.removeProperty(k); });
-    }
-    card.addEventListener('pointermove', function (e) {
-      if (e.pointerType && e.pointerType !== 'mouse') { return; }
-      var rc = card.getBoundingClientRect();
-      if (!rc.width || !rc.height) { return; }
-      var x = (e.clientX - rc.left) / rc.width - 0.5;
-      var y = (e.clientY - rc.top) / rc.height - 0.5;
-      var k = Math.min(1, 560 / rc.width);
-      card.classList.add('is-tilting');
-      card.style.setProperty('--ry', (x * 4.5 * k).toFixed(2) + 'deg');
-      card.style.setProperty('--rx', (-y * 3.5 * k).toFixed(2) + 'deg');
-    });
-    card.addEventListener('pointerleave', reset);
-    card.addEventListener('pointercancel', reset);
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.stat'));
+  if (!cards.length) { return; }
+  function open(card) { cards.forEach(function (c) { c.classList.toggle('is-open', c === card); }); }
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  cards.forEach(function (c) {
+    if (fine) { c.addEventListener('pointerenter', function () { open(c); }); }
+    c.addEventListener('click', function () { open(c); });
+    c.addEventListener('focus', function () { open(c); });
   });
 })();
 
-/* 작업물 미리보기: 카드에 마우스를 올리면 썸네일 자리에 프로젝트 전체 화면 캡처가 나타나
-   위에서 아래로 천천히 흘러갑니다. 이미지는 처음 올렸을 때 불러옵니다. 마우스가 있는 기기에서만 동작합니다. */
+/* 브랜드 로고 띠: 오른쪽에서 왼쪽으로 초당 80px 등속 이동.
+   가운데는 선명하고 양끝으로 갈수록 작아지며 흐려집니다. 클릭·드래그는 받지 않습니다. */
 (function () {
   'use strict';
-  var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!fine || reduce) { return; }
-  var SPEED = 100;
-  Array.prototype.forEach.call(document.querySelectorAll('.work'), function (card) {
-    var thumb = card.querySelector('.work__thumb');
-    var img = card.querySelector('.work__preview');
-    if (!thumb || !img) { return; }
-    var over = false;
-    var resetTimer = 0;
-
-    function play() {
-      if (!over || !img.naturalHeight) { return; }
-      window.clearTimeout(resetTimer);
-      var dist = Math.max(0, img.offsetHeight - thumb.clientHeight);
-      img.style.transition = 'opacity 0.35s ease';
-      img.style.transform = 'translateY(0)';
-      img.classList.add('is-on');
-      void img.offsetHeight;
-      img.style.transition = 'opacity 0.35s ease, transform ' + (dist / SPEED).toFixed(2) + 's linear 0.25s';
-      img.style.transform = 'translateY(' + (-dist) + 'px)';
-    }
-
-    function stop() {
-      over = false;
-      img.classList.remove('is-on');
-      window.clearTimeout(resetTimer);
-      resetTimer = window.setTimeout(function () {
-        img.style.transition = 'opacity 0.35s ease';
-        img.style.transform = 'translateY(0)';
-      }, 380);
-    }
-
-    card.addEventListener('pointerenter', function (e) {
-      if (e.pointerType && e.pointerType !== 'mouse') { return; }
-      over = true;
-      if (!img.getAttribute('src')) {
-        img.addEventListener('load', play, { once: true });
-        img.setAttribute('src', img.getAttribute('data-src'));
-      } else if (img.complete) {
-        play();
-      }
-    });
-    card.addEventListener('pointerleave', stop);
-    card.addEventListener('pointercancel', stop);
-  });
-})();
-
-/* 스크롤 초점 연출: 가운데 섹션의 제목·카드·표가 화면에 들어올 때 뿌옇다가 초점이 맞듯 선명해집니다.
-   화면 밖으로 완전히 나가면 다시 뿌옇게 돌아가서, 위로 올라올 때도 같은 연출이 반복됩니다.
-   (커서 블러는 상단·하단에만 있습니다.) */
-(function () {
-  'use strict';
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce || !('IntersectionObserver' in window)) { return; }
-  var SELECTOR = '.section .tag, .section__title, .section__desc, .stat, .work, .career__row, .now__title, .now__desc, .tool, .meta, .duty, .story, .skill';
-  var all = Array.prototype.slice.call(document.querySelectorAll(SELECTOR));
-  if (!all.length) { return; }
-
-  all.forEach(function (el) {
-    var idx = Array.prototype.indexOf.call(el.parentNode.children, el);
-    el.style.setProperty('--reveal-delay', ((idx % 4) * 90) + 'ms');
-    el.classList.add('reveal');
-  });
-
-  /* 들어올 때: 요소가 화면 안쪽으로 조금 들어오면 선명하게 */
-  var enter = new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); } });
-  }, { rootMargin: '-6% 0px -10% 0px', threshold: 0.12 });
-
-  /* 나갈 때: 화면 밖으로 완전히 나가면 다시 뿌옇게 */
-  var leave = new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) { if (!en.isIntersecting) { en.target.classList.remove('is-in'); } });
-  }, { threshold: 0 });
-
-  all.forEach(function (el) { enter.observe(el); leave.observe(el); });
-})();
-
-/* 블러 효과 스위치: 상단 메뉴의 스위치로 블러 연출(상단·하단 커서 블러와 그림자, 스크롤 초점 연출)을 켜고 끕니다.
-   선택은 이 브라우저에 기억됩니다. */
-(function () {
-  'use strict';
-  var btns = Array.prototype.slice.call(document.querySelectorAll('.blur-toggle'));
-  if (!btns.length) { return; }
-  var KEY = 'portfolio-blur';
-  var state = true;
-  function apply(on) {
-    state = on;
-    document.documentElement.classList.toggle('no-blur', !on);
-    btns.forEach(function (b) { b.setAttribute('aria-checked', on ? 'true' : 'false'); });
+  var wrap = document.querySelector('.marquee');
+  if (!wrap) { return; }
+  var track = wrap.querySelector('.marquee__track');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { wrap.classList.add('is-static'); return; }
+  var base = Array.prototype.slice.call(track.children);
+  base.forEach(function (li) { var c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); track.appendChild(c); });
+  var items = Array.prototype.slice.call(track.children);
+  var W = 0, H = 0, D = 0, step = 0, total = 0, A = 0, U = 0, half = 0, rowOff = 0;
+  function measure() {
+    W = wrap.clientWidth; H = wrap.clientHeight; D = items[0].offsetWidth;
+    step = D * (139 / 141) * (W < 768 ? 0.99 : 1); if (W < 768) { step = 87; }
+    total = step * items.length; half = W / 2; A = half / Math.sin(Math.PI / 3); U = A * Math.PI / 3; rowOff = H * 0.2;
   }
-  var saved = null;
-  try { saved = window.localStorage.getItem(KEY); } catch (e) { saved = null; }
-  apply(saved !== 'off');
-  btns.forEach(function (b) {
-    b.addEventListener('click', function () {
-      apply(!state);
-      try { window.localStorage.setItem(KEY, state ? 'on' : 'off'); } catch (e) { /* 저장이 막힌 환경에서는 이번 방문에만 적용 */ }
-    });
-  });
+  var offset = 0, last = 0, running = false, raf = 0;
+  function draw() {
+    for (var i = 0; i < items.length; i++) {
+      var u = ((i * step - offset) % total + total) % total - total / 2;
+      var au = Math.abs(u), sign = u < 0 ? -1 : 1, s, x;
+      if (au < U) { s = Math.cos(au / A); x = half + sign * A * Math.sin(au / A); }
+      else { s = 0.5; x = half + sign * (half + (au - U) * 0.5); }
+      var el = items[i];
+      if (x < -D || x > W + D) { el.style.visibility = 'hidden'; continue; }
+      var y = H / 2 + (i % 2 ? rowOff : -rowOff) * s;
+      var k = (1 - s) / 0.5;
+      el.style.visibility = 'visible';
+      el.style.transform = 'translate3d(' + (x - D / 2).toFixed(1) + 'px,' + (y - D / 2).toFixed(1) + 'px,0) scale(' + s.toFixed(3) + ')';
+      el.style.opacity = (1 - 0.5 * k).toFixed(2);
+      el.style.filter = k > 0.12 ? 'blur(' + (k * (W < 768 ? 6 : 10)).toFixed(1) + 'px)' : 'none';
+      el.style.zIndex = String(Math.round(s * 100));
+    }
+  }
+  function frame(now) {
+    if (!running) { return; }
+    var dt = Math.min(64, now - last); last = now;
+    offset = (offset - (-80) * dt / 1000) % total;
+    draw(); raf = window.requestAnimationFrame(frame);
+  }
+  function start() { if (running) { return; } running = true; last = performance.now(); raf = window.requestAnimationFrame(frame); }
+  function stop() { running = false; window.cancelAnimationFrame(raf); }
+  measure(); draw();
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { if (en[0].isIntersecting && !document.hidden) { start(); } else { stop(); } }, { rootMargin: '100px' }).observe(wrap);
+  } else { start(); }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) { stop(); } });
+  window.addEventListener('resize', function () { measure(); draw(); });
 })();
 
-/* 작업물 카드 테두리 조명: 커서 위치를 각 카드 좌표로 전달 */
+/* 스크롤 등장: 화면에 들어온 요소를 아래에서 위로 부드럽게 보여 줍니다. */
 (function () {
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.work'));
-  if (!cards.length || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) { return; }
-  var px = 0, py = 0, queued = false;
-  function apply() {
-    queued = false;
-    cards.forEach(function (c) {
-      var r = c.getBoundingClientRect();
-      if (r.bottom < -400 || r.top > window.innerHeight + 400) { return; }
-      c.style.setProperty('--lx', (px - r.left).toFixed(0) + 'px');
-      c.style.setProperty('--ly', (py - r.top).toFixed(0) + 'px');
-    });
-  }
-  function clear() { cards.forEach(function (c) { c.style.removeProperty('--lx'); c.style.removeProperty('--ly'); }); }
-  window.addEventListener('pointermove', function (e) {
-    if (e.pointerType && e.pointerType !== 'mouse') { return; }
-    px = e.clientX; py = e.clientY;
-    if (!queued) { queued = true; requestAnimationFrame(apply); }
-  }, { passive: true });
-  window.addEventListener('scroll', function () { if (!queued && (px || py)) { queued = true; requestAnimationFrame(apply); } }, { passive: true });
-  document.documentElement.addEventListener('pointerleave', clear);
+  'use strict';
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
+  var els = document.querySelectorAll('.head, .lead, .stats, .work__media, .career, .sub-head, .tools, .meta, .duty, .skill, .contact__card');
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  Array.prototype.forEach.call(els, function (el) { el.classList.add('reveal'); io.observe(el); });
 })();

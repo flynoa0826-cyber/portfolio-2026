@@ -81,7 +81,8 @@ h1,h2,h3,h4,p,ul,ol,dl,dd { margin:0; padding:0; } ul,ol { list-style:none; } a 
 .work__media { position:relative; aspect-ratio:540/729; border-radius:20px; overflow:hidden; background:#141414; }
 .work__media img { width:100%; height:100%; object-fit:cover; transition:filter .5s var(--ease), transform .8s var(--ease); }
 .work__media::after { content:""; position:absolute; inset:0; background:rgba(0,0,0,.45); opacity:0; transition:opacity .4s; pointer-events:none; }
-.work__actions { position:absolute; left:0; right:0; top:50%; z-index:1; display:flex; flex-wrap:wrap; justify-content:center; gap:8px; padding:0 16px; transform:translateY(calc(-50% + 12px)); opacity:0; transition:opacity .35s, transform .5s var(--ease); }
+.work__actions { position:absolute; left:0; right:0; top:50%; z-index:1; display:flex; flex-direction:column; align-items:center; gap:12px; padding:0 16px; transform:translateY(calc(-50% + 12px)); opacity:0; transition:opacity .35s, transform .5s var(--ease); }
+.work__actions .btn { width:240px; max-width:100%; height:52px; font-size:16px; }
 .work__cap { margin-top:32px; font-size:20px; line-height:1.4; color:#ababab; }
 .work__cap strong { margin-right:12px; font-weight:600; color:#fff; }
 @media (hover:hover) and (pointer:fine) {
@@ -91,7 +92,8 @@ h1,h2,h3,h4,p,ul,ol,dl,dd { margin:0; padding:0; } ul,ol { list-style:none; } a 
 }
 @media (hover:none), (pointer:coarse) {
   .work__media::after { opacity:1; background:linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,.7) 100%); }
-  .work__actions { top:auto; bottom:16px; opacity:1; transform:none; }
+  .work__actions { top:auto; bottom:16px; opacity:1; transform:none; flex-direction:row; justify-content:center; gap:6px; }
+  .work__actions .btn { width:auto; }
 }
 
 /* about */

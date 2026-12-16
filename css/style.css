@@ -149,7 +149,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--point); outline
 .stat__desc { margin-top: 6px; font-size: 14px; color: var(--text-sub); }
 
 /* ---------- Works ---------- */
-.works { display: grid; gap: 16px; }
+.works { display: grid; gap: 32px 16px; }
 .works__head { order: -1; grid-column: 1 / -1; margin-bottom: 12px; }
 .work { display: flex; }
 .work__inner { position: relative; z-index: 1; flex: 1; min-width: 0; display: flex; flex-direction: column; }
@@ -297,6 +297,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--point); outline
   .section__body--tight { margin-top: 40px; }
 
   .stats, .skills, .tools, .works, .stories { gap: 24px; }
+  .works { row-gap: 48px; }
   .stat { padding: 36px 32px; }
   .stat__num { font-size: 56px; }
   .stat__label { margin-top: 20px; font-size: 18px; }

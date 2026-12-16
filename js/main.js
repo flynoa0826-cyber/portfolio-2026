@@ -323,9 +323,121 @@
 (function () {
   'use strict';
   if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
-  var els = document.querySelectorAll('.head, .lead, .stats, .work__media, .career, .sub-head, .tools, .meta, .duty, .skill, .contact__card');
+  var els = document.querySelectorAll('.work__cap');
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
   }, { rootMargin: '0px 0px -8% 0px' });
   Array.prototype.forEach.call(els, function (el) { el.classList.add('reveal'); io.observe(el); });
+})();
+
+
+/* 화면 단위 스크롤: 마우스 휠 한 번에 다음(이전) 화면으로 이동합니다.
+   화면 한 장보다 긴 영역(AI활용 작업물)은 안에서 자유롭게 스크롤하고, 끝에 닿으면 다음 화면으로 넘어갑니다.
+   마우스가 있는 PC 화면에서만 동작합니다. */
+(function () {
+  'use strict';
+  var mq = window.matchMedia('(min-width: 768px) and (hover: hover) and (pointer: fine)');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var header = document.querySelector('.header');
+  var els = Array.prototype.slice.call(document.querySelectorAll('.hero, #numbers, #works, .screen--career, .screen--brands, .screen--finance, .screen--stories, #skill, .contact'));
+  if (!els.length) { return; }
+  var busy = false, lockUntil = 0;
+  function hh() { return header ? header.offsetHeight : 0; }
+  function topOf(el) { return Math.max(0, Math.round(el.getBoundingClientRect().top + window.pageYOffset - hh())); }
+  function enabled() { return mq.matches && window.innerHeight >= 600; }
+  function current() {
+    var y = window.pageYOffset + 2, idx = 0;
+    for (var i = 0; i < els.length; i++) { if (topOf(els[i]) <= y) { idx = i; } }
+    return idx;
+  }
+  function go(to) {
+    var from = window.pageYOffset, dist = to - from;
+    if (Math.abs(dist) < 2) { return; }
+    busy = true;
+    var root = document.documentElement, prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    if (reduce) { window.scrollTo(0, to); root.style.scrollBehavior = prev; busy = false; lockUntil = Date.now() + 200; return; }
+    var t0 = performance.now(), dur = 900;
+    function step(now) {
+      var t = Math.min(1, (now - t0) / dur), e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      window.scrollTo(0, from + dist * e);
+      if (t < 1) { window.requestAnimationFrame(step); } else { root.style.scrollBehavior = prev; busy = false; lockUntil = Date.now() + 180; }
+    }
+    window.requestAnimationFrame(step);
+  }
+  function move(dir) {
+    var i = current(), el = els[i], top = topOf(el), y = window.pageYOffset;
+    var avail = window.innerHeight - hh(), tall = el.offsetHeight > avail + 8, bottom = top + el.offsetHeight;
+    if (dir > 0) {
+      if (tall && bottom - (y + avail) > 8) { return false; }
+      if (i === els.length - 1) { return false; }
+      go(topOf(els[i + 1])); return true;
+    }
+    if (tall && y - top > 8) { if (y > bottom - avail + 8) { go(bottom - avail); return true; } return false; }
+    if (y - top > 8) { go(top); return true; }
+    if (i === 0) { return false; }
+    var p = els[i - 1], pt = topOf(p), pTall = p.offsetHeight > avail + 8;
+    go(pTall ? pt + p.offsetHeight - avail : pt); return true;
+  }
+  window.addEventListener('wheel', function (e) {
+    if (!enabled() || e.ctrlKey) { return; }
+    if (busy || Date.now() < lockUntil) { e.preventDefault(); return; }
+    if (Math.abs(e.deltaY) < 4 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) { return; }
+    if (move(e.deltaY > 0 ? 1 : -1)) { e.preventDefault(); }
+  }, { passive: false });
+  window.addEventListener('keydown', function (e) {
+    if (!enabled() || busy) { return; }
+    var t = e.target && e.target.tagName; if (t === 'INPUT' || t === 'TEXTAREA') { return; }
+    var dir = (e.key === 'PageDown' || e.key === 'ArrowDown' || (e.key === ' ' && !e.shiftKey)) ? 1 : (e.key === 'PageUp' || e.key === 'ArrowUp' || (e.key === ' ' && e.shiftKey)) ? -1 : 0;
+    if (dir && move(dir)) { e.preventDefault(); }
+  });
+})();
+
+
+/* 패럴럭스: 화면이 넘어갈 때 제목·카드·이미지가 서로 다른 속도로 움직입니다.
+   각 화면에 --p(화면 위치: 0 = 정위치, -1 = 위로 지나감, 1 = 아래에서 대기),
+   작업물 썸네일에 --q(화면 가운데 기준 위치)를 넣고, 실제 이동량은 CSS에서 정합니다. */
+(function () {
+  'use strict';
+  var mq = window.matchMedia('(min-width: 768px)');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
+  var header = document.querySelector('.header');
+  var screens = Array.prototype.slice.call(document.querySelectorAll('.hero, #numbers, .screen--career, .screen--brands, .screen--finance, .screen--stories, #skill, .contact, #works .head'));
+  var medias = Array.prototype.slice.call(document.querySelectorAll('.work'));
+  var ticking = false;
+  function update() {
+    ticking = false;
+    if (!mq.matches) { return; }
+    var hh = header ? header.offsetHeight : 0, vh = window.innerHeight, avail = vh - hh;
+    for (var i = 0; i < screens.length; i++) {
+      var r = screens[i].getBoundingClientRect();
+      if (r.bottom < -vh || r.top > vh * 2) { continue; }
+      var p = Math.max(-1.2, Math.min(1.2, (r.top - hh) / avail));
+      screens[i].style.setProperty('--p', p.toFixed(4));
+    }
+    for (var k = 0; k < medias.length; k++) {
+      var m = medias[k].getBoundingClientRect();
+      if (m.bottom < -200 || m.top > vh + 200) { continue; }
+      var q = Math.max(-1, Math.min(1, ((m.top + m.height / 2) - vh / 2) / vh));
+      medias[k].style.setProperty('--q', q.toFixed(4));
+    }
+  }
+  function req() { if (!ticking) { ticking = true; window.requestAnimationFrame(update); } }
+  /* 첫 화면 썸네일 높이: 화면 높이에서 글 영역과 여백을 뺀 값. 썸네일은 이 높이 안에서 원본 비율로만 줄어듭니다. */
+  var heroBox = document.querySelector('.hero > .container'), heroGrid = document.querySelector('.hero__grid'), heroWorks = document.querySelector('.hero__works');
+  function fitHero() {
+    if (!heroBox || !heroGrid || !heroWorks) { return; }
+    if (!mq.matches) { heroWorks.style.removeProperty('--th'); return; }
+    var cs = window.getComputedStyle(heroBox), hh = header ? header.offsetHeight : 0;
+    var th = window.innerHeight - hh - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - parseFloat(cs.rowGap || 0) - heroGrid.offsetHeight;
+    heroWorks.style.setProperty('--th', Math.max(140, Math.floor(th)) + 'px');
+  }
+  fitHero();
+  window.addEventListener('resize', fitHero);
+  window.addEventListener('load', fitHero);
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(fitHero); }
+  window.addEventListener('scroll', req, { passive: true });
+  window.addEventListener('resize', req);
+  document.documentElement.classList.add('has-parallax');
+  update();
 })();

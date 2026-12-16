@@ -237,10 +237,15 @@ h1,h2,h3,h4,p,ul,ol,dl,dd { margin:0; padding:0; } ul,ol { list-style:none; } a 
   /* 숫자로 보는 경력 = 화면 높이 1fr */
   .section--numbers { display:flex; min-height:calc(100vh - 96px); min-height:calc(100svh - 96px); padding:clamp(24px, 5vh, 72px) 0 clamp(24px, 4vh, 48px); }
   .section--numbers > .container { display:flex; flex-direction:column; }
-  .stats { flex:1; margin-top:clamp(16px, 3vh, 28px); }
-  .stat, .stat.is-open { height:auto; min-height:104px; }
-  .stat { flex:1 1 0; transition:flex-grow .7s var(--ease), background-color .5s, color .5s; }
-  .stat.is-open { flex-grow:2.6; }
+  /* 숫자 카드 3개는 가로로 나란히(같은 폭) 놓습니다. 올리면 해당 카드만 검은 배경으로 바뀝니다. */
+  .section--numbers > .container { justify-content:center; }
+  .stats { flex:0 0 auto; flex-direction:row; gap:16px; height:clamp(300px, 54vh, 540px); margin-top:clamp(20px, 4vh, 40px); }
+  .stat, .stat.is-open { flex:1 1 0; min-width:0; height:auto; flex-direction:column; padding:40px 36px; transition:background-color .5s, color .5s; }
+  .stat__label { font-size:26px; }
+  .stat__desc { margin-top:16px; font-size:16px; line-height:1.5; }
+  .stat__num, .stat.is-open .stat__num { font-size:36px; }
+  .stat__num b, .stat.is-open .stat__num b { font-size:1.7em; font-weight:700; }
+  .stat__bars { width:100%; }
 }
 
 /* 패럴럭스(768px 이상): --p, --q 값은 js/main.js에서 넣습니다. */

@@ -4,6 +4,7 @@
 
 | 작업물 | 파일명 |
 |---|---|
+| Healing Sound | `healing-sound.jpg` |
 | 셀리맥스 | `celimax.jpg` |
 | 환경사이버대학 | `eco-univ.jpg` |
 | 봄직 | `bomjik.jpg` |

@@ -382,3 +382,39 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--point); outline
 .work::before { content: ""; position: absolute; inset: 0; z-index: 0; border-radius: var(--radius-card); pointer-events: none;
   background: radial-gradient(300px circle at var(--lx, -9999px) var(--ly, -9999px), rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.3) 35%, rgba(255, 255, 255, 0) 70%);
   -webkit-filter: blur(14px); filter: blur(14px); }
+
+/* ---------- 작업물: 모바일 전용 요소(기본은 숨김) ---------- */
+.work__link, .work__go, .work__dl, .work__desc-m { display: none; }
+
+/* PC: 3칸 격자. 마지막 줄에 남는 카드는 개수와 상관없이 가운데에 놓입니다. */
+@media (min-width: 1024px) {
+  .works { display: flex; flex-wrap: wrap; justify-content: center; }
+  .works__head { flex: 0 0 100%; }
+  .work { flex: 0 0 calc((100% - 48px) / 3); max-width: calc((100% - 48px) / 3); }
+}
+
+/* 휴대폰(터치 기기)에서만: 바깥 박스 없는 가로형 목록.
+   썸네일 왼쪽 + 제목·설명 오른쪽, 아래에 버튼 두 개. 썸네일·글 영역을 누르면 사이트로 이동합니다. */
+@media (max-width: 639px) and (pointer: coarse) {
+  .works { gap: 0; }
+  .works__head { margin-bottom: 28px; }
+  .work { display: block; padding: 24px 0; border-top: 1px solid var(--line); }
+  .works__head + .work { padding-top: 0; border-top: 0; }
+  .work:last-child { padding-bottom: 0; }
+  .work::before, .work__inner::after { display: none; }
+  .work__inner { display: grid; grid-template-columns: calc((100% - 8px) / 2) minmax(0, 1fr); grid-template-rows: auto 1fr auto; column-gap: 14px; background: none; border-radius: 0; overflow: visible; }
+  .work__body { display: contents; }
+  .work__thumb { grid-column: 1; grid-row: 1 / span 2; align-self: start; aspect-ratio: 16 / 9; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 6px; }
+  .work__thumb .work__preview { display: none; }
+  .work__go { display: flex; align-items: center; justify-content: center; position: absolute; top: 5px; right: 5px; width: 22px; height: 22px; border-radius: 4px; background: rgba(0, 0, 0, 0.6); color: #fff; }
+  .work__name { grid-column: 2; grid-row: 1; line-height: 30px; }
+  .work__desc { grid-column: 2; grid-row: 2; margin-top: 6px; line-height: 1.4; text-wrap: pretty; }
+  .work__desc-pc { display: none; }
+  .work__desc-m { display: inline; }
+  .work__btns { grid-column: 1 / -1; grid-row: 3; margin-top: 14px; gap: 8px; }
+  .work__btns .btn { height: 40px; border-radius: 6px; }
+  .work__btns .btn:first-child { display: none; }
+  .work__more { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .work__dl { display: block; margin-left: 4px; flex: none; }
+  .work__link { display: block; grid-column: 1 / -1; grid-row: 1 / span 2; z-index: 2; }
+}

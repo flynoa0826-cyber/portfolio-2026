@@ -201,12 +201,12 @@ h1,h2,h3,h4,p,ul,ol,dl,dd { margin:0; padding:0; } ul,ol { list-style:none; } a 
   .header__inner > .logo { grid-column:2; justify-self:start; }
   .header__inner > .nav { grid-column:3; justify-self:end; }
   .hero__grid { grid-template-columns:3fr 1fr; gap:0; }
-  .hero__main { padding-right:32px; }
+  .hero__main { padding-right:16px; }
   .hero__works { grid-template-columns:repeat(5, 1fr); gap:clamp(12px, 1vw, 24px); }
   /* 첫 화면 = 화면 높이 1fr: 헤더 아래부터 썸네일 끝까지가 정확히 한 화면에 들어옵니다. */
   .hero { padding:0; }
   .hero > .container { min-height:calc(100vh - 96px); min-height:calc(100svh - 96px); grid-template-rows:auto 1fr; row-gap:clamp(24px, 5vh, 64px); padding-top:clamp(24px, 5vh, 72px); padding-bottom:clamp(24px, 4vh, 48px); }
-  .hero__title { font-size:clamp(30px, min(2.4vw + 4px, 6vh), 50px); margin-top:clamp(16px, 2.6vh, 28px); }
+  .hero__title { font-size:clamp(28px, min(2.1vw + 4px, 5.4vh), 44px); margin-top:clamp(16px, 2.6vh, 28px); }
   .hero__desc { margin-top:clamp(14px, 2.6vh, 28px); }
   /* 썸네일은 원본 비율(1080:1458) 그대로 보여 줍니다. 이미지 안 글자가 잘리지 않습니다.
      화면이 낮으면 --th(썸네일에 쓸 수 있는 높이, js에서 계산)에 맞춰 폭을 줄이고 좌우 끝은 본문 폭에 맞춥니다. */

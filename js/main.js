@@ -430,7 +430,8 @@
     if (!mq.matches) { heroWorks.style.removeProperty('--th'); return; }
     var cs = window.getComputedStyle(heroBox), hh = header ? header.offsetHeight : 0;
     var th = window.innerHeight - hh - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - parseFloat(cs.rowGap || 0) - heroGrid.offsetHeight;
-    heroWorks.style.setProperty('--th', Math.max(140, Math.floor(th)) + 'px');
+    /* 썸네일을 한 화면 안에 넣으면 너무 작아지는 높이(430px 미만)에서는 줄이지 않고 제 크기로 둡니다. 이 fr은 안에서 스크롤됩니다. */
+    heroWorks.style.setProperty('--th', (th < 430 ? 2000 : Math.floor(th)) + 'px');
   }
   fitHero();
   window.addEventListener('resize', fitHero);

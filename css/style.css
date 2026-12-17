@@ -397,3 +397,21 @@ h1,h2,h3,h4,p,ul,ol,dl,dd { margin:0; padding:0; } ul,ol { list-style:none; } a 
   .career__tools { order:2; flex:1; font-size:13px; text-align:right; }
   .career__desc { order:3; flex:0 0 100%; font-size:15px; line-height:1.55; word-break:keep-all; }
 }
+
+/* 인트로: 인용문(4줄) + 오른쪽 아래 출처 + 구분선 + 설명 */
+.hero__quote { display:flex; align-items:flex-end; justify-content:space-between; gap:16px 24px; flex-wrap:wrap; margin-top:28px; padding-bottom:28px; border-bottom:1px solid #000; }
+.hero__quote .hero__title { margin-top:0; font-weight:300; line-height:1.36; }
+.hero__by { margin-left:auto; font-family:Georgia, "Times New Roman", serif; font-style:italic; font-weight:700; font-size:16px; text-decoration:underline; text-underline-offset:3px; white-space:nowrap; }
+.hero__desc { max-width:820px; color:#222; word-break:keep-all; }
+@media (min-width:768px) {
+  .hero__grid { align-items:start; }
+  .hero__main { padding-right:48px; }
+  .hero__quote { margin-top:clamp(16px, 2.6vh, 28px); padding-bottom:clamp(18px, 2.8vh, 32px); }
+  .hero__quote .hero__title { font-size:clamp(24px, min(1.7vw + 4px, 4.4vh), 36px); }
+  .hero__desc { margin-top:clamp(18px, 2.8vh, 32px); font-size:clamp(15px, 1.9vh, 18px); line-height:1.65; }
+}
+@media (max-width:767px) {
+  .hero__quote { margin-top:20px; padding-bottom:20px; }
+  .hero__quote .hero__title { font-size:min(21px, 5.6vw); line-height:1.42; word-break:keep-all; }
+  .hero__by { font-size:14px; }
+}

@@ -488,3 +488,10 @@ h1,h2,h3,h4,p,ul,ol,dl,dd { margin:0; padding:0; } ul,ol { list-style:none; } a 
   .contact__info { display:flex; align-items:center; justify-content:center; gap:56px; }
   .contact__list { margin-top:0; padding-left:56px; border-left:1px solid rgba(255,255,255,.3); }
 }
+
+/* 도구 목록: 버튼처럼 보이지 않게 글자로만 놓고, 항목 사이는 가운뎃점(ㆍ)으로 구분합니다. */
+.chips { display:block; margin-top:14px; font-size:17px; line-height:1.9; color:#333; word-break:keep-all; }
+.chip { display:inline; height:auto; padding:0; border:0; border-radius:0; background:none; box-shadow:none; font-size:inherit; font-weight:400; color:inherit; white-space:nowrap; }
+.chip:not(:last-child)::after { content:"\00a0ㆍ\00a0\200B"; color:#8f8f8f; white-space:normal; }
+.tools { grid-template-columns:repeat(3, minmax(0, 1fr)); }
+@media (max-width:767px) { .chips { margin-top:10px; font-size:15px; } .tools { grid-template-columns:minmax(0, 1fr); } }

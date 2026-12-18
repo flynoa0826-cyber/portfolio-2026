@@ -460,3 +460,136 @@
   }
   list.addEventListener('scroll', function () { if (!t) { t = true; window.requestAnimationFrame(sync); } }, { passive: true });
 })();
+
+
+/* 첫 화면 배경의 와이어프레임 3D 도형: 큐브, 구, UV 구, 아이코 구, 원기둥, 원뿔, 토러스.
+   선으로만 그립니다. 모두 천천히 떠다니며 회전하고, 마우스가 가까이 오면 밀려나면서 더 빨리 돕니다. */
+(function () {
+  'use strict';
+  var cv = document.querySelector('.hero__wire'), hero = document.querySelector('.hero');
+  if (!cv || !hero || !cv.getContext) { return; }
+  var mq = window.matchMedia('(min-width:768px) and (hover:hover) and (pointer:fine)');
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ctx = cv.getContext('2d'), W = 0, H = 0, dpr = 1, TAU = Math.PI * 2;
+
+  function ring(v, n, r, y) { var s = v.length; for (var i = 0; i < n; i++) { var a = TAU * i / n; v.push([Math.cos(a) * r, y, Math.sin(a) * r]); } return s; }
+  function cube() {
+    var v = [], e = [], i, j;
+    for (i = 0; i < 8; i++) { v.push([i & 1 ? 0.62 : -0.62, i & 2 ? 0.62 : -0.62, i & 4 ? 0.62 : -0.62]); }
+    for (i = 0; i < 8; i++) { for (j = 1; j < 8; j <<= 1) { if (!(i & j)) { e.push([i, i | j]); } } }
+    return { v: v, e: e };
+  }
+  function uvSphere(seg, rings) {
+    var v = [], e = [], r, s, starts = [];
+    for (r = 1; r < rings; r++) { var p = Math.PI * r / rings; starts.push(ring(v, seg, Math.sin(p), Math.cos(p))); }
+    var top = v.length; v.push([0, 1, 0]); var bot = v.length; v.push([0, -1, 0]);
+    for (r = 0; r < starts.length; r++) {
+      for (s = 0; s < seg; s++) {
+        e.push([starts[r] + s, starts[r] + (s + 1) % seg]);
+        if (r < starts.length - 1) { e.push([starts[r] + s, starts[r + 1] + s]); }
+      }
+    }
+    for (s = 0; s < seg; s++) { e.push([top, starts[0] + s]); e.push([bot, starts[starts.length - 1] + s]); }
+    return { v: v, e: e };
+  }
+  function icoSphere() {
+    var t = (1 + Math.sqrt(5)) / 2, v = [[-1, t, 0], [1, t, 0], [-1, -t, 0], [1, -t, 0], [0, -1, t], [0, 1, t], [0, -1, -t], [0, 1, -t], [t, 0, -1], [t, 0, 1], [-t, 0, -1], [-t, 0, 1]];
+    var f = [[0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11], [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8], [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9], [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1]];
+    var mid = {}, e = [], seen = {}, nf = [], i;
+    function norm(p) { var l = Math.sqrt(p[0] * p[0] + p[1] * p[1] + p[2] * p[2]); return [p[0] / l, p[1] / l, p[2] / l]; }
+    for (i = 0; i < v.length; i++) { v[i] = norm(v[i]); }
+    function m(a, b) { var k = a < b ? a + '_' + b : b + '_' + a; if (mid[k] === undefined) { mid[k] = v.length; v.push(norm([(v[a][0] + v[b][0]) / 2, (v[a][1] + v[b][1]) / 2, (v[a][2] + v[b][2]) / 2])); } return mid[k]; }
+    for (i = 0; i < f.length; i++) { var a = f[i][0], b = f[i][1], c = f[i][2], ab = m(a, b), bc = m(b, c), ca = m(c, a); nf.push([a, ab, ca], [b, bc, ab], [c, ca, bc], [ab, bc, ca]); }
+    function add(a, b) { var k = a < b ? a + '_' + b : b + '_' + a; if (!seen[k]) { seen[k] = 1; e.push([a, b]); } }
+    for (i = 0; i < nf.length; i++) { add(nf[i][0], nf[i][1]); add(nf[i][1], nf[i][2]); add(nf[i][2], nf[i][0]); }
+    return { v: v, e: e };
+  }
+  function cylinder(n) {
+    var v = [], e = [], a = ring(v, n, 0.62, 0.8), b = ring(v, n, 0.62, -0.8), i;
+    for (i = 0; i < n; i++) { e.push([a + i, a + (i + 1) % n], [b + i, b + (i + 1) % n], [a + i, b + i]); }
+    return { v: v, e: e };
+  }
+  function cone(n) {
+    var v = [], e = [], b = ring(v, n, 0.72, -0.7), i, top = v.length; v.push([0, 0.9, 0]);
+    for (i = 0; i < n; i++) { e.push([b + i, b + (i + 1) % n], [b + i, top]); }
+    return { v: v, e: e };
+  }
+  function torus(maj, min) {
+    var v = [], e = [], i, j;
+    for (i = 0; i < maj; i++) { var a = TAU * i / maj; for (j = 0; j < min; j++) { var b = TAU * j / min, r = 0.68 + 0.3 * Math.cos(b); v.push([Math.cos(a) * r, 0.3 * Math.sin(b), Math.sin(a) * r]); } }
+    for (i = 0; i < maj; i++) { for (j = 0; j < min; j++) { var k = i * min + j; e.push([k, i * min + (j + 1) % min], [k, ((i + 1) % maj) * min + j]); } }
+    return { v: v, e: e };
+  }
+
+  /* side: -1 왼쪽 여백, 1 오른쪽 여백. u: 여백 안 가로 위치(0=화면 끝, 1=본문 쪽), y: 세로 위치(0~1), r: 반지름(px).
+     가로·세로 위치와 크기를 서로 어긋나게 두어 한 줄로 서지 않게 합니다. */
+  var defs = [
+    { g: cube(), side: -1, u: 0.34, y: 0.17, r: 96 },
+    { g: uvSphere(16, 8), side: 1, u: 0.52, y: 0.13, r: 118 },
+    { g: icoSphere(), side: -1, u: 0.66, y: 0.49, r: 78 },
+    { g: uvSphere(24, 12), side: 1, u: 0.22, y: 0.44, r: 84 },
+    { g: cylinder(20), side: -1, u: 0.22, y: 0.82, r: 104 },
+    { g: cone(20), side: 1, u: 0.70, y: 0.70, r: 92 },
+    { g: torus(26, 10), side: 1, u: 0.30, y: 0.93, r: 122 }
+  ];
+  var objs = defs.map(function (d, i) {
+    return { g: d.g, d: d, x: 0, y: 0, ox: 0, oy: 0, ax: i * 0.9, ay: i * 1.7, az: i * 0.4,
+      sx: 0.05 + 0.021 * (i % 4), sy: 0.07 + 0.017 * ((i * 3) % 5), sz: 0.02 + 0.008 * (i % 3),
+      px: 9 + i * 1.9, py: 11 + ((i * 5) % 7) * 1.3, amp: 16 + (i % 3) * 7, ph: i * 2.1, boost: 0, near: 0 };
+  });
+
+  var mx = -9999, my = -9999, running = false, visible = true, last = 0, t = 0;
+  function place() {
+    var m = Math.max(0, (W - 1200) / 2);
+    objs.forEach(function (o) {
+      var d = o.d, inset = m >= 150 ? m * d.u : (d.u - 0.62) * d.r * 1.5;
+      o.bx = d.side < 0 ? inset : W - inset; o.by = H * d.y;
+    });
+  }
+  function resize() {
+    var r = hero.getBoundingClientRect(); W = Math.round(r.width); H = Math.round(r.height); dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); place();
+  }
+  function draw(dt) {
+    ctx.clearRect(0, 0, W, H); ctx.lineWidth = 1; ctx.lineJoin = 'round';
+    for (var k = 0; k < objs.length; k++) {
+      var o = objs[k], g = o.g, i;
+      var fx = o.bx + Math.sin(t / o.px * TAU + o.ph) * o.amp, fy = o.by + Math.cos(t / o.py * TAU + o.ph) * o.amp * 0.8;
+      var dx = fx + o.ox - mx, dy = fy + o.oy - my, dist = Math.sqrt(dx * dx + dy * dy), reach = o.d.r + 220, tx = 0, ty = 0, near = 0;
+      if (dist < reach) { near = 1 - dist / reach; var push = near * near * 90, inv = 1 / (dist || 1); tx = dx * inv * push; ty = dy * inv * push; }
+      var kf = 1 - Math.pow(0.001, dt);
+      o.ox += (tx - o.ox) * kf * 0.55; o.oy += (ty - o.oy) * kf * 0.55; o.near += (near - o.near) * kf * 0.7; o.boost += (near * 1.4 - o.boost) * kf * 0.5;
+      o.ax += o.sx * (1 + o.boost * 5) * dt; o.ay += o.sy * (1 + o.boost * 5) * dt; o.az += o.sz * dt;
+      var ca = Math.cos(o.ax), sa = Math.sin(o.ax), cb = Math.cos(o.ay), sb = Math.sin(o.ay), cc = Math.cos(o.az), sc = Math.sin(o.az);
+      var cx = fx + o.ox, cy = fy + o.oy, R = o.d.r, P = new Array(g.v.length);
+      for (i = 0; i < g.v.length; i++) {
+        var p = g.v[i], x = p[0], y = p[1], z = p[2];
+        var y1 = y * ca - z * sa, z1 = y * sa + z * ca, x2 = x * cb + z1 * sb, z2 = -x * sb + z1 * cb, x3 = x2 * cc - y1 * sc, y3 = x2 * sc + y1 * cc;
+        var s = 3.2 / (3.2 + z2);
+        P[i] = [cx + x3 * R * s, cy - y3 * R * s];
+      }
+      ctx.strokeStyle = 'rgba(0,0,0,' + (0.15 + o.near * 0.3).toFixed(3) + ')';
+      ctx.beginPath();
+      for (i = 0; i < g.e.length; i++) { var a = P[g.e[i][0]], b = P[g.e[i][1]]; ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); }
+      ctx.stroke();
+    }
+  }
+  function frame(now) {
+    if (!running) { return; }
+    var dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now; t += dt; draw(dt);
+    window.requestAnimationFrame(frame);
+  }
+  function update() {
+    var on = mq.matches && visible;
+    if (on && !running) { resize(); if (still) { draw(0.016); return; } running = true; last = performance.now(); window.requestAnimationFrame(frame); }
+    else if (!on) { running = false; }
+  }
+  window.addEventListener('mousemove', function (e) { var r = hero.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; }, { passive: true });
+  document.addEventListener('mouseleave', function () { mx = -9999; my = -9999; });
+  window.addEventListener('resize', function () { if (mq.matches) { resize(); if (still) { draw(0.016); } } });
+  window.addEventListener('load', function () { if (mq.matches) { resize(); } });
+  if (window.ResizeObserver) { new ResizeObserver(function () { if (mq.matches) { resize(); } }).observe(hero); }
+  if (window.IntersectionObserver) { new IntersectionObserver(function (en) { visible = en[0].isIntersecting; update(); }).observe(hero); }
+  if (mq.addEventListener) { mq.addEventListener('change', update); }
+  update();
+})();

@@ -433,3 +433,12 @@ h1,h2,h3,h4,p,ul,ol,dl,dd { margin:0; padding:0; } ul,ol { list-style:none; } a 
 
 .mo { display:none; }
 @media (max-width:767px) { br.mo { display:inline; } .contact__title { word-break:keep-all; } }
+
+/* 인트로 타이틀: PC 36px 고정. 타이틀 아래 선 → 코멘트 4줄. 썸네일은 줄이지 않고 제 크기로 아래에 둡니다. */
+.hero__intro .hero__title { padding-bottom:28px; border-bottom:1px solid #000; }
+@media (min-width:768px) {
+  .hero__intro .hero__title { font-size:36px; padding-bottom:clamp(24px, 3.6vh, 40px); }
+  .hero__intro .hero__desc { line-height:1.7; }
+  .hero__works li { width:calc((100% - 2 * var(--g)) / 3); }
+}
+@media (max-width:767px) { .hero__intro .hero__title { padding-bottom:20px; } }

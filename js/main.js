@@ -521,29 +521,39 @@
     return { v: v, e: e };
   }
 
-  /* side: -1 왼쪽 여백, 1 오른쪽 여백. u: 여백 안 가로 위치(0=화면 끝, 1=본문 쪽), y: 세로 위치(0~1), r: 반지름(px).
-     가로·세로 위치와 크기를 서로 어긋나게 두어 한 줄로 서지 않게 합니다. */
-  var defs = [
-    { g: cube(), side: -1, u: 0.34, y: 0.17, r: 96 },
-    { g: uvSphere(16, 8), side: 1, u: 0.52, y: 0.13, r: 118 },
-    { g: icoSphere(), side: -1, u: 0.66, y: 0.49, r: 78 },
-    { g: uvSphere(24, 12), side: 1, u: 0.22, y: 0.44, r: 84 },
-    { g: cylinder(20), side: -1, u: 0.22, y: 0.82, r: 104 },
-    { g: cone(20), side: 1, u: 0.70, y: 0.70, r: 92 },
-    { g: torus(26, 10), side: 1, u: 0.30, y: 0.93, r: 122 }
+  /* 묶음(그룹)으로 배치합니다: 3개 묶음, 2개 묶음, 혼자 있는 것 2개. 크기는 열 때마다 달라집니다.
+     가장 큰 반지름은 118px을 넘지 않고, 가장 작은 것은 큰 것의 1/3 정도입니다.
+     2개 이상 모인 묶음에는 큰 것 하나와 그 1/3 크기가 반드시 함께 들어가며, 같은 크기끼리 모이지 않습니다. */
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  var shapes = [cube(), uvSphere(16, 8), icoSphere(), uvSphere(24, 12), cylinder(20), cone(20), torus(26, 10)];
+  shapes.sort(function () { return Math.random() - 0.5; });
+  var plan = [
+    { side: -1, u: [0.38, 0.56], y: [0.17, 0.27], n: 3 },
+    { side: 1, u: [0.36, 0.58], y: [0.13, 0.23], n: 2 },
+    { side: 1, u: [0.26, 0.66], y: [0.60, 0.78], n: 1 },
+    { side: -1, u: [0.28, 0.66], y: [0.70, 0.84], n: 1 }
   ];
-  var objs = defs.map(function (d, i) {
-    return { g: d.g, d: d, x: 0, y: 0, ox: 0, oy: 0, ax: i * 0.9, ay: i * 1.7, az: i * 0.4,
-      sx: 0.05 + 0.021 * (i % 4), sy: 0.07 + 0.017 * ((i * 3) % 5), sz: 0.02 + 0.008 * (i % 3),
-      px: 9 + i * 1.9, py: 11 + ((i * 5) % 7) * 1.3, amp: 16 + (i % 3) * 7, ph: i * 2.1, boost: 0, near: 0 };
+  var objs = [], si = 0, soloBig = Math.random() < 0.5;
+  plan.forEach(function (g, gi) {
+    var big = g.n > 1 ? rnd(92, 118) : (gi === 2) === soloBig ? rnd(84, 112) : rnd(34, 52);
+    var grp = { side: g.side, u: rnd(g.u[0], g.u[1]), y: rnd(g.y[0], g.y[1]), r: big, px: rnd(11, 17), py: rnd(13, 19), ph: rnd(0, TAU), amp: rnd(14, 24) };
+    var a0 = rnd(0, TAU), sizes = [big];
+    if (g.n > 1) { sizes.push(big / 3 * rnd(1, 1.12)); }
+    if (g.n > 2) { sizes.push(big * rnd(0.52, 0.62)); }
+    sizes.forEach(function (r, k) {
+      var ang = k === 0 ? 0 : k === 1 ? a0 : a0 + rnd(1.9, 3.3), dist = k === 0 ? 0 : big * 0.82 + r * 0.9 + rnd(6, 20);
+      objs.push({ g: shapes[si++], d: { r: r }, grp: grp, offx: Math.cos(ang) * dist, offy: Math.sin(ang) * dist, ox: 0, oy: 0,
+        ax: rnd(0, TAU), ay: rnd(0, TAU), az: rnd(0, TAU), sx: rnd(0.05, 0.12), sy: rnd(0.07, 0.15), sz: rnd(0.02, 0.04),
+        wp: rnd(5, 9), wph: rnd(0, TAU), wamp: k === 0 ? 0 : rnd(4, 8), boost: 0, near: 0 });
+    });
   });
 
   var mx = -9999, my = -9999, running = false, visible = true, last = 0, t = 0;
   function place() {
     var m = Math.max(0, (W - 1200) / 2);
     objs.forEach(function (o) {
-      var d = o.d, inset = m >= 150 ? m * d.u : (d.u - 0.62) * d.r * 1.5;
-      o.bx = d.side < 0 ? inset : W - inset; o.by = H * d.y;
+      var g = o.grp, inset = m >= 150 ? m * g.u : (g.u - 0.62) * g.r * 1.5;
+      o.bx = (g.side < 0 ? inset : W - inset) + o.offx; o.by = H * g.y + o.offy;
     });
   }
   function resize() {
@@ -554,7 +564,7 @@
     ctx.clearRect(0, 0, W, H); ctx.lineWidth = 1; ctx.lineJoin = 'round';
     for (var k = 0; k < objs.length; k++) {
       var o = objs[k], g = o.g, i;
-      var fx = o.bx + Math.sin(t / o.px * TAU + o.ph) * o.amp, fy = o.by + Math.cos(t / o.py * TAU + o.ph) * o.amp * 0.8;
+      var G = o.grp, fx = o.bx + Math.sin(t / G.px * TAU + G.ph) * G.amp + Math.sin(t / o.wp * TAU + o.wph) * o.wamp, fy = o.by + Math.cos(t / G.py * TAU + G.ph) * G.amp * 0.8 + Math.cos(t / o.wp * TAU + o.wph) * o.wamp;
       var dx = fx + o.ox - mx, dy = fy + o.oy - my, dist = Math.sqrt(dx * dx + dy * dy), reach = o.d.r + 220, tx = 0, ty = 0, near = 0;
       if (dist < reach) { near = 1 - dist / reach; var push = near * near * 90, inv = 1 / (dist || 1); tx = dx * inv * push; ty = dy * inv * push; }
       var kf = 1 - Math.pow(0.001, dt);

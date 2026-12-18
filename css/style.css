@@ -476,3 +476,9 @@ h1,h2,h3,h4,p,ul,ol,dl,dd { margin:0; padding:0; } ul,ol { list-style:none; } a 
   .contact { padding:var(--sec) 0 28px; }
   .footer { margin-top:var(--sub); }
 }
+
+/* 업무 항목 표: 마지막 줄 아래에도 위와 같은 선을 넣어 닫습니다. */
+.duty:last-child { padding-bottom:28px; border-bottom:1px solid var(--line); }
+@media (min-width:768px) {
+  .duty:nth-last-child(-n+2) { padding-bottom:clamp(20px, 4vh, 56px); border-bottom:1px solid var(--line); }
+}

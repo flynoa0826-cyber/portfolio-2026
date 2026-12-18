@@ -464,15 +464,15 @@
      도형은 섹션에 붙어 있어서 스크롤하면 내용과 함께 위로 올라갑니다. */
   function rnd(a, b) { return a + Math.random() * (b - a); }
   var shapes = [cube(), uvSphere(16, 8), icoSphere(), uvSphere(24, 12), cylinder(20), cone(20), torus(26, 10)];
-  var objs = [], nextY = rnd(120, 220), side = Math.random() < 0.5 ? -1 : 1, lastN = 0, bag = [], cnt = 0;
+  var objs = [], nextY = rnd(120, 220), side = Math.random() < 0.5 ? -1 : 1, bag = [], cnt = 0, multi = 0;
   function pick() { if (!bag.length) { bag = shapes.slice().sort(function () { return Math.random() - 0.5; }); } return bag.pop(); }
-  function addGroup(y) {
-    var n = Math.random() < 0.3 ? 1 : Math.random() < 0.55 ? 2 : 3;
-    if (n === 1 && lastN === 1) { n = 3; }
-    lastN = n;
-    var big = n > 1 ? rnd(88, 118) : rnd(34, 112);
-    var zone = cnt % 3 === 2 ? 0 : side; cnt++; /* 세 번에 한 번은 가운데(작업물 카드 사이·뒤)에 둡니다 */
-    var grp = { side: zone, cx: rnd(-430, 430), u: rnd(0.24, 0.7), y: y, r: big, px: rnd(11, 17), py: rnd(13, 19), ph: rnd(0, TAU), amp: rnd(14, 24) };
+  function addGroup(y, el, mode) {
+    /* 대부분은 1개짜리입니다. 여러 개가 모인 묶음은 섹션 전체에서 4개뿐입니다(좌우 여백의 2·6·10·14번째 자리). */
+    var n = 1;
+    if (!el) { if (cnt % 4 === 1 && multi < 4) { n = Math.random() < 0.5 ? 2 : 3; multi++; } cnt++; }
+    var big = el ? rnd(36, 100) : n > 1 ? rnd(88, 118) : rnd(34, 112);
+    var zone = el ? 0 : side; /* el이 있으면 그 작업물 카드 옆 틈·아래 틈에 둡니다(카드 뒤) */
+    var grp = { side: zone, el: el || null, mode: mode || 0, cx: rnd(-1, 1), u: rnd(0.24, 0.7), y: y, r: big, px: rnd(11, 17), py: rnd(13, 19), ph: rnd(0, TAU), amp: rnd(14, 24) };
     var a0 = rnd(0, TAU), sizes = [big];
     if (n > 1) { sizes.push(big / 3 * rnd(1, 1.12)); }
     if (n > 2) { sizes.push(big * rnd(0.52, 0.62)); }
@@ -484,13 +484,28 @@
     });
     if (zone !== 0) { side = Math.random() < 0.8 ? -side : side; }
   }
-  function ensure(secH) { while (nextY < secH - 140) { addGroup(nextY); nextY += rnd(230, 380); } }
+  var midDone = false;
+  function ensure(secH) {
+    while (nextY < secH - 140) { addGroup(nextY); nextY += rnd(250, 390); }
+    if (!midDone) {
+      var cards = hero.querySelectorAll('.work');
+      if (cards.length) { midDone = true; for (var c = 0; c < cards.length; c++) { addGroup(0, cards[c], 0); addGroup(0, cards[c], 1); } }
+    }
+  }
 
   var mx = -9999, my = -9999, running = false, visible = true, last = 0, t = 0;
   function place() {
     var m = Math.max(0, (W - 1200) / 2);
+    var hr = hero.getBoundingClientRect();
     objs.forEach(function (o) {
-      var g = o.grp, inset = m >= 150 ? m * g.u : (g.u - 0.62) * g.r * 1.5;
+      var g = o.grp, inset, cr;
+      if (g.el) { /* mode 0: 두 열 사이 틈, mode 1: 카드 아래(다음 카드와의 사이) */
+        cr = (g.el.querySelector('.work__media') || g.el).getBoundingClientRect();
+        if (g.mode === 0) { o.bx = W / 2 + g.cx * 24 + o.offx; o.by = cr.top - hr.top + cr.height * g.u + o.offy; }
+        else { o.bx = cr.left - hr.left + cr.width * (0.5 + g.cx * 0.3) + o.offx; o.by = cr.bottom - hr.top + 80 + o.offy; }
+        return;
+      }
+      inset = m >= 150 ? m * g.u : (g.u - 0.62) * g.r * 1.5;
       o.bx = (g.side === 0 ? W / 2 + g.cx : g.side < 0 ? inset : W - inset) + o.offx; o.by = g.y + o.offy;
     });
   }
@@ -519,7 +534,7 @@
         var s = 3.2 / (3.2 + z2);
         P[i] = [cx + x3 * R * s, cy - y3 * R * s];
       }
-      ctx.strokeStyle = 'rgba(255,255,255,' + (0.13 + o.near * 0.15).toFixed(3) + ')';
+      ctx.strokeStyle = 'rgba(255,255,255,0.13)';
       ctx.beginPath();
       for (i = 0; i < g.e.length; i++) { var a = P[g.e[i][0]], b = P[g.e[i][1]]; ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); }
       ctx.stroke();

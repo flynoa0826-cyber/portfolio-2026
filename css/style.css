@@ -455,3 +455,10 @@ h1,h2,h3,h4,p,ul,ol,dl,dd { margin:0; padding:0; } ul,ol { list-style:none; } a 
   .hero__info dd { font-size:24px; }
   .hero__cta { width:100%; }
 }
+
+/* 첫 화면 채우기(768px 이상): 화면이 내용보다 높으면 썸네일은 화면 아래 끝에 맞추고, 남는 높이는 글 영역 위아래로 나눕니다. */
+@media (min-width:768px) {
+  .hero > .container { grid-template-rows:1fr auto; align-content:stretch; }
+  .hero__intro { align-self:center; }
+  .hero__works { align-self:end; }
+}

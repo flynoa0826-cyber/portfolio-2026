@@ -495,3 +495,10 @@ h1,h2,h3,h4,p,ul,ol,dl,dd { margin:0; padding:0; } ul,ol { list-style:none; } a 
 .chip:not(:last-child)::after { content:"\00a0ㆍ\00a0\200B"; color:#8f8f8f; white-space:normal; }
 .tools { grid-template-columns:repeat(3, minmax(0, 1fr)); }
 @media (max-width:767px) { .chips { margin-top:10px; font-size:15px; } .tools { grid-template-columns:minmax(0, 1fr); } }
+
+/* 업무 항목(768px 이상): 설명은 줄바꿈 없이 한 줄, 선과 내용 사이의 위·아래 여백은 같은 값(40px). */
+@media (min-width:768px) {
+  .screen--finance .duties, .duties { row-gap:0; }
+  .screen--finance .duty, .duty, .duty:nth-last-child(-n+2) { align-items:center; padding-top:40px; padding-bottom:40px; }
+  .duty__desc { max-width:none; white-space:nowrap; }
+}

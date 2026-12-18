@@ -430,3 +430,6 @@ h1,h2,h3,h4,p,ul,ol,dl,dd { margin:0; padding:0; } ul,ol { list-style:none; } a 
 
 .stat__nb { white-space:nowrap; }
 @media (min-width:768px) { .stat:not(.is-open) .stat__nb { display:block; margin-top:2px; font-size:13px; letter-spacing:-0.03em; } }
+
+.mo { display:none; }
+@media (max-width:767px) { br.mo { display:inline; } .contact__title { word-break:keep-all; } }

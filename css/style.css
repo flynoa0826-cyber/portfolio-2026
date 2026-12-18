@@ -482,3 +482,9 @@ h1,h2,h3,h4,p,ul,ol,dl,dd { margin:0; padding:0; } ul,ol { list-style:none; } a 
 @media (min-width:768px) {
   .duty:nth-last-child(-n+2) { padding-bottom:clamp(20px, 4vh, 56px); border-bottom:1px solid var(--line); }
 }
+
+/* 연락처 카드(768px 이상): 이름 | Email | Phone 을 한 줄에 세 칸으로 놓습니다. */
+@media (min-width:768px) {
+  .contact__info { display:flex; align-items:center; justify-content:center; gap:56px; }
+  .contact__list { margin-top:0; padding-left:56px; border-left:1px solid rgba(255,255,255,.3); }
+}

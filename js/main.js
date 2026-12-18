@@ -464,15 +464,20 @@
      도형은 섹션에 붙어 있어서 스크롤하면 내용과 함께 위로 올라갑니다. */
   function rnd(a, b) { return a + Math.random() * (b - a); }
   var shapes = [cube(), uvSphere(16, 8), icoSphere(), uvSphere(24, 12), cylinder(20), cone(20), torus(26, 10)];
-  var objs = [], nextY = rnd(120, 220), side = Math.random() < 0.5 ? -1 : 1, bag = [], cnt = 0, multi = 0;
+  /* 정해진 자리표에 따라 놓습니다: 묶음 4개 + 1개짜리 10개. 자리는 섹션 높이의 비율(f)과 구역(L 왼쪽 여백, R 오른쪽 여백, C 두 열 사이)으로
+     위에서 아래까지 좌우 번갈아 고르게 나눠 두고, 그 자리 안에서만 위치·크기를 조금씩 흩습니다. T는 제목 오른쪽 빈자리(묶음 1 + 1개짜리 1). */
+  var objs = [], bag = [], built = false;
+  var SLOTS = [
+    { z: 'T', n: 3, r: 104 }, { z: 'S', n: 1, r: 50 },
+    { z: 'L', f: 0.07, n: 1, r: 96, u: 0.56 }, { z: 'R', f: 0.17, n: 1, r: 74, u: 0.42 }, { z: 'C', f: 0.22, n: 1, r: 92 },
+    { z: 'L', f: 0.30, n: 2, r: 108, u: 0.5 }, { z: 'R', f: 0.38, n: 1, r: 44, u: 0.6 }, { z: 'L', f: 0.50, n: 1, r: 62, u: 0.4 },
+    { z: 'R', f: 0.57, n: 3, r: 100, u: 0.52 }, { z: 'C', f: 0.65, n: 1, r: 104 }, { z: 'R', f: 0.76, n: 1, r: 90, u: 0.44 },
+    { z: 'L', f: 0.83, n: 2, r: 96, u: 0.54 }, { z: 'C', f: 0.90, n: 1, r: 84 }, { z: 'L', f: 0.94, n: 1, r: 40, u: 0.42 }
+  ];
   function pick() { if (!bag.length) { bag = shapes.slice().sort(function () { return Math.random() - 0.5; }); } return bag.pop(); }
-  function addGroup(y, el, mode) {
-    /* 대부분은 1개짜리입니다. 여러 개가 모인 묶음은 섹션 전체에서 4개뿐입니다(좌우 여백의 2·6·10·14번째 자리). */
-    var n = 1;
-    if (!el) { if (cnt % 4 === 1 && multi < 4) { n = Math.random() < 0.5 ? 2 : 3; multi++; } cnt++; }
-    var big = el ? rnd(36, 100) : n > 1 ? rnd(88, 118) : rnd(34, 112);
-    var zone = el ? 0 : side; /* el이 있으면 그 작업물 카드 옆 틈·아래 틈에 둡니다(카드 뒤) */
-    var grp = { side: zone, el: el || null, mode: mode || 0, cx: rnd(-1, 1), u: rnd(0.24, 0.7), y: y, r: big, px: rnd(11, 17), py: rnd(13, 19), ph: rnd(0, TAU), amp: rnd(14, 24) };
+  function addGroup(sl) {
+    var n = sl.n, big = sl.r + rnd(-5, 5);
+    var grp = { z: sl.z, f: (sl.f || 0) + rnd(-0.01, 0.01), u: (sl.u || 0.5) + rnd(-0.05, 0.05), cx: rnd(-1, 1), r: big, px: rnd(11, 17), py: rnd(13, 19), ph: rnd(0, TAU), amp: rnd(12, 20) };
     var a0 = rnd(0, TAU), sizes = [big];
     if (n > 1) { sizes.push(big / 3 * rnd(1, 1.12)); }
     if (n > 2) { sizes.push(big * rnd(0.52, 0.62)); }
@@ -482,36 +487,26 @@
         ax: rnd(0, TAU), ay: rnd(0, TAU), az: rnd(0, TAU), sx: rnd(0.05, 0.12), sy: rnd(0.07, 0.15), sz: rnd(0.02, 0.04),
         wp: rnd(5, 9), wph: rnd(0, TAU), wamp: k === 0 ? 0 : rnd(4, 8), boost: 0, near: 0 });
     });
-    if (zone !== 0) { side = Math.random() < 0.8 ? -side : side; }
   }
-  var midDone = false;
-  function ensure(secH) {
-    while (nextY < secH - 140) { addGroup(nextY); nextY += rnd(250, 390); }
-    if (!midDone) {
-      var cards = hero.querySelectorAll('.work');
-      if (cards.length) { midDone = true; for (var c = 0; c < cards.length; c++) { addGroup(0, cards[c], 0); addGroup(0, cards[c], 1); } }
-    }
-  }
+  function ensure() { if (!built) { built = true; SLOTS.forEach(addGroup); } }
 
   var mx = -9999, my = -9999, running = false, visible = true, last = 0, t = 0;
   function place() {
-    var m = Math.max(0, (W - 1200) / 2);
-    var hr = hero.getBoundingClientRect();
+    var m = Math.max(0, (W - 1200) / 2), hr = hero.getBoundingClientRect(), secH = hero.offsetHeight;
+    var c2 = hero.querySelectorAll('.work')[1], cr = c2 ? (c2.querySelector('.work__media') || c2).getBoundingClientRect() : null;
+    var top2 = cr ? cr.top - hr.top : 500, cxr = cr ? cr.left - hr.left + cr.width / 2 : W / 2 + 330, rr = cr ? cr.right - hr.left : W / 2 + 600;
     objs.forEach(function (o) {
-      var g = o.grp, inset, cr;
-      if (g.el) { /* mode 0: 두 열 사이 틈, mode 1: 카드 아래(다음 카드와의 사이) */
-        cr = (g.el.querySelector('.work__media') || g.el).getBoundingClientRect();
-        if (g.mode === 0) { o.bx = W / 2 + g.cx * 24 + o.offx; o.by = cr.top - hr.top + cr.height * g.u + o.offy; }
-        else { o.bx = cr.left - hr.left + cr.width * (0.5 + g.cx * 0.3) + o.offx; o.by = cr.bottom - hr.top + 80 + o.offy; }
-        return;
-      }
-      inset = m >= 150 ? m * g.u : (g.u - 0.62) * g.r * 1.5;
-      o.bx = (g.side === 0 ? W / 2 + g.cx : g.side < 0 ? inset : W - inset) + o.offx; o.by = g.y + o.offy;
+      var g = o.grp, inset = m >= 150 ? m * g.u : (g.u - 0.62) * g.r * 1.5, x, y = g.f * secH;
+      if (g.z === 'T') { x = cxr - 30; y = top2 * 0.5; }
+      else if (g.z === 'S') { x = Math.min(rr + Math.max(150, m * 0.45), W - 80); y = top2 * 0.42; }
+      else if (g.z === 'C') { x = W / 2 + g.cx * 20; }
+      else { x = g.z === 'L' ? inset : W - inset; }
+      o.bx = x + o.offx; o.by = y + o.offy;
     });
   }
   function resize() {
     var r = cv.getBoundingClientRect(); W = Math.round(r.width); H = Math.round(r.height); dpr = Math.min(window.devicePixelRatio || 1, 2);
-    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ensure(hero.offsetHeight); place();
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ensure(); place();
   }
   function draw(dt) {
     ctx.clearRect(0, 0, W, H); ctx.lineWidth = 1; ctx.lineJoin = 'round';

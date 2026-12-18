@@ -458,50 +458,54 @@
     return { v: v, e: e };
   }
 
-  /* 묶음(그룹)으로 배치합니다: 3개 묶음, 2개 묶음, 혼자 있는 것 2개. 크기는 열 때마다 달라집니다.
+  /* 묶음(그룹)을 섹션 위에서 아래까지 세로로 이어서 놓습니다. 묶음은 1~3개로 이루어지고 좌우 여백에 번갈아 들어갑니다.
      가장 큰 반지름은 118px을 넘지 않고, 가장 작은 것은 큰 것의 1/3 정도입니다.
-     2개 이상 모인 묶음에는 큰 것 하나와 그 1/3 크기가 반드시 함께 들어가며, 같은 크기끼리 모이지 않습니다. */
+     2개 이상 모인 묶음에는 큰 것 하나와 그 1/3 크기가 반드시 함께 들어가며, 같은 크기끼리 모이지 않습니다.
+     도형은 섹션에 붙어 있어서 스크롤하면 내용과 함께 위로 올라갑니다. */
   function rnd(a, b) { return a + Math.random() * (b - a); }
   var shapes = [cube(), uvSphere(16, 8), icoSphere(), uvSphere(24, 12), cylinder(20), cone(20), torus(26, 10)];
-  shapes.sort(function () { return Math.random() - 0.5; });
-  var plan = [
-    { side: -1, u: [0.38, 0.56], y: [0.17, 0.27], n: 3 },
-    { side: 1, u: [0.36, 0.58], y: [0.13, 0.23], n: 2 },
-    { side: 1, u: [0.26, 0.66], y: [0.60, 0.78], n: 1 },
-    { side: -1, u: [0.28, 0.66], y: [0.70, 0.84], n: 1 }
-  ];
-  var objs = [], si = 0, soloBig = Math.random() < 0.5;
-  plan.forEach(function (g, gi) {
-    var big = g.n > 1 ? rnd(92, 118) : (gi === 2) === soloBig ? rnd(84, 112) : rnd(34, 52);
-    var grp = { side: g.side, u: rnd(g.u[0], g.u[1]), y: rnd(g.y[0], g.y[1]), r: big, px: rnd(11, 17), py: rnd(13, 19), ph: rnd(0, TAU), amp: rnd(14, 24) };
+  var objs = [], nextY = rnd(120, 220), side = Math.random() < 0.5 ? -1 : 1, lastN = 0, bag = [], cnt = 0;
+  function pick() { if (!bag.length) { bag = shapes.slice().sort(function () { return Math.random() - 0.5; }); } return bag.pop(); }
+  function addGroup(y) {
+    var n = Math.random() < 0.3 ? 1 : Math.random() < 0.55 ? 2 : 3;
+    if (n === 1 && lastN === 1) { n = 3; }
+    lastN = n;
+    var big = n > 1 ? rnd(88, 118) : rnd(34, 112);
+    var zone = cnt % 3 === 2 ? 0 : side; cnt++; /* 세 번에 한 번은 가운데(작업물 카드 사이·뒤)에 둡니다 */
+    var grp = { side: zone, cx: rnd(-430, 430), u: rnd(0.24, 0.7), y: y, r: big, px: rnd(11, 17), py: rnd(13, 19), ph: rnd(0, TAU), amp: rnd(14, 24) };
     var a0 = rnd(0, TAU), sizes = [big];
-    if (g.n > 1) { sizes.push(big / 3 * rnd(1, 1.12)); }
-    if (g.n > 2) { sizes.push(big * rnd(0.52, 0.62)); }
+    if (n > 1) { sizes.push(big / 3 * rnd(1, 1.12)); }
+    if (n > 2) { sizes.push(big * rnd(0.52, 0.62)); }
     sizes.forEach(function (r, k) {
       var ang = k === 0 ? 0 : k === 1 ? a0 : a0 + rnd(1.9, 3.3), dist = k === 0 ? 0 : big * 0.82 + r * 0.9 + rnd(6, 20);
-      objs.push({ g: shapes[si++], d: { r: r }, grp: grp, offx: Math.cos(ang) * dist, offy: Math.sin(ang) * dist, ox: 0, oy: 0,
+      objs.push({ g: pick(), d: { r: r }, grp: grp, offx: Math.cos(ang) * dist, offy: Math.sin(ang) * dist, ox: 0, oy: 0, bx: 0, by: 0,
         ax: rnd(0, TAU), ay: rnd(0, TAU), az: rnd(0, TAU), sx: rnd(0.05, 0.12), sy: rnd(0.07, 0.15), sz: rnd(0.02, 0.04),
         wp: rnd(5, 9), wph: rnd(0, TAU), wamp: k === 0 ? 0 : rnd(4, 8), boost: 0, near: 0 });
     });
-  });
+    if (zone !== 0) { side = Math.random() < 0.8 ? -side : side; }
+  }
+  function ensure(secH) { while (nextY < secH - 140) { addGroup(nextY); nextY += rnd(230, 380); } }
 
   var mx = -9999, my = -9999, running = false, visible = true, last = 0, t = 0;
   function place() {
     var m = Math.max(0, (W - 1200) / 2);
     objs.forEach(function (o) {
       var g = o.grp, inset = m >= 150 ? m * g.u : (g.u - 0.62) * g.r * 1.5;
-      o.bx = (g.side < 0 ? inset : W - inset) + o.offx; o.by = H * g.y + o.offy;
+      o.bx = (g.side === 0 ? W / 2 + g.cx : g.side < 0 ? inset : W - inset) + o.offx; o.by = g.y + o.offy;
     });
   }
   function resize() {
     var r = cv.getBoundingClientRect(); W = Math.round(r.width); H = Math.round(r.height); dpr = Math.min(window.devicePixelRatio || 1, 2);
-    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); place();
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ensure(hero.offsetHeight); place();
   }
   function draw(dt) {
     ctx.clearRect(0, 0, W, H); ctx.lineWidth = 1; ctx.lineJoin = 'round';
+    var sc0 = cv.getBoundingClientRect().top - hero.getBoundingClientRect().top; /* 캔버스가 섹션 안에서 내려온 만큼 */
     for (var k = 0; k < objs.length; k++) {
       var o = objs[k], g = o.g, i;
       var G = o.grp, fx = o.bx + Math.sin(t / G.px * TAU + G.ph) * G.amp + Math.sin(t / o.wp * TAU + o.wph) * o.wamp, fy = o.by + Math.cos(t / G.py * TAU + G.ph) * G.amp * 0.8 + Math.cos(t / o.wp * TAU + o.wph) * o.wamp;
+      fy -= sc0;
+      if (fy < -o.d.r - 160 || fy > H + o.d.r + 160) { continue; }
       var dx = fx + o.ox - mx, dy = fy + o.oy - my, dist = Math.sqrt(dx * dx + dy * dy), reach = o.d.r + 220, tx = 0, ty = 0, near = 0;
       if (dist < reach) { near = 1 - dist / reach; var push = near * near * 90, inv = 1 / (dist || 1); tx = dx * inv * push; ty = dy * inv * push; }
       var kf = 1 - Math.pow(0.001, dt);
@@ -515,7 +519,7 @@
         var s = 3.2 / (3.2 + z2);
         P[i] = [cx + x3 * R * s, cy - y3 * R * s];
       }
-      ctx.strokeStyle = 'rgba(255,255,255,' + (0.07 + o.near * 0.11).toFixed(3) + ')';
+      ctx.strokeStyle = 'rgba(255,255,255,' + (0.13 + o.near * 0.15).toFixed(3) + ')';
       ctx.beginPath();
       for (i = 0; i < g.e.length; i++) { var a = P[g.e[i][0]], b = P[g.e[i][1]]; ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); }
       ctx.stroke();

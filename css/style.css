@@ -442,3 +442,16 @@ h1,h2,h3,h4,p,ul,ol,dl,dd { margin:0; padding:0; } ul,ol { list-style:none; } a 
   .hero__works li { width:calc((100% - 2 * var(--g)) / 3); }
 }
 @media (max-width:767px) { .hero__intro .hero__title { padding-bottom:20px; } }
+
+/* 인트로 2단(1024px 이상): 왼쪽 = 타이틀·선·코멘트, 오른쪽 = 경력·메일·전화·View Work를 세로로 쌓은 묶음. 오른쪽 묶음의 위는 타이틀 첫 줄, 아래는 코멘트 끝에 맞춥니다. */
+@media (min-width:1024px) {
+  .hero__intro { display:grid; grid-template-columns:minmax(0, 1fr) 360px; grid-template-areas:"tag tag" "title bar" "desc bar"; column-gap:72px; align-items:start; }
+  .hero__intro .tag { grid-area:tag; justify-self:start; }
+  .hero__intro .hero__title { grid-area:title; }
+  .hero__intro .hero__desc { grid-area:desc; }
+  .hero__bar { grid-area:bar; align-self:stretch; flex-direction:column; align-items:stretch; justify-content:space-between; gap:24px; margin-top:clamp(24px, 4.2vh, 46px); padding:0; border-top:1px solid #000; border-bottom:0; }
+  .hero__info { flex-direction:column; align-items:stretch; }
+  .hero__info > div, .hero__info > div:first-child { padding:16px 4px; border-left:0; border-bottom:1px solid #d9d9d9; }
+  .hero__info dd { font-size:24px; }
+  .hero__cta { width:100%; }
+}

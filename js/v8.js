@@ -1,5 +1,5 @@
 /* V8 스크롤 움직임. 스크롤 위치에 맞춰 요소가 제자리로 올라옵니다.
-   data-rise="px": 아래에서 시작하는 거리 (나란히 놓인 요소는 같은 값을 써야 높이가 맞음)
+   data-rise="px": 아래에서 시작하는 거리 (카드·목록은 낱개가 아니라 묶음에 붙여야 간격이 유지됨)
    data-solid: 투명도는 바꾸지 않음 / data-drift="시작,끝": 화면을 지나는 동안 이동
    '동작 줄이기' 설정이면 모두 멈춘 상태로 보여 줍니다. */
 (function () {
@@ -18,7 +18,7 @@
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function measure() {
     vh = window.innerHeight; pc = window.innerWidth >= 768; max = document.documentElement.scrollHeight - vh;
-    rises.forEach(function (r) { r.t = top(r.el); r.end = Math.min(r.t - vh * 0.62, max); r.start = Math.min(r.t - vh * 1.02, r.end - 1); r.far = pc ? r.d : Math.min(48, r.d * 0.4); });
+    rises.forEach(function (r) { r.t = top(r.el); r.end = Math.min(r.t - vh * (pc ? 0.62 : 0.82), max); r.start = Math.min(r.t - vh * 1.02, r.end - 1); r.far = pc ? r.d : Math.min(48, r.d * 0.4); });
     drifts.forEach(function (r) { var p = r.el.parentNode; r.t = top(p); r.h = p.offsetHeight; r.k = p.offsetWidth / 1200; });
     m.hero = hero.offsetHeight; m.wt = top(works); m.wh = works.offsetHeight; m.ct = top(closing); m.ch = closing.offsetHeight; m.ft = top(foot);
     if (!pc) { cards.forEach(function (c) { c.style.removeProperty('--wy'); }); }

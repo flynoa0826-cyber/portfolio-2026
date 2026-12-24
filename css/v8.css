@@ -1,5 +1,5 @@
 /* 원페이지 V8 — 기본은 모바일, 768px부터 PC. Figma 시안 기준 폭은 375 / 1920 */
-:root { --bg:#f3f1ec; --ink:#0f0f0e; --point:#ff4f1a; --sand:#e7e4dc; --gray:#5f5e5a; --panel:#1b1b1a; --mute:#a3a19b; --line:rgba(15,15,14,.18); --u:max(1px,calc(100vw / 375)); }
+:root { --bg:#f3f1ec; --ink:#0f0f0e; --point:#ff4f1a; --sand:#e7e4dc; --sand-deep:#d9d4c7; --gray:#5f5e5a; --panel:#1b1b1a; --mute:#a3a19b; --line:rgba(15,15,14,.18); --u:max(1px,calc(100vw / 375)); }
 *,*::before,*::after { box-sizing:border-box; }
 html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
 body { margin:0; background:var(--bg); color:var(--ink); font-family:"Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic",sans-serif; font-size:16px; line-height:1.6; letter-spacing:-.01em; word-break:keep-all; overflow-wrap:break-word; overflow-x:clip; -webkit-font-smoothing:antialiased; }
@@ -123,17 +123,18 @@ section[id],footer[id] { scroll-margin-top:64px; }
 .card--black { background:var(--ink); color:var(--bg); }
 .card--black .card__tag { color:var(--point); }
 .card--black .body { color:var(--mute); }
-.card--white { background:#fff; }
+.card--peach { background:#ffc2a8; } /* 배경과 구분되도록 포인트 색의 옅은 단계 */
+.card--peach .body { color:#4a3a33; }
 .card--orange { background:var(--point); }
 .card--orange .body { color:var(--ink); }
 .tasks { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
-.tasks li { padding:20px 16px 24px; border-radius:24px; background:var(--sand); }
+.tasks li { padding:20px 16px 24px; border-radius:24px; background:var(--sand-deep); }
 .tasks img { width:88px; height:88px; animation:float 10s ease-in-out infinite; }
 .tasks li:nth-child(even) img { animation-delay:-5s; }
 @keyframes float { 0%,100% { transform:translateY(-6px); } 50% { transform:translateY(6px); } }
 .tasks h3 { margin-top:16px; font-size:17px; font-weight:700; line-height:23px; letter-spacing:-.02em; }
-.tasks p { margin-top:6px; font-size:14px; color:var(--gray); }
-.stage { position:relative; aspect-ratio:343/420; overflow:hidden; border-radius:24px; background:var(--sand); }
+.tasks p { margin-top:6px; font-size:14px; color:#4d4c48; }
+.stage { position:relative; aspect-ratio:343/420; overflow:hidden; border-radius:24px; background:var(--sand-deep); }
 .stage img { position:absolute; border-radius:clamp(8px,.75vw,14px); will-change:transform; }
 .stage__side { width:38.5%; top:20%; }
 .stage__side--l { left:-8.2%; } .stage__side--r { right:-8.2%; }

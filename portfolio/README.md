@@ -7,6 +7,7 @@
 | Healing Sound | `healing-sound.jpg` |
 | 셀리맥스 | `celimax.jpg` |
 | 환경사이버대학 | `eco-univ.jpg` |
+| Payotter | `payotter.jpg` |
 | 봄직 | `bomjik.jpg` |
 | 트렌드 스튜디오 | `trend-studio.jpg` |
 | 들살이 캠핑샵 | `camping.jpg` |

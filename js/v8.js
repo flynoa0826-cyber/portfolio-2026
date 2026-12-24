@@ -10,7 +10,7 @@
   var rises = $('[data-rise]').map(function (el) { return { el: el, d: +el.dataset.rise, solid: 'solid' in el.dataset }; });
   var drifts = $('[data-drift]').map(function (el) { var v = el.dataset.drift.split(','); return { el: el, a: +v[0], b: +v[1] }; });
   var hero = document.querySelector('.hero__card'), wall = document.querySelector('[data-hero="wall"]'), copy = document.querySelector('[data-hero="content"]');
-  var works = document.querySelector('.works'), cards = $('.work');
+  var works = document.querySelector('.works'), mids = $('.work--c2');
   var closing = document.querySelector('.closing'), pa = document.querySelector('.closing__a'), pb = document.querySelector('.closing__b');
   var mark = document.querySelector('[data-wordmark]'), foot = document.querySelector('.contact');
   var vh = 0, max = 0, pc = true, m = {}, ticking = false;
@@ -21,7 +21,7 @@
     rises.forEach(function (r) { r.t = top(r.el); r.end = Math.min(r.t - vh * (pc ? 0.62 : 0.82), max); r.start = Math.min(r.t - vh * 1.02, r.end - 1); r.far = pc ? r.d : Math.min(48, r.d * 0.4); });
     drifts.forEach(function (r) { var p = r.el.parentNode; r.t = top(p); r.h = p.offsetHeight; r.k = p.offsetWidth / 1200; });
     m.hero = hero.offsetHeight; m.wt = top(works); m.wh = works.offsetHeight; m.ct = top(closing); m.ch = closing.offsetHeight; m.ft = top(foot);
-    if (!pc) { cards.forEach(function (c) { c.style.removeProperty('--wy'); }); }
+    if (!pc) { mids.forEach(function (c) { c.style.removeProperty('--wy'); }); }
     draw();
   }
   function draw() {
@@ -44,8 +44,8 @@
     });
     if (pc && y + vh > m.wt - 200 && y < m.wt + m.wh + 200) {
       var p = clamp((y + vh - m.wt) / (vh + m.wh)), k = Math.min(1, works.offsetWidth / 1200);
-      var side = ((250.6 - 582.4 * p) * k).toFixed(1) + 'px', mid = ((-107.4 + 249.6 * p) * k).toFixed(1) + 'px';
-      cards.forEach(function (c) { c.style.setProperty('--wy', c.classList.contains('work--c2') ? mid : side); });
+      var mid = ((-150 + 270 * p) * k).toFixed(1) + 'px';
+      mids.forEach(function (c) { c.style.setProperty('--wy', mid); }); // 양쪽 열은 제목과의 여백이 벌어지지 않게 고정
     }
     var cp = clamp((y + vh - m.ct) / (vh + m.ch)), s = pc ? 1 : 0.3;
     pa.style.transform = 'translate3d(0,' + ((220 - 400 * cp) * s).toFixed(1) + 'px,0) rotate(' + (cp * 90).toFixed(1) + 'deg)';

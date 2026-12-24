@@ -384,3 +384,8 @@ section[id],footer[id] { scroll-margin-top:64px; }
   .contact__info dd { font-size:18px; }
   .copyright { gap:8px; font-size:13px; }
 }
+@media (min-width:768px) and (max-width:1099px) {
+  .contact { padding-left:40px; padding-right:40px; }
+  .contact__mail { font-size:34px; }
+  .contact__info { gap:40px; }
+}

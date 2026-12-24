@@ -29,7 +29,7 @@
     var y = Math.max(0, window.pageYOffset);
     if (y < m.hero + 200) {
       wall.style.setProperty('--hy', (y * 0.42).toFixed(1) + 'px');
-      copy.style.setProperty('--hy', (y * -0.14).toFixed(1) + 'px');
+      copy.style.setProperty('--hy', Math.round(y * -0.14) + 'px');
     }
     rises.forEach(function (r) {
       var p = r.start < 0 ? 1 : clamp((y - r.start) / (r.end - r.start));
@@ -44,7 +44,7 @@
     });
     if (pc && y + vh > m.wt - 200 && y < m.wt + m.wh + 200) {
       var p = clamp((y + vh - m.wt) / (vh + m.wh)), k = Math.min(1, works.offsetWidth / 1200);
-      var mid = ((-150 + 270 * p) * k).toFixed(1) + 'px';
+      var mid = Math.round((-150 + 270 * p) * k) + 'px';
       mids.forEach(function (c) { c.style.setProperty('--wy', mid); }); // 양쪽 열은 제목과의 여백이 벌어지지 않게 고정
     }
     var cp = clamp((y + vh - m.ct) / (vh + m.ch)), s = pc ? 1 : 0.3;

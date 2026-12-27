@@ -149,6 +149,7 @@ section[id],footer[id] { scroll-margin-top:64px; }
 .works-sec { padding:72px 0 80px; }
 .works { display:grid; gap:56px; }
 .work { position:relative; scroll-margin-top:80px; }
+@media (max-width:767.98px) { #work-daelimbath { order:-3; } #work-payotter { order:-2; } #work-celimax { order:-1; } } /* 모바일 순서: 대림바스, Payotter, 셀리맥스 다음은 HTML 순서 */
 .work__media { overflow:hidden; border-radius:24px; aspect-ratio:384/518; background:var(--ink); }
 .work__media img { width:100%; height:100%; object-fit:cover; }
 .work__text { margin-top:18px; }

@@ -10,7 +10,7 @@
   var rises = $('[data-rise]').map(function (el) { return { el: el, d: +el.dataset.rise, solid: 'solid' in el.dataset }; });
   var drifts = $('[data-drift]').map(function (el) { var v = el.dataset.drift.split(','); return { el: el, a: +v[0], b: +v[1] }; });
   var hero = document.querySelector('.hero__card'), wall = document.querySelector('[data-hero="wall"]'), copy = document.querySelector('[data-hero="content"]');
-  var works = document.querySelector('.works'), mids = $('.work--c2'), sides = $('.work--c1,.work--c3');
+  var works = document.querySelector('.works'), sides = $('.work--c1,.work--c3');
   var closing = document.querySelector('.closing'), pa = document.querySelector('.closing__a'), pb = document.querySelector('.closing__b');
   var mark = document.querySelector('[data-wordmark]'), foot = document.querySelector('.contact');
   var vh = 0, max = 0, pc = true, m = {}, ticking = false;
@@ -21,7 +21,7 @@
     rises.forEach(function (r) { r.t = top(r.el); r.end = Math.min(r.t - vh * (pc ? 0.62 : 0.82), max); r.start = Math.min(r.t - vh * 1.02, r.end - 1); r.far = pc ? r.d : Math.min(48, r.d * 0.4); });
     drifts.forEach(function (r) { var p = r.el.parentNode; r.t = top(p); r.h = p.offsetHeight; r.k = p.offsetWidth / 1200; });
     m.hero = hero.offsetHeight; m.wt = top(works); m.wh = works.offsetHeight; m.ct = top(closing); m.ch = closing.offsetHeight; m.ft = top(foot);
-    if (!pc) { mids.concat(sides).forEach(function (c) { c.style.removeProperty('--wy'); }); }
+    if (!pc) { sides.forEach(function (c) { c.style.removeProperty('--wy'); }); }
     draw();
   }
   function draw() {
@@ -43,11 +43,9 @@
       r.el.style.transform = 'translate3d(0,' + ((r.a + (r.b * (pc ? 1 : 0.35) - r.a) * p) * r.k).toFixed(1) + 'px,0)';
     });
     if (pc && y + vh > m.wt - 200 && y < m.wt + m.wh + 200) {
-      // 스크롤하면 가운데 열은 위로, 양쪽 열은 아래로. 양쪽은 제목이 화면을 벗어날 때부터 움직여 제목 아래 여백을 지킴
-      var k = Math.min(1, works.offsetWidth / 1200), end = m.wt + m.wh - vh, s0 = m.wt - 120;
-      var up = Math.round(300 * (1 - clamp((y + vh - m.wt) / Math.max(1, m.wh))) * k) + 'px';
-      var down = Math.round(240 * clamp((y - s0) / Math.max(1, end - s0)) * k) + 'px';
-      mids.forEach(function (c) { c.style.setProperty('--wy', up); });
+      // 가운데 열은 제목 바로 아래에 고정, 양쪽 열은 그보다 아래에서 시작해 스크롤하면 조금씩 더 내려감
+      var k = Math.min(1, works.offsetWidth / 1200);
+      var down = Math.round((180 + 120 * clamp((y + vh - m.wt) / Math.max(1, m.wh))) * k) + 'px';
       sides.forEach(function (c) { c.style.setProperty('--wy', down); });
     }
     var cp = clamp((y + vh - m.ct) / (vh + m.ch)), s = pc ? 1 : 0.3;

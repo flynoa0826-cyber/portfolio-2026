@@ -295,9 +295,9 @@ section[id],footer[id] { scroll-margin-top:64px; }
   .points .body { margin-top:12px; }
 
   .works-sec { padding:100px 0 140px; }
-  .works { grid-template-columns:repeat(3,1fr); gap:64px 24px; padding-bottom:min(20vw,240px); } /* 열이 아래로 내려가는 만큼 비움 */
-  .work { translate:0 var(--wy,0px); will-change:translate; scroll-margin-top:140px; } /* 별도 층에서 움직여, 지나간 자국(가는 선)이 남지 않게 함 */
-  .work--c1 { grid-column:1; } .work--c2 { grid-column:2; translate:0 var(--wy,min(20vw,240px)); } .work--c3 { grid-column:3; }
+  .works { grid-template-columns:repeat(3,1fr); gap:64px 24px; padding-bottom:min(25vw,300px); } /* 양쪽 열이 내려간 만큼 비움 */
+  .work { translate:0 var(--wy,min(17vw,200px)); will-change:translate; scroll-margin-top:140px; } /* 별도 층에서 움직여, 지나간 자국(가는 선)이 남지 않게 함 */
+  .work--c1 { grid-column:1; } .work--c2 { grid-column:2; translate:0 0; } .work--c3 { grid-column:3; }
   .work:nth-child(1),.work:nth-child(2),.work:nth-child(3) { grid-row:1; } .work:nth-child(4),.work:nth-child(5),.work:nth-child(6) { grid-row:2; } .work:nth-child(7),.work:nth-child(8),.work:nth-child(9) { grid-row:3; } .work:nth-child(10),.work:nth-child(11),.work:nth-child(12) { grid-row:4; }
   .work__text { margin-top:20px; }
   .work__name { font-size:24px; line-height:1.36; }

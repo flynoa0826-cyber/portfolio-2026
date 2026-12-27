@@ -294,11 +294,10 @@ section[id],footer[id] { scroll-margin-top:64px; }
   .points .body { margin-top:12px; }
 
   .works-sec { padding:100px 0 140px; }
-  .works { grid-template-columns:repeat(3,1fr); gap:64px 24px; padding-bottom:min(33.7vw,404px); } /* 12개: 가운데 열도 네 줄이라 내려간 만큼 아래를 비움 */
-  .work { translate:0 var(--wy,0px); scroll-margin-top:140px; }
-  .work--c1 { grid-column:1; } .work--c2 { grid-column:2; top:min(27vw,324px); will-change:translate; } /* 별도 층에서 움직여, 빠르게 이동해도 지나간 자국(가는 선)이 남지 않게 함 */ .work--c3 { grid-column:3; }
+  .works { grid-template-columns:repeat(3,1fr); gap:64px 24px; padding-bottom:min(20vw,240px); } /* 열이 아래로 내려가는 만큼 비움 */
+  .work { translate:0 var(--wy,0px); will-change:translate; scroll-margin-top:140px; } /* 별도 층에서 움직여, 지나간 자국(가는 선)이 남지 않게 함 */
+  .work--c1 { grid-column:1; } .work--c2 { grid-column:2; translate:0 var(--wy,min(20vw,240px)); } .work--c3 { grid-column:3; }
   .work:nth-child(1),.work:nth-child(2),.work:nth-child(3) { grid-row:1; } .work:nth-child(4),.work:nth-child(5),.work:nth-child(6) { grid-row:2; } .work:nth-child(7),.work:nth-child(8),.work:nth-child(9) { grid-row:3; } .work:nth-child(10),.work:nth-child(11),.work:nth-child(12) { grid-row:4; }
-  .work--c2::before { content:""; position:absolute; inset:-4px; z-index:-1; background:var(--bg); } /* 카드 가장자리를 배경색으로 감싸, 창 크기를 바꿀 때 자국이 보이지 않게 함 */
   .work__text { margin-top:20px; }
   .work__name { font-size:24px; line-height:1.36; }
   .work__desc { margin-top:6px; font-size:17px; }

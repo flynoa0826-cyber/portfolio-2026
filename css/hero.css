@@ -284,4 +284,4 @@
 @media (min-width:768px) and (hover:hover) and (pointer:fine) { .work__btn:not(:first-child) { background:#fff; } .work__btn:not(:first-child):hover { background:var(--ink); } }
 
 /* 모바일: 작업물 사이의 1px 선. 간격 56px의 가운데에 놓고 좌우 16px은 비움(영역 여백과 같음). 마지막 작업물 아래에는 없음 */
-@media (max-width:767.98px) { .work:not(:last-child)::after { content:""; position:absolute; left:0; right:0; bottom:-28px; height:1px; background:var(--line); } }
+@media (max-width:767.98px) { .work:not(:last-child)::after { content:""; position:absolute; left:0; right:0; bottom:-28px; height:1px; background:var(--line); opacity:.5; } }

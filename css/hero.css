@@ -255,3 +255,21 @@
 
 /* 모바일: 빌보드와 라벨 사이를 버튼 아래(.brands의 margin-top 96px)와 같게 함 */
 @media (max-width:767.98px) { .hero__content { padding-top:96px; } }
+
+/* 모바일: 모든 영역의 위아래 여백을 96px로 통일. 바탕색이 같은 영역끼리는 두 배가 되지 않게 아래쪽 영역의 위 여백 하나만 둠 */
+@media (max-width:767.98px) {
+  .brands { padding:96px 0 74px; } /* 로고 그림 아래의 흰 여백 22px을 뺀 값 */
+  .about { padding:96px 0; }
+  .scope { padding:96px 0; }
+  .bands { margin:calc(3.5vw - 57px) 0 calc(3vw - 59.5px); } /* 기울어진 띠 위아래의 빈 공간만큼 당김 */
+  .case,#case-komsco { padding:96px 0 0; }
+  .works-sec,.way,.career { padding:96px 0; }
+  .closing { min-height:0; padding-top:96px; padding-bottom:96px; }
+  .contact { padding-top:96px; }
+}
+
+/* 소개(베이지)와 주요 업무(옅은 회색)의 바탕을 다르게 함. 회색은 검은 띠와 같은 기울기(-4도)로 그 띠의 가운데(--seam)에서 끝나 경계선이 보이지 않음 */
+.scope { background:#f4f4f4; }
+.scope .row__icon { background:var(--bg); }
+.bands { --seam:calc(50% - 20px); background:linear-gradient(176deg,#f4f4f4 var(--seam),#0000 var(--seam)); }
+@media (min-width:768px) { .bands { --seam:calc(50% - 45px); } .about,.scope { padding:140px 0; } }

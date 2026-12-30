@@ -53,7 +53,7 @@
 /* 셀리맥스: 밝은 배경이라 글자를 어둡게 쓰고 그늘을 두지 않음 */
 .back--celimax { background:#cad6ec; }
 .back--celimax::after { display:none; }
-.ampoule { position:absolute; max-width:none; --m:min(1cqh,1.62cqw); left:calc(50cqw - 145.4 * var(--m)); top:calc(-5.06 * var(--m) - var(--up)); width:calc(263 * var(--m)); }
+.ampoule { position:absolute; max-width:none; --m:min(1cqh,1.62cqw); left:calc(50cqw - 148.3 * var(--m)); top:calc(-5.06 * var(--m) - var(--up)); width:calc(263 * var(--m)); }
 .show .text--celimax { color:var(--ink); }
 .show .text--celimax .cta { background:var(--ink); color:#fff; }
 

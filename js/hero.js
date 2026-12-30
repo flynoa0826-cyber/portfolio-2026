@@ -1,0 +1,61 @@
+/* 첫 화면 대표 작업물 슬라이더. 배경, 주인공, 글자를 서로 다른 속도로 옮겨 깊이를 만듭니다.
+   끌기 · 점 · 좌우 방향키로 넘기고, 손대기 전에는 7초마다 저절로 넘어갑니다. */
+(function () {
+  'use strict';
+  var show = document.querySelector('.show'); if (!show) { return; }
+  var all = function (s) { return Array.prototype.slice.call(show.querySelectorAll(s)); };
+  var backs = all('[data-back]'), figs = all('[data-fig]'), texts = all('[data-text]'), dots = all('.show__dots button'), n = backs.length;
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  var pos = 0, to = 0, from = 0, t0 = 0, dur = 0, raf = 0, w = 1, down = null, moved = false, touched = false, over = false, mx = 0, my = 0, sx = 0, sy = 0;
+  function near(i) { return ((i - pos + n / 2) % n + n) % n - n / 2; } // 가운데에서 떨어진 거리(-n/2 ~ n/2)
+  function draw() {
+    for (var i = 0; i < n; i++) {
+      var d = near(i), a = Math.abs(d), on = a < 0.999;
+      backs[i].style.visibility = figs[i].style.visibility = texts[i].style.visibility = on ? '' : 'hidden';
+      if (!on) { continue; }
+      // 오른쪽에서 들어오는 장이 위를 덮고, 나가는 장은 절반 속도로 물러남
+      backs[i].style.zIndex = d > 0 ? 2 : 1;
+      backs[i].style.transform = 'translate3d(' + (d > 0 ? d * w : d * w * 0.45).toFixed(1) + 'px,0,0)';
+      figs[i].style.transform = 'translate3d(' + (d * w * 1.25 + sx * 12).toFixed(1) + 'px,' + (sy * 7).toFixed(1) + 'px,0) rotate(' + (d * 5).toFixed(2) + 'deg)';
+      texts[i].style.transform = 'translate3d(' + (d * w * 0.3).toFixed(1) + 'px,0,0)';
+      texts[i].style.opacity = Math.max(0, 1 - a * 3.4).toFixed(3);
+    }
+  }
+  function mark() {
+    var k = ((Math.round(to) % n) + n) % n;
+    dots.forEach(function (b, i) { b.setAttribute('aria-current', i === k); });
+    texts.forEach(function (t, i) { t.setAttribute('aria-hidden', i !== k); });
+  }
+  function tick(t) {
+    raf = 0; var busy = false;
+    if (dur) { var p = Math.max(0, Math.min(1, (t - t0) / dur)); pos = from + (to - from) * (1 - Math.pow(1 - p, 4)); if (p < 1) { busy = true; } else { dur = 0; pos = to; } }
+    sx += (mx - sx) * 0.08; sy += (my - sy) * 0.08;
+    if (Math.abs(mx - sx) + Math.abs(my - sy) > 0.004) { busy = true; }
+    draw(); if (busy) { ask(); }
+  }
+  function ask() { if (!raf) { raf = requestAnimationFrame(tick); } }
+  function go(k) { to = k; from = pos; t0 = performance.now(); dur = calm ? 1 : 1100; mark(); ask(); }
+  dots.forEach(function (b, i) { b.addEventListener('click', function () { touched = true; var d = i - ((Math.round(to) % n) + n) % n; if (d) { go(Math.round(to) + d); } }); });
+  show.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); touched = true; go(Math.round(to) + d); } });
+  show.addEventListener('pointerdown', function (e) { if (e.button || e.target.closest('.show__dots')) { return; } down = { x: e.clientX, y: e.clientY, p: pos, t: e.timeStamp, id: e.pointerId }; moved = false; });
+  window.addEventListener('pointermove', function (e) {
+    if (down && e.pointerId === down.id) {
+      var dx = e.clientX - down.x;
+      if (!moved && Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(e.clientY - down.y)) { moved = touched = true; dur = 0; down.p = pos; down.x = e.clientX; dx = 0; show.classList.add('is-drag'); try { show.setPointerCapture(e.pointerId); } catch (x) {} }
+      if (moved) { pos = down.p - Math.max(-1, Math.min(1, dx / w)); ask(); }
+    } else if (fine && !calm && over) { var r = show.getBoundingClientRect(); mx = -((e.clientX - r.left) / r.width - 0.5) * 2; my = -((e.clientY - r.top) / r.height - 0.5) * 2; ask(); }
+  });
+  function up(e) {
+    if (!down || e.pointerId !== down.id) { return; }
+    var dx = e.clientX - down.x, fast = Math.abs(dx) / Math.max(1, e.timeStamp - down.t) > 0.35, base = Math.round(down.p);
+    down = null; show.classList.remove('is-drag'); if (!moved) { return; }
+    go(e.type !== 'pointercancel' && (Math.abs(dx) > w * 0.16 || (fast && Math.abs(dx) > 24)) ? base + (dx < 0 ? 1 : -1) : base);
+  }
+  window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+  show.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  show.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  show.addEventListener('pointerenter', function () { over = true; }); show.addEventListener('pointerleave', function () { over = false; mx = my = 0; ask(); });
+  function size() { w = show.clientWidth; draw(); }
+  window.addEventListener('resize', size); size(); mark();
+  if (!calm) { setInterval(function () { if (!touched && !over && !down && !document.hidden && !show.contains(document.activeElement) && window.pageYOffset < show.offsetHeight * 0.6) { go(Math.round(to) + 1); } }, 7000); }
+})();

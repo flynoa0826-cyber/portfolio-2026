@@ -9,7 +9,7 @@
   var $ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
   var rises = $('[data-rise]').map(function (el) { return { el: el, d: +el.dataset.rise, solid: 'solid' in el.dataset }; });
   var drifts = $('[data-drift]').map(function (el) { var v = el.dataset.drift.split(','); return { el: el, a: +v[0], b: +v[1] }; });
-  var hero = document.querySelector('.hero__card'), wall = document.querySelector('[data-hero="wall"]'), copy = document.querySelector('[data-hero="content"]');
+  var hero = document.querySelector('.hero__card'), wall = document.querySelector('[data-hero="wall"]');
   var works = document.querySelector('.works'), sides = $('.work--c1,.work--c3');
   var closing = document.querySelector('.closing'), pa = document.querySelector('.closing__a'), pb = document.querySelector('.closing__b');
   var mark = document.querySelector('[data-wordmark]'), foot = document.querySelector('.contact');
@@ -29,7 +29,6 @@
     var y = Math.max(0, window.pageYOffset);
     if (y < m.hero + 200) {
       wall.style.setProperty('--hy', (y * 0.42).toFixed(1) + 'px');
-      copy.style.setProperty('--hy', Math.round(y * -0.14) + 'px');
     }
     rises.forEach(function (r) {
       var p = r.start < 0 ? 1 : clamp((y - r.start) / (r.end - r.start));

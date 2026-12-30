@@ -8,6 +8,8 @@
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
   var pos = 0, to = 0, from = 0, t0 = 0, dur = 0, raf = 0, w = 1, down = null, moved = false, touched = false, over = false, mx = 0, my = 0, sx = 0, sy = 0;
   var twins = all('[data-twin]'); // 같은 주인공을 두 겹으로 나눠 그린 장(셀리맥스)은 똑같이 움직임
+  // 틀 안에서 자르는 장(셀리맥스)의 긴 리본이 옆 장 위에 남지 않도록, 두 장의 경계선에서 함께 자름
+  var lanes = all('.lane--in').map(function (l) { return { el: l, i: +l.querySelector('[data-twin]').getAttribute('data-twin') }; });
   function near(i) { return ((i - pos + n / 2) % n + n) % n - n / 2; } // 가운데에서 떨어진 거리(-n/2 ~ n/2)
   function draw() {
     for (var i = 0; i < n; i++) {
@@ -21,6 +23,10 @@
       texts[i].style.transform = 'translate3d(' + (d * w * 0.3).toFixed(1) + 'px,0,0)';
       texts[i].style.opacity = Math.max(0, 1 - a * 3.4).toFixed(3);
     }
+    lanes.forEach(function (l) {
+      var d = near(l.i), cut = (Math.min(1, Math.abs(d)) * 100).toFixed(3) + '%';
+      l.el.style.clipPath = !d ? '' : d < 0 ? 'inset(0 ' + cut + ' 0 0 round var(--r,20px) 0 0 var(--r,20px))' : 'inset(0 0 0 ' + cut + ' round 0 var(--r,20px) var(--r,20px) 0)';
+    });
     twins.forEach(function (t) { var f = figs[+t.getAttribute('data-twin')]; t.style.transform = f.style.transform; t.style.visibility = f.style.visibility; });
   }
   function mark() {
@@ -30,13 +36,13 @@
   }
   function tick(t) {
     raf = 0; var busy = false;
-    if (dur) { var p = Math.max(0, Math.min(1, (t - t0) / dur)); pos = from + (to - from) * (1 - Math.pow(1 - p, 4)); if (p < 1) { busy = true; } else { dur = 0; pos = to; } }
+    if (dur) { var p = Math.max(0, Math.min(1, (t - t0) / dur)); pos = from + (to - from) * (1 - Math.pow(1 - p, 2.5)); if (p < 1) { busy = true; } else { dur = 0; pos = to; } }
     sx += (mx - sx) * 0.08; sy += (my - sy) * 0.08;
     if (Math.abs(mx - sx) + Math.abs(my - sy) > 0.004) { busy = true; }
     draw(); if (busy) { ask(); }
   }
   function ask() { if (!raf) { raf = requestAnimationFrame(tick); } }
-  function go(k) { to = k; from = pos; t0 = performance.now(); dur = calm ? 1 : 1100; mark(); ask(); }
+  function go(k) { to = k; from = pos; t0 = performance.now(); dur = calm ? 1 : 720; /* 끝에서 오래 끌면 앞 장이 가는 선으로 남아 보임 */ mark(); ask(); }
   dots.forEach(function (b, i) { b.addEventListener('click', function () { touched = true; var d = i - ((Math.round(to) % n) + n) % n; if (d) { go(Math.round(to) + d); } }); });
   show.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); touched = true; go(Math.round(to) + d); } });
   show.addEventListener('pointerdown', function (e) { if (e.button || e.target.closest('.show__dots')) { return; } down = { x: e.clientX, y: e.clientY, p: pos, t: e.timeStamp, id: e.pointerId }; moved = false; });

@@ -4,7 +4,10 @@
 .hero { overflow-x:clip; padding-top:100px; --gap:34px; --out:20px; --up:calc(var(--gap) + var(--out)); }
 .hero__bill { position:relative; height:calc(100svh - 100px - 72px); min-height:610px; max-height:720px; }
 .hero__card { height:100%; min-height:0; max-height:none; }
-.hero__shade { background:rgba(15,15,14,.18); }
+/* 뒤쪽 작업물은 흑백으로 살짝 흐리게(그림 자체를 그렇게 만들어 둠: images/hero/wall) */
+.hero__warm { display:none; }
+.hero__shade { background:rgba(12,12,12,.46); }
+.wall__col img { border-radius:0; }
 .hero__content { position:static; padding:36px 8px 0; color:var(--ink); translate:none; }
 .hero__labels { display:flex; justify-content:space-between; margin-bottom:20px; }
 .hero__label,.hero__year { position:static; }
@@ -118,16 +121,18 @@
   .show__text .cta { margin-top:28px; }
   .show__dots { bottom:18px; }
 }
-/* 1100px부터 가로형 장면, 그보다 좁으면 위의 세로형 장면 */
-@media (min-width:1100px) {
-  .sink { --h:calc(104cqh + var(--up)); aspect-ratio:36/10; height:var(--h); top:calc(-1 * var(--up)); left:calc(min(70cqw,172cqh) - 1.711 * var(--h)); }
+/* 768px부터 가로형 장면, 휴대폰은 위의 세로형 장면 */
+@media (min-width:768px) {
+  .hero__bill { min-height:clamp(460px,48vw,530px); max-height:min(1080px,50vw); } /* 창 폭을 줄이면 높이도 함께 줄어 주인공이 잘리거나 글자를 덮지 않음 */
+  .sink { --h:calc(104cqh + var(--up)); aspect-ratio:36/10; height:var(--h); top:calc(-1 * var(--up)); left:calc(var(--dc) - 1.711 * var(--h)); }
   .sink img.sink__fg { left:35.333%; top:.067%; width:24.426%; }
   .cuts--daelimbath { display:block; }
-  .cuts--daelimbath img { width:48cqh; border-radius:1.6cqh; box-shadow:0 2.4cqh 5cqh rgba(0,20,20,.42); }
-  .cuts--daelimbath img:nth-child(1) { left:calc(min(70cqw,172cqh) - 96cqh); top:9cqh; }
-  .cuts--daelimbath img:nth-child(2) { left:calc(min(70cqw,172cqh) - 86cqh); top:46cqh; }
+  .cuts--daelimbath img { border-radius:1.6cqh; box-shadow:0 2.4cqh 5cqh rgba(0,20,20,.42); }
+  /* 환경사이버대와 같은 형태: 메인 화면이 앞, 3D 화면은 그 뒤에서 왼쪽 아래로 기울어 나옴 */
+  .cuts--daelimbath img:nth-child(2) { z-index:1; left:var(--cx); top:17.8cqh; width:calc(62 * var(--q)); rotate:-3deg; }
+  .cuts--daelimbath img:nth-child(1) { left:calc(var(--cx) + 6.5 * var(--q)); top:calc(17.8cqh + 22.2 * var(--q)); width:calc(66 * var(--q)); rotate:-13deg; }
   .back--payotter { background:radial-gradient(circle at 70% 36%,#ffb02e,#f58414 30%,#b45208 62%,#5a2503); }
-  .show { --fs:clamp(48px,4.4vw,88px); } /* 작업물 이름의 글자 크기. 그림이 글자를 피하는 기준 */
+  .show { --fs:clamp(48px,4.4vw,88px); --ds:clamp(17px,1.15vw,22px); --dc:min(72cqw,192cqh); --cx:max(var(--dc) - 106cqh,72px + 17 * var(--ds)); } /* 작업물 이름의 글자 크기. 그림이 글자를 피하는 기준 */
   .show__back,.show__fig { --q:min(1cqh,.47cqw); --c:71cqw; } /* 폭이 좁은 화면에서는 함께 줄어듦 */
   .cuts--payotter img { width:calc(43 * var(--q)); border-radius:calc(5 * var(--q)); }
   .cuts--payotter img:nth-child(1) { left:calc(var(--c) - 62 * var(--q)); top:16cqh; rotate:-10deg; }
@@ -139,7 +144,7 @@
   .cuts--ecu img:nth-child(1) { z-index:1; left:var(--x); top:var(--y); width:calc(62 * var(--q)); rotate:-3deg; }
   .cuts--ecu img:nth-child(2) { left:calc(var(--x) + 6.5 * var(--q)); top:calc(var(--y) + 22.2 * var(--q)); width:calc(66 * var(--q)); rotate:-13deg; } /* 메인 화면 뒤에서 왼쪽 아래로 기울어 나옴 */
   .sprout { left:min(var(--c) - 7 * var(--q),98cqw - 74 * var(--q)); top:calc(-1 * var(--up)); width:calc(74 * var(--q)); }
-  .ampoule { left:calc(var(--c) - 271.5 * var(--q)); top:calc(-9.4 * var(--q) - var(--up)); width:calc(491 * var(--q)); }
+  .ampoule { left:calc(var(--c) - 271.5 * var(--q)); top:max(-9.4 * var(--q) - var(--up),-34.5 * var(--q)); width:calc(491 * var(--q)); } /* 뒤 값은 뚜껑이 병에서 떨어지지 않는 한계 */
   .sink--healing { --h:calc(106cqh + 1.03 * var(--up)); top:calc(-.02467 * var(--h) - var(--up)); left:calc(min(70cqw,172cqh) - 1.8 * var(--h)); }
   .sink--healing img.sink__fg { left:44.296%; top:2.467%; width:11.444%; }
   .xmas { display:block; }
@@ -157,14 +162,19 @@
   .deco img:nth-child(6) { left:93cqw; right:auto; top:52cqh; width:calc(10 * var(--q)); }
 }
 @media (min-width:1360px) { .hero__content { display:grid; grid-template-columns:1fr auto; align-items:end; } .hero__labels { grid-column:1/-1; } }
-@media (min-width:768px) and (max-width:1099px) {
-  .show { inset:var(--gap) 28px 28px; }
-  .show__text { left:40px; }
-  .cuts--payotter img { width:21.5cqh; }
-  .show__back::after { background:linear-gradient(rgba(6,9,9,0) 40%,rgba(6,9,9,.8) 74%); }
+/* 태블릿 폭: 글자를 줄이고 뒤쪽 화면과 장식을 덜어 주인공과 글이 겹치지 않게 함 */
+@media (min-width:768px) and (max-width:1099.98px) {
+  .show { inset:var(--gap) 28px 28px; --fs:40px; } .show__back,.show__fig { --dc:min(74cqw,192cqh); }
+  .show__back,.show__fig { --c:74cqw; }
+  .show__text { left:40px; bottom:64px; }
+  .show__name { font-size:40px; }
+  .show__kind { font-size:14px; }
+  .show__desc { font-size:15px; margin-top:12px; }
+  .show__text .cta { margin-top:20px; }
+  .cuts--daelimbath,.cuts--payotter img:nth-child(1),.deco img:nth-child(-n+2),.deco img:nth-child(4),.xmas img:nth-child(2) { display:none; }
 }
 /* 틀이 정사각형에 가까워지면 작은 화면 컷이 글자와 겹치지 않게 한 장만 둠 */
-@container (max-aspect-ratio:21/10) { .cuts--daelimbath img:nth-child(2),.cuts--ecu img:nth-child(1) { display:none; } }
+@container (max-aspect-ratio:21/10) { .cuts--ecu,.xmas img:nth-child(1) { display:none; } }
 @media (max-width:420px) { .show__desc { font-size:14px; } .show__btns .cta__icon { display:none; } .show__btns .cta { padding-right:20px; } }
 @media (max-width:767.98px) { .show__desc { text-wrap:pretty; } }
 /* 폭이 좁은 PC 화면에서는 가운데 금화가 버튼에 닿아 뺌 */

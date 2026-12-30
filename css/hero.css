@@ -253,19 +253,21 @@
   .is-rows .brands__track { animation:none; }
 }
 
-/* 모바일: 빌보드와 라벨 사이를 버튼 아래(.brands의 margin-top 96px)와 같게 함 */
-@media (max-width:767.98px) { .hero__content { padding-top:96px; } }
+/* 모바일 영역 사이 여백은 이 값(--chap) 하나로 조절 */
+:root { --chap:60px; }
+/* 모바일: 빌보드와 라벨 사이를 버튼 아래(.brands의 margin-top)와 같게 함 */
+@media (max-width:767.98px) { .hero__content { padding-top:var(--chap); } }
 
-/* 모바일: 모든 영역의 위아래 여백을 96px로 통일. 바탕색이 같은 영역끼리는 두 배가 되지 않게 아래쪽 영역의 위 여백 하나만 둠 */
+/* 모바일: 모든 영역의 위아래 여백을 --chap으로 통일. 바탕색이 같은 영역끼리는 두 배가 되지 않게 아래쪽 영역의 위 여백 하나만 둠 */
 @media (max-width:767.98px) {
-  .brands { padding:96px 0 74px; } /* 로고 그림 아래의 흰 여백 22px을 뺀 값 */
-  .about { padding:96px 0; }
-  .scope { padding:96px 0; }
+  .brands { margin-top:var(--chap); padding:var(--chap) 0 calc(var(--chap) - 22px); } /* 로고 그림 아래의 흰 여백 22px을 뺀 값 */
+  .about { padding:var(--chap) 0; }
+  .scope { padding:var(--chap) 0; }
   .bands { margin:calc(3.5vw - 57px) 0 calc(3vw - 59.5px); } /* 기울어진 띠 위아래의 빈 공간만큼 당김 */
-  .case,#case-komsco { padding:96px 0 0; }
-  .works-sec,.way,.career { padding:96px 0; }
-  .closing { min-height:0; padding-top:96px; padding-bottom:96px; }
-  .contact { padding-top:96px; }
+  .case,#case-komsco { padding:var(--chap) 0 0; }
+  .works-sec,.way,.career { padding:var(--chap) 0; }
+  .closing { min-height:0; padding-top:var(--chap); padding-bottom:var(--chap); }
+  .contact { padding-top:var(--chap); }
 }
 
 /* 소개(베이지)와 주요 업무(옅은 회색)의 바탕을 다르게 함. 회색은 검은 띠와 같은 기울기(-4도)로 그 띠의 가운데(--seam)에서 끝나 경계선이 보이지 않음 */
@@ -277,6 +279,6 @@
 /* CASE 01·02는 베이지 한 바탕으로 잇고, 포트폴리오는 옅은 회색으로 나눔. 색이 바뀌는 경계의 위아래 여백은 같게 함 */
 .works-sec { background:#f4f4f4; }
 .work__btn:not(:first-child) { background:var(--bg); } /* 흰 버튼은 회색 바탕에서 보이지 않음. 사진 위에 뜨는 PC 버튼은 아래에서 흰색 유지 */
-@media (max-width:767.98px) { #case-komsco { padding-bottom:96px; } }
+@media (max-width:767.98px) { #case-komsco { padding-bottom:var(--chap); } .points > div:last-child { padding-bottom:0; } }
 @media (min-width:768px) { .case { padding:140px 0 0; } #case-komsco { padding:140px 0; } .works-sec { padding-top:140px; } }
 @media (min-width:768px) and (hover:hover) and (pointer:fine) { .work__btn:not(:first-child) { background:#fff; } .work__btn:not(:first-child):hover { background:var(--ink); } }

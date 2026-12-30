@@ -78,3 +78,18 @@
   }
   wall.appendChild(inner); intro.appendChild(wall); box.classList.add('is-wall');
 })();
+
+/* 모바일 햄버거 메뉴: 항목을 누르거나 Esc를 누르거나 PC 폭으로 넓어지면 닫힘 */
+(function () {
+  'use strict';
+  var root = document.documentElement, btn = document.querySelector('.nav__open'), menu = document.getElementById('menu'), rest = document.querySelectorAll('main,footer'); if (!btn || !menu) { return; }
+  function set(on) {
+    root.classList.toggle('is-menu', on); btn.setAttribute('aria-expanded', on); btn.setAttribute('aria-label', on ? '메뉴 닫기' : '메뉴 열기');
+    [].forEach.call(rest, function (e) { e.inert = on; }); // 열려 있는 동안 뒤쪽 화면은 눌리지 않게 함
+  }
+  function open() { return root.classList.contains('is-menu'); }
+  btn.addEventListener('click', function () { set(!open()); });
+  document.querySelector('.nav').addEventListener('click', function (e) { if (open() && e.target.closest('a')) { set(false); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && open()) { set(false); btn.focus(); } });
+  matchMedia('(min-width:768px)').addEventListener('change', function (e) { if (e.matches) { set(false); } });
+})();

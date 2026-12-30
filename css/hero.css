@@ -65,9 +65,8 @@
 
 /* Healing Sound: 숲과 걷는 사람을 같은 카메라로 따로 찍음(대림바스와 같은 상자를 씀) */
 .back--healing { background:#1c2f4a; }
-.sink--healing img { filter:brightness(1.12); }
-.sink--healing { top:calc(-6.76cqh - var(--up)); transform-origin:50.2% 49%; } /* 두 발 사이 */
-.sink--healing img.sink__fg { left:40.864%; top:5.9%; width:18.682%; }
+.back--healing .cover { object-position:70% 0; }
+.owl { position:absolute; left:10cqw; top:calc(4cqh - var(--up,0px)); width:70cqw; height:auto; } /* 눈밭 위를 지나는 흰올빼미 */
 
 /* Payotter 둘레의 금화 */
 .deco img { position:absolute; }
@@ -145,8 +144,8 @@
   .cuts--ecu img:nth-child(2) { left:calc(var(--x) + 6.5 * var(--q)); top:calc(var(--y) + 22.2 * var(--q)); width:calc(66 * var(--q)); rotate:-13deg; } /* 메인 화면 뒤에서 왼쪽 아래로 기울어 나옴 */
   .sprout { left:min(var(--c) - 7 * var(--q),98cqw - 74 * var(--q)); top:calc(-1 * var(--up)); width:calc(74 * var(--q)); }
   .ampoule { left:calc(var(--c) - 271.5 * var(--q)); top:max(-9.4 * var(--q) - var(--up),-34.5 * var(--q)); width:calc(491 * var(--q)); } /* 뒤 값은 뚜껑이 병에서 떨어지지 않는 한계 */
-  .sink--healing { --h:calc(106cqh + 1.03 * var(--up)); top:calc(-.02467 * var(--h) - var(--up)); left:calc(min(70cqw,172cqh) - 1.8 * var(--h)); transform-origin:50% 88%; }
-  .sink--healing img.sink__fg { left:44.296%; top:2.467%; width:11.444%; }
+  .back--healing .cover { object-position:72% 60%; }
+  .owl { left:max(31cqw,72px + 6.5 * var(--fs)); top:-16cqh; width:min(35cqw,78cqh); } /* 머리가 작업물 이름에 닿지 않게 */
   .xmas { display:block; }
   .xmas img:nth-child(1) { left:calc(32.8cqw - 9.5 * var(--q)); top:calc(31.4cqh - 9.5 * var(--q)); width:calc(18 * var(--q)); rotate:-12deg; }
   .xmas img:nth-child(2) { left:max(var(--c) - 75 * var(--q),392px); top:calc(68.5cqh - 20 * var(--q)); width:calc(24 * var(--q)); rotate:16deg; }

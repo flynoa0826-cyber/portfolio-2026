@@ -61,3 +61,20 @@
   window.addEventListener('resize', size); size(); mark();
   if (!calm) { setInterval(function () { if (!touched && !over && !down && !document.hidden && !show.contains(document.activeElement) && window.pageYOffset < show.offsetHeight * 0.6) { go(Math.round(to) + 1); } }, 7000); }
 })();
+
+/* 함께한 기업 로고: 타이틀 오른쪽에서 첫 화면의 작업물처럼 비스듬히 흐르는 벽을 만듭니다(PC).
+   로고는 아래의 한 줄 목록에서 가져오므로, 로고를 바꿀 때는 index.html의 목록만 고치면 됩니다. */
+(function () {
+  'use strict';
+  var box = document.querySelector('.brands'), intro = box && box.querySelector('.brands__intro'); if (!intro) { return; }
+  var logos = [].map.call(box.querySelectorAll('.brands__track li:not([aria-hidden]) img'), function (im) { return im.getAttribute('src'); });
+  var wall = document.createElement('div'), inner = document.createElement('div'), COLS = 6, each = Math.floor(logos.length / 3);
+  wall.className = 'brands__wall'; inner.className = 'brands__cols'; wall.setAttribute('aria-hidden', 'true');
+  for (var k = 0; k < COLS; k++) {
+    var col = document.createElement('div'), set = logos.slice((k % 3) * each, (k % 3 + 1) * each), cut = k > 2 ? Math.floor(each / 2) : 0; // 같은 로고가 한눈에 두 번 보이지 않게 시작을 엇갈림
+    set = set.slice(cut).concat(set.slice(0, cut));
+    set.concat(set).forEach(function (s) { var im = new Image(); im.alt = ''; im.width = im.height = 200; im.loading = 'lazy'; im.decoding = 'async'; im.src = s; col.appendChild(im); });
+    inner.appendChild(col);
+  }
+  wall.appendChild(inner); intro.appendChild(wall); box.classList.add('is-wall');
+})();

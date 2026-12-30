@@ -7,6 +7,7 @@
   var backs = all('[data-back]'), figs = all('[data-fig]'), texts = all('[data-text]'), dots = all('.show__dots button'), n = backs.length;
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
   var pos = 0, to = 0, from = 0, t0 = 0, dur = 0, raf = 0, w = 1, down = null, moved = false, touched = false, over = false, mx = 0, my = 0, sx = 0, sy = 0;
+  var twins = all('[data-twin]'); // 같은 주인공을 두 겹으로 나눠 그린 장(셀리맥스)은 똑같이 움직임
   function near(i) { return ((i - pos + n / 2) % n + n) % n - n / 2; } // 가운데에서 떨어진 거리(-n/2 ~ n/2)
   function draw() {
     for (var i = 0; i < n; i++) {
@@ -20,6 +21,7 @@
       texts[i].style.transform = 'translate3d(' + (d * w * 0.3).toFixed(1) + 'px,0,0)';
       texts[i].style.opacity = Math.max(0, 1 - a * 3.4).toFixed(3);
     }
+    twins.forEach(function (t) { var f = figs[+t.getAttribute('data-twin')]; t.style.transform = f.style.transform; t.style.visibility = f.style.visibility; });
   }
   function mark() {
     var k = ((Math.round(to) % n) + n) % n;

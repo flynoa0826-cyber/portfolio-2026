@@ -1,7 +1,8 @@
 /* 첫 화면 빌보드: 뒤에서 흐르는 작업물(기존) + 대표 작업물 슬라이더 + 아래로 내린 헤드카피
    슬라이더 안의 크기는 틀 높이(cqh)와 폭(cqw)을 기준으로 정함 */
-.hero { overflow-x:clip; }
-.hero__bill { position:relative; height:calc(100svh - 72px - 92px); min-height:600px; max-height:720px; }
+/* --gap 안쪽 틀 위 여백, --out 주인공이 바깥 판 위로 더 나오는 길이, --up 안쪽 틀에서 본 전체 돌출 */
+.hero { overflow-x:clip; padding-top:100px; --gap:34px; --out:20px; --up:calc(var(--gap) + var(--out)); }
+.hero__bill { position:relative; height:calc(100svh - 100px - 72px); min-height:610px; max-height:720px; }
 .hero__card { height:100%; min-height:0; max-height:none; }
 .hero__shade { background:rgba(15,15,14,.18); }
 .hero__content { position:static; padding:36px 8px 0; color:var(--ink); translate:none; }
@@ -9,7 +10,7 @@
 .hero__label,.hero__year { position:static; }
 .hero__aside p { color:var(--gray); }
 
-.show { position:absolute; inset:14px; container-type:size; touch-action:pan-y; cursor:grab; user-select:none; -webkit-user-select:none; }
+.show { position:absolute; inset:var(--gap) 14px 14px; container-type:size; touch-action:pan-y; cursor:grab; user-select:none; -webkit-user-select:none; }
 .show.is-drag { cursor:grabbing; }
 .show:focus-visible { outline:3px solid var(--point); outline-offset:4px; border-radius:22px; }
 .show img { pointer-events:none; -webkit-user-drag:none; }
@@ -17,14 +18,18 @@
 .show__back { position:absolute; inset:0; overflow:hidden; will-change:transform; }
 .show__back::after { content:""; position:absolute; inset:0; background:linear-gradient(rgba(8,10,10,0) 38%,rgba(8,10,10,.78) 72%,rgba(8,10,10,.92)); }
 .show__figs,.show__texts { position:absolute; inset:0; pointer-events:none; }
-.show__figs { clip-path:inset(-60px 0); } /* 위로는 틀 밖까지, 옆으로는 틀 안까지만 보임 */
+/* 주인공은 틀과 판을 넘어 화면 끝까지 지나감. 셀리맥스만 리본이 길어 틀 안에서 자르고, 병뚜껑만 위로 내보냄 */
+.lane { position:absolute; inset:0; }
+.lane--in { clip-path:inset(0 round var(--r,20px)); }
+.lane--up { clip-path:inset(-160px 0 0); }
+.lane--up .ampoule { clip-path:inset(0 42% 68% 52.6%); }
 .show__fig { position:absolute; inset:0; will-change:transform; }
 
 /* 대림바스: 벽과 세면기는 같은 카메라로 찍은 두 장이라 항상 같은 상자에 놓음 */
-.sink { position:absolute; aspect-ratio:11/10; height:114.6cqh; top:-14.5cqh; left:calc(50cqw - 57.5cqh); }
+.sink { position:absolute; aspect-ratio:11/10; height:114.6cqh; top:calc(-11.57cqh - var(--up)); left:calc(50cqw - 57.5cqh); }
 .sink img { position:absolute; inset:0; width:100%; height:100%; }
 .sink img.sink__fg { inset:auto; left:23.364%; top:10.1%; width:44.5%; height:auto; }
-.back--daelimbath { background:#246c6a; }
+.back--daelimbath { background:#3a352d; }
 
 /* Payotter */
 .back--payotter { background:radial-gradient(circle at 60% 30%,#ffb02e,#f58414 34%,#b45208 68%,#5a2503); }
@@ -34,7 +39,7 @@
 .cuts--payotter img:nth-child(1) { left:calc(50cqw - 34cqh); top:8cqh; rotate:-9deg; }
 .cuts--payotter img:nth-child(2) { left:calc(50cqw + 9cqh); top:8cqh; rotate:9deg; }
 .cuts--payotter img:nth-child(3) { left:calc(50cqw - 12.5cqh); top:4cqh; }
-.otter { position:absolute; left:calc(50cqw - 30cqh); top:8cqh; width:31cqh; filter:drop-shadow(0 2cqh 2.4cqh rgba(50,18,0,.4)); }
+.otter { position:absolute; left:calc(50cqw - 30cqh); top:calc(-1 * var(--up)); width:33cqh; filter:drop-shadow(0 2cqh 2.4cqh rgba(50,18,0,.4)); }
 
 .cover { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
 
@@ -43,19 +48,19 @@
 .back--ecu .cover { filter:brightness(.62); }
 .cuts--ecu { display:none; }
 .cuts--ecu img { border-radius:1.6cqh; box-shadow:0 2.4cqh 5cqh rgba(0,25,14,.45); }
-.sprout { position:absolute; left:calc(50cqw - 18.5cqh); top:-3.4cqh; width:37cqh; filter:drop-shadow(0 2cqh 2.4cqh rgba(0,30,14,.45)); }
+.sprout { position:absolute; left:calc(50cqw - 18.5cqh); top:calc(-1 * var(--up)); width:40cqh; filter:drop-shadow(0 2cqh 2.4cqh rgba(0,30,14,.45)); }
 
 /* 셀리맥스: 밝은 배경이라 글자를 어둡게 쓰고 그늘을 두지 않음 */
 .back--celimax { background:#cad6ec; }
 .back--celimax::after { display:none; }
-.ampoule { position:absolute; max-width:none; --m:min(1cqh,1.62cqw); left:calc(50cqw - 145.4 * var(--m)); top:-7cqh; width:calc(263 * var(--m)); }
+.ampoule { position:absolute; max-width:none; --m:min(1cqh,1.62cqw); left:calc(50cqw - 145.4 * var(--m)); top:calc(-5.06 * var(--m) - var(--up)); width:calc(263 * var(--m)); }
 .show .text--celimax { color:var(--ink); }
 .show .text--celimax .cta { background:var(--ink); color:#fff; }
 
 /* Healing Sound: 숲과 걷는 사람을 같은 카메라로 따로 찍음(대림바스와 같은 상자를 씀) */
 .back--healing { background:#1c2f4a; }
 .sink--healing img { filter:brightness(1.12); }
-.sink--healing { top:-9cqh; }
+.sink--healing { top:calc(-6.76cqh - var(--up)); }
 .sink--healing img.sink__fg { left:40.864%; top:5.9%; width:18.682%; }
 
 /* Payotter 둘레의 금화 */
@@ -64,7 +69,7 @@
 .deco img:nth-child(3) { left:7cqw; top:5cqh; width:7cqh; rotate:-14deg; }
 .deco img:nth-child(4) { right:6cqw; top:41cqh; width:8cqh; rotate:12deg; }
 .deco img:nth-child(5) { left:4cqw; top:44cqh; width:5cqh; rotate:20deg; }
-.deco img:nth-child(6) { right:9cqw; top:-2.4cqh; width:6cqh; rotate:-20deg; }
+.deco img:nth-child(6) { right:9cqw; top:calc(12px - var(--up)); width:6cqh; rotate:-20deg; }
 .show__btns { display:flex; gap:8px; }
 .show .cta--line { background:rgba(15,15,14,.55); color:#fff; box-shadow:inset 0 0 0 1px rgba(255,255,255,.45); }
 
@@ -95,11 +100,12 @@
 @keyframes show-text { from { opacity:0; translate:0 24px; } }
 
 @media (min-width:768px) {
-  .hero__bill { height:calc(100svh - 96px - 128px); min-height:540px; max-height:1080px; }
+  .hero { padding-top:132px; --gap:clamp(48px,6.8svh,76px); --out:32px; }
+  .hero__bill { height:calc(100svh - 132px - 118px); min-height:530px; max-height:1080px; }
   .hero__content { padding:36px 48px 0; }
   .hero__labels { margin-bottom:28px; }
   .hero__chip { background:var(--sand); backdrop-filter:none; -webkit-backdrop-filter:none; }
-  .show { inset:40px; --r:32px; --cut:calc(50cqw - 37cqh); }
+  .show { inset:var(--gap) 40px 40px; --r:32px; --cut:calc(50cqw - 37cqh); }
   .show__frame { border-radius:32px; clip-path:inset(0 round 32px); }
   .show__back::after { background:linear-gradient(90deg,rgba(6,9,9,.5),rgba(6,9,9,.3) 20%,rgba(6,9,9,0) 38%); }
   .show__text { left:72px; right:auto; bottom:clamp(76px,14.2cqh,142px); }
@@ -111,7 +117,7 @@
 }
 /* 1100px부터 가로형 장면, 그보다 좁으면 위의 세로형 장면 */
 @media (min-width:1100px) {
-  .sink { aspect-ratio:36/10; height:114cqh; top:max(-6.6cqh,-44px); left:calc(min(70cqw,172cqh) - 195.1cqh); }
+  .sink { --h:calc(104cqh + var(--up)); aspect-ratio:36/10; height:var(--h); top:calc(-1 * var(--up)); left:calc(min(70cqw,172cqh) - 1.711 * var(--h)); }
   .sink img.sink__fg { left:35.333%; top:.067%; width:24.426%; }
   .cuts--daelimbath { display:block; }
   .cuts--daelimbath img { width:48cqh; border-radius:1.6cqh; box-shadow:0 2.4cqh 5cqh rgba(0,20,20,.42); }
@@ -123,25 +129,26 @@
   .cuts--payotter img:nth-child(1) { left:calc(var(--c) - 62 * var(--q)); top:16cqh; rotate:-10deg; }
   .cuts--payotter img:nth-child(2) { left:calc(var(--c) + 26 * var(--q)); top:14cqh; rotate:8deg; }
   .cuts--payotter img:nth-child(3) { left:calc(var(--c) - 17 * var(--q)); top:7cqh; }
-  .otter { left:calc(var(--c) - 81 * var(--q)); top:max(-5cqh,-36px); width:calc(66 * var(--q)); }
+  .otter { left:calc(var(--c) - 81 * var(--q)); top:calc(-1 * var(--up)); width:calc(72 * var(--q)); }
   .cuts--ecu { display:block; }
-  .cuts--ecu img:nth-child(1) { left:calc(var(--c) - 76 * var(--q)); top:9cqh; width:calc(62 * var(--q)); rotate:-3deg; }
-  .cuts--ecu img:nth-child(2) { left:calc(var(--c) + 8 * var(--q)); top:42cqh; width:calc(62 * var(--q)); rotate:4deg; }
-  .sprout { left:calc(var(--c) - 34 * var(--q)); top:max(-5cqh,-38px); width:calc(68 * var(--q)); }
-  .ampoule { left:calc(var(--c) - 271.5 * var(--q)); top:max(-12.4cqh,-96px); width:calc(491 * var(--q)); }
-  .sink--healing { top:max(-6.6cqh,-44px); left:calc(min(70cqw,172cqh) - 205.2cqh); }
+  .cuts--ecu img:nth-child(1) { left:max(var(--c) - 76 * var(--q),32cqw + 90px); top:9cqh; width:calc(62 * var(--q)); rotate:-3deg; }
+  .cuts--ecu img:nth-child(2) { left:calc(var(--c) - 44 * var(--q)); top:30cqh; width:calc(62 * var(--q)); rotate:4deg; }
+  .sprout { left:min(var(--c) - 7 * var(--q),98cqw - 74 * var(--q)); top:calc(-1 * var(--up)); width:calc(74 * var(--q)); }
+  .ampoule { left:calc(var(--c) - 271.5 * var(--q)); top:calc(-9.4 * var(--q) - var(--up)); width:calc(491 * var(--q)); }
+  .sink--healing { --h:calc(106cqh + 1.03 * var(--up)); top:calc(-.02467 * var(--h) - var(--up)); left:calc(min(70cqw,172cqh) - 1.8 * var(--h)); }
   .sink--healing img.sink__fg { left:44.296%; top:2.467%; width:11.444%; }
+  .deco { --py:min(7.5cqh,86cqh - 345px - 21 * var(--q)); } /* 저금통 자리. 화면이 낮으면 글자를 피해 위로 올라감 */
   .deco img:nth-child(-n+2) { display:block; }
-  .deco img:nth-child(1) { left:12cqw; top:7.5cqh; width:calc(22 * var(--q)); rotate:-6deg; }
-  .deco img:nth-child(2) { left:26cqw; top:6cqh; width:calc(17 * var(--q)); rotate:6deg; }
-  .deco img:nth-child(3) { left:4.4cqw; top:-4cqh; width:calc(12 * var(--q)); }
-  .deco img:nth-child(4) { left:27cqw; right:auto; top:30cqh; width:calc(9 * var(--q)); }
-  .deco img:nth-child(5) { left:5cqw; top:23cqh; width:calc(7 * var(--q)); }
+  .deco img:nth-child(1) { left:12cqw; top:var(--py); width:calc(22 * var(--q)); rotate:-6deg; }
+  .deco img:nth-child(2) { left:27cqw; top:min(6cqh,var(--py) + 2cqh); width:calc(17 * var(--q)); rotate:6deg; }
+  .deco img:nth-child(3) { left:calc(12cqw - 13.6 * var(--q)); top:calc(var(--py) + 3.8 * var(--q)); width:calc(12 * var(--q)); }
+  .deco img:nth-child(4) { left:calc(37.9cqw - 4.5 * var(--q)); right:auto; top:calc(66.2cqh - 4.5 * var(--q)); width:calc(9 * var(--q)); }
+  .deco img:nth-child(5) { left:calc(27cqw - 9.6 * var(--q)); top:calc(var(--py) + 10.8 * var(--q)); width:calc(7 * var(--q)); }
   .deco img:nth-child(6) { left:93cqw; right:auto; top:52cqh; width:calc(10 * var(--q)); }
 }
 @media (min-width:1360px) { .hero__content { display:grid; grid-template-columns:1fr auto; align-items:end; } .hero__labels { grid-column:1/-1; } }
 @media (min-width:768px) and (max-width:1099px) {
-  .show { inset:28px; }
+  .show { inset:var(--gap) 28px 28px; }
   .show__text { left:40px; }
   .cuts--payotter img { width:21.5cqh; }
   .show__back::after { background:linear-gradient(rgba(6,9,9,0) 40%,rgba(6,9,9,.8) 74%); }
@@ -150,5 +157,5 @@
 @container (max-aspect-ratio:21/10) { .cuts--daelimbath img:nth-child(2),.cuts--ecu img:nth-child(1) { display:none; } }
 @media (max-width:420px) { .show__desc { font-size:14px; } .show__btns .cta__icon { display:none; } .show__btns .cta { padding-right:20px; } }
 @media (max-width:767.98px) { .show__desc { text-wrap:pretty; } }
-/* 높이가 낮은 노트북 화면에서는 글자 위 여백이 좁아 저금통과 작은 금화를 뺌 */
-@container (min-width:900px) and (max-height:570px) { .deco img:nth-child(1),.deco img:nth-child(4),.deco img:nth-child(5) { display:none; } }
+/* 폭이 좁은 PC 화면에서는 가운데 금화가 버튼에 닿아 뺌 */
+@container (min-width:900px) and (max-width:1080px) { .deco img:nth-child(4) { display:none; } }

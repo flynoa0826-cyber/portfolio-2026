@@ -175,7 +175,6 @@
 .brands__head { padding:0 16px; text-align:left; }
 .brands__head .title b { color:var(--point); font-weight:800; }
 .brands__copy { margin-top:16px; font-size:16px; line-height:1.65; color:var(--gray); }
-.brands__fields { display:none; } /* 휴대폰은 로고만으로 충분해 글을 줄임 */
 .brands__view { margin-top:24px; mix-blend-mode:normal; }
 .brands__track { mix-blend-mode:multiply; animation-duration:72s; }
 .brands__track li { margin-right:32px; }
@@ -184,13 +183,26 @@
   .hero__title { font-size:clamp(50px,4.58vw,76px); }
   .brands { margin-top:clamp(140px,9vw,180px); padding:88px 0 72px; }
   .brands__head { max-width:1296px; margin-inline:auto; padding:0 48px; }
-  .brands__fields { display:grid; grid-template-columns:repeat(4,1fr); gap:28px 24px; margin:64px 0 0; }
   .brands__copy { margin-top:24px; font-size:20px; }
-  .brands__fields > div { padding-top:16px; border-top:1px solid var(--line); }
-  .brands__fields dt { font-size:20px; font-weight:700; line-height:28px; }
-  .brands__fields dd { margin:6px 0 0; font-size:16px; line-height:1.55; color:var(--gray); }
   .brands__view { margin-top:48px; }
   .brands__track { animation-duration:84s; }
   .brands__track li { margin-right:64px; }
 }
-@media (min-width:768px) and (max-width:1199px) { .brands__fields { grid-template-columns:1fr 1fr; } }
+
+/* 로고 줄도 글과 같은 1200 선 안에 두고, 양 끝은 서서히 사라지게 함 */
+@media (min-width:768px) {
+  .brands { padding:96px 0; }
+  .brands__view { background:#f4f4f4; width:min(1200px,100% - 96px); margin:56px auto 0; padding-top:48px; border-top:1px solid var(--line); -webkit-mask:linear-gradient(90deg,#0000,#000 72px,#000 calc(100% - 72px),#0000) 0 100%/100% calc(100% - 1px) no-repeat,linear-gradient(#000,#000) 0 0/100% 1px no-repeat; mask:linear-gradient(90deg,#0000,#000 72px,#000 calc(100% - 72px),#0000) 0 100%/100% calc(100% - 1px) no-repeat,linear-gradient(#000,#000) 0 0/100% 1px no-repeat; }
+}
+@media (min-width:1100px) {
+  .brands__intro { display:flex; justify-content:space-between; align-items:flex-end; gap:48px; }
+  .brands__copy { margin:0 0 6px; font-size:18px; }
+}
+
+/* 메뉴 8개: 폭이 좁아지면 간격을 줄이고, 태블릿에서는 연락하기 버튼 대신 메뉴의 연락처를 씀 */
+#intro { scroll-margin-top:64px; }
+.nav__menu a { white-space:nowrap; }
+@media (min-width:768px) { #intro { scroll-margin-top:88px; } }
+@media (min-width:768px) and (max-width:1199px) { .nav__menu { padding:0 8px; } .nav__menu a { padding:12px 9px; } }
+@media (min-width:768px) and (max-width:999px) { .nav__menu { position:static; translate:none; } .nav__cta { display:none; } }
+@media (min-width:768px) and (max-width:859px) { .nav { padding:0 24px; } .nav__menu { padding:0 6px; font-size:14px; } .nav__menu a { padding:12px 8px; } }

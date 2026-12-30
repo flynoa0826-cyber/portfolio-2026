@@ -240,3 +240,14 @@
   .is-menu .nav__menu { visibility:visible; opacity:1; transform:none; transition:opacity .22s,transform .3s cubic-bezier(.2,.7,.2,1),visibility 0s; }
   html.is-menu { overflow:hidden; }
 }
+
+/* 모바일 기업 로고 두 줄 (js/hero.js에서 만듦). 같은 방향·같은 속도(로고 하나에 2.7초)로 흐르고 아랫줄을 반 칸(54px) 밀어, 위아래가 나란해지는 순간이 없게 함 */
+.brands__rows { display:none; }
+@media (max-width:767.98px) {
+  .brands__rows { display:grid; gap:4px; margin-top:28px; overflow:hidden; }
+  .brands__rows > div { display:flex; width:max-content; mix-blend-mode:multiply; animation:slide 37.8s linear infinite; }
+  .brands__rows > div:nth-child(2) { margin-left:-54px; animation-duration:35.1s; }
+  .brands__rows img { flex:none; width:80px; height:80px; max-width:none; margin-right:28px; }
+  .is-rows .brands__view { position:absolute; width:1px; height:1px; margin:0; overflow:hidden; clip-path:inset(50%); }
+  .is-rows .brands__track { animation:none; }
+}

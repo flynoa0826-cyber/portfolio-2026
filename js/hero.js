@@ -77,6 +77,15 @@
     inner.appendChild(col);
   }
   wall.appendChild(inner); intro.appendChild(wall); box.classList.add('is-wall');
+  // 모바일: 로고를 절반씩 나눈 두 줄. 윗줄 14개, 아랫줄 13개 (개수가 바뀌면 css의 시간도 개수 x 2.7초로 맞춤)
+  var rows = document.createElement('div'), half = Math.ceil(logos.length / 2);
+  rows.className = 'brands__rows'; rows.setAttribute('aria-hidden', 'true');
+  [logos.slice(0, half), logos.slice(half)].forEach(function (set) {
+    var row = document.createElement('div');
+    set.concat(set).forEach(function (s) { var im = new Image(); im.alt = ''; im.width = im.height = 200; im.decoding = 'async'; im.src = s; row.appendChild(im); });
+    rows.appendChild(row);
+  });
+  box.appendChild(rows); box.classList.add('is-rows');
 })();
 
 /* 모바일 햄버거 메뉴: 항목을 누르거나 Esc를 누르거나 PC 폭으로 넓어지면 닫힘 */

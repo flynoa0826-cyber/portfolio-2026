@@ -22,7 +22,7 @@
 .lane { position:absolute; inset:0; }
 .lane--in { clip-path:inset(0 round var(--r,20px)); }
 .lane--up { clip-path:inset(-160px 0 0); }
-.lane--up .ampoule { clip-path:inset(0 42% 68% 52.6%); }
+.lane--up .ampoule { clip-path:inset(0 41.4% 68% 52.6%); }
 .show__fig { position:absolute; inset:0; will-change:transform; }
 
 /* 대림바스: 벽과 세면기는 같은 카메라로 찍은 두 장이라 항상 같은 상자에 놓음 */
@@ -54,6 +54,9 @@
 .back--celimax { background:#cad6ec; }
 .back--celimax::after { display:none; }
 .ampoule { position:absolute; max-width:none; --m:min(1cqh,1.62cqw); left:calc(50cqw - 148.3 * var(--m)); top:calc(-5.06 * var(--m) - var(--up)); width:calc(263 * var(--m)); }
+/* 셀리맥스 사이트의 3D 크리스마스 장식. 가로형 장면에서만 보임 */
+.xmas { display:none; }
+.xmas img { position:absolute; }
 .show .text--celimax { color:var(--ink); }
 .show .text--celimax .cta { background:var(--ink); color:#fff; }
 
@@ -124,6 +127,7 @@
   .cuts--daelimbath img:nth-child(1) { left:calc(min(70cqw,172cqh) - 96cqh); top:9cqh; }
   .cuts--daelimbath img:nth-child(2) { left:calc(min(70cqw,172cqh) - 86cqh); top:46cqh; }
   .back--payotter { background:radial-gradient(circle at 70% 36%,#ffb02e,#f58414 30%,#b45208 62%,#5a2503); }
+  .show { --fs:clamp(48px,4.4vw,88px); } /* 작업물 이름의 글자 크기. 그림이 글자를 피하는 기준 */
   .show__back,.show__fig { --q:min(1cqh,.47cqw); --c:71cqw; } /* 폭이 좁은 화면에서는 함께 줄어듦 */
   .cuts--payotter img { width:calc(43 * var(--q)); border-radius:calc(5 * var(--q)); }
   .cuts--payotter img:nth-child(1) { left:calc(var(--c) - 62 * var(--q)); top:16cqh; rotate:-10deg; }
@@ -131,19 +135,25 @@
   .cuts--payotter img:nth-child(3) { left:calc(var(--c) - 17 * var(--q)); top:7cqh; }
   .otter { left:calc(var(--c) - 81 * var(--q)); top:calc(-1 * var(--up)); width:calc(72 * var(--q)); }
   .cuts--ecu { display:block; }
-  .cuts--ecu img:nth-child(1) { left:max(var(--c) - 76 * var(--q),32cqw + 90px); top:9cqh; width:calc(62 * var(--q)); rotate:-3deg; }
-  .cuts--ecu img:nth-child(2) { left:calc(var(--c) - 44 * var(--q)); top:30cqh; width:calc(62 * var(--q)); rotate:4deg; }
+  .cuts--ecu { --y:17.8cqh; --x:max(var(--c) - 76 * var(--q),116px + 6.65 * var(--fs)); }
+  .cuts--ecu img:nth-child(1) { z-index:1; left:var(--x); top:var(--y); width:calc(62 * var(--q)); rotate:-3deg; }
+  .cuts--ecu img:nth-child(2) { left:calc(var(--x) + 6.5 * var(--q)); top:calc(var(--y) + 22.2 * var(--q)); width:calc(66 * var(--q)); rotate:-13deg; } /* 메인 화면 뒤에서 왼쪽 아래로 기울어 나옴 */
   .sprout { left:min(var(--c) - 7 * var(--q),98cqw - 74 * var(--q)); top:calc(-1 * var(--up)); width:calc(74 * var(--q)); }
   .ampoule { left:calc(var(--c) - 271.5 * var(--q)); top:calc(-9.4 * var(--q) - var(--up)); width:calc(491 * var(--q)); }
   .sink--healing { --h:calc(106cqh + 1.03 * var(--up)); top:calc(-.02467 * var(--h) - var(--up)); left:calc(min(70cqw,172cqh) - 1.8 * var(--h)); }
   .sink--healing img.sink__fg { left:44.296%; top:2.467%; width:11.444%; }
-  .deco { --py:min(7.5cqh,86cqh - 345px - 21 * var(--q)); } /* 저금통 자리. 화면이 낮으면 글자를 피해 위로 올라감 */
+  .xmas { display:block; }
+  .xmas img:nth-child(1) { left:calc(32.8cqw - 9.5 * var(--q)); top:calc(31.4cqh - 9.5 * var(--q)); width:calc(18 * var(--q)); rotate:-12deg; }
+  .xmas img:nth-child(2) { left:max(var(--c) - 75 * var(--q),392px); top:calc(68.5cqh - 20 * var(--q)); width:calc(24 * var(--q)); rotate:16deg; }
+  .xmas img:nth-child(3) { left:calc(var(--c) + 33 * var(--q)); top:calc(5.3cqh - 11 * var(--q)); width:calc(18.5 * var(--q)); rotate:-14deg; }
+  /* 크기와 높낮이를 엇갈리게 둠: 금화(크게, 아래) - 비행기(작게, 위) - 저금통(가장 크게) - 금화(작게, 위). --low는 글자 위 한계선 */
+  .deco { --low:calc(86cqh - 345px); --pig:max(21cqw,72px + 3.95 * var(--fs)); }
   .deco img:nth-child(-n+2) { display:block; }
-  .deco img:nth-child(1) { left:12cqw; top:var(--py); width:calc(22 * var(--q)); rotate:-6deg; }
-  .deco img:nth-child(2) { left:27cqw; top:min(6cqh,var(--py) + 2cqh); width:calc(17 * var(--q)); rotate:6deg; }
-  .deco img:nth-child(3) { left:calc(12cqw - 13.6 * var(--q)); top:calc(var(--py) + 3.8 * var(--q)); width:calc(12 * var(--q)); }
+  .deco img:nth-child(1) { left:var(--pig); top:min(10cqh,var(--low) + 96px - 28 * var(--q)); width:min(29 * var(--q),var(--c) - 77 * var(--q) - var(--pig)); rotate:-15deg; }
+  .deco img:nth-child(2) { left:10cqw; top:min(3.5cqh,var(--low) - 18 * var(--q)); width:calc(13 * var(--q)); rotate:-10deg; }
+  .deco img:nth-child(3) { left:3.4cqw; top:min(24cqh,var(--low) - 14.5 * var(--q)); width:calc(15 * var(--q)); rotate:-24deg; }
   .deco img:nth-child(4) { left:calc(37.9cqw - 4.5 * var(--q)); right:auto; top:calc(66.2cqh - 4.5 * var(--q)); width:calc(9 * var(--q)); }
-  .deco img:nth-child(5) { left:calc(27cqw - 9.6 * var(--q)); top:calc(var(--py) + 10.8 * var(--q)); width:calc(7 * var(--q)); }
+  .deco img:nth-child(5) { left:calc(var(--pig) + 32 * var(--q)); top:3cqh; width:calc(6 * var(--q)); rotate:24deg; }
   .deco img:nth-child(6) { left:93cqw; right:auto; top:52cqh; width:calc(10 * var(--q)); }
 }
 @media (min-width:1360px) { .hero__content { display:grid; grid-template-columns:1fr auto; align-items:end; } .hero__labels { grid-column:1/-1; } }
@@ -159,3 +169,19 @@
 @media (max-width:767.98px) { .show__desc { text-wrap:pretty; } }
 /* 폭이 좁은 PC 화면에서는 가운데 금화가 버튼에 닿아 뺌 */
 @container (min-width:900px) and (max-width:1080px) { .deco img:nth-child(4) { display:none; } }
+
+/* 함께한 기업: 제목과 로고를 옅은 회색 바탕 하나에 담아 한 묶음으로 보이게 함 */
+.brands { margin-top:96px; padding:56px 0 40px; background:#f4f4f4; }
+.brands__title { padding:0 16px; font-size:32px; font-weight:800; line-height:1.26; letter-spacing:-.03em; color:var(--ink); }
+.brands__view { margin-top:20px; mix-blend-mode:normal; }
+.brands__track { mix-blend-mode:multiply; animation-duration:72s; }
+.brands__track li { margin-right:32px; }
+@media (min-width:768px) {
+  .hero__content { max-width:1296px; margin-inline:auto; } /* 좌우 여백 48을 뺀 내용 폭 1200 */
+  .hero__title { font-size:clamp(50px,4.58vw,76px); }
+  .brands { margin-top:clamp(140px,9vw,180px); padding:88px 0 72px; }
+  .brands__title { font-size:clamp(42px,3.6vw,56px); line-height:1.2; letter-spacing:-.035em; }
+  .brands__view { margin-top:28px; }
+  .brands__track { animation-duration:84s; }
+  .brands__track li { margin-right:64px; }
+}

@@ -10,6 +10,8 @@
   var twins = all('[data-twin]'); // 같은 주인공을 두 겹으로 나눠 그린 장(셀리맥스)은 똑같이 움직임
   // 틀 안에서 자르는 장(셀리맥스)의 긴 리본이 옆 장 위에 남지 않도록, 두 장의 경계선에서 함께 자름
   var lanes = all('.lane--in').map(function (l) { return { el: l, i: +l.querySelector('[data-twin]').getAttribute('data-twin') }; });
+  // 발이 배경의 땅을 딛고 있는 장(Healing Sound)은 배경과 한 몸으로 넘어가고, 마우스에는 발을 축으로 몸만 살짝 기움
+  var stand = figs.map(function (f) { return f.querySelector('.sink--healing'); });
   function near(i) { return ((i - pos + n / 2) % n + n) % n - n / 2; } // 가운데에서 떨어진 거리(-n/2 ~ n/2)
   function draw() {
     for (var i = 0; i < n; i++) {
@@ -18,8 +20,9 @@
       if (!on) { continue; }
       // 오른쪽에서 들어오는 장이 위를 덮고, 나가는 장은 절반 속도로 물러남
       backs[i].style.zIndex = d > 0 ? 2 : 1;
-      backs[i].style.transform = 'translate3d(' + (d > 0 ? d * w : d * w * 0.45).toFixed(1) + 'px,0,0)';
-      figs[i].style.transform = 'translate3d(' + (d * w * 1.25 + sx * 12).toFixed(1) + 'px,' + (sy * 7).toFixed(1) + 'px,0) rotate(' + (d * 5).toFixed(2) + 'deg)';
+      backs[i].style.transform = 'translate3d(' + (d > 0 || stand[i] ? d * w : d * w * 0.45).toFixed(1) + 'px,0,0)';
+      if (stand[i]) { stand[i].style.rotate = (sx * 0.45).toFixed(3) + 'deg'; }
+      figs[i].style.transform = stand[i] ? 'translate3d(' + (d * w).toFixed(1) + 'px,0,0)' : 'translate3d(' + (d * w * 1.25 + sx * 12).toFixed(1) + 'px,' + (sy * 7).toFixed(1) + 'px,0) rotate(' + (d * 5).toFixed(2) + 'deg)';
       texts[i].style.transform = 'translate3d(' + (d * w * 0.3).toFixed(1) + 'px,0,0)';
       texts[i].style.opacity = Math.max(0, 1 - a * 3.4).toFixed(3);
     }

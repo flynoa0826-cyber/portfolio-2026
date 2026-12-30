@@ -252,3 +252,6 @@
   .is-rows .brands__view { position:absolute; width:1px; height:1px; margin:0; overflow:hidden; clip-path:inset(50%); }
   .is-rows .brands__track { animation:none; }
 }
+
+/* 모바일: 빌보드와 라벨 사이를 버튼 아래(.brands의 margin-top 96px)와 같게 함 */
+@media (max-width:767.98px) { .hero__content { padding-top:96px; } }

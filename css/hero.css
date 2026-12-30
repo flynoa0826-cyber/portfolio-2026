@@ -174,6 +174,7 @@
 .brands { margin-top:96px; padding:56px 0 40px; background:#f4f4f4; }
 .brands__head { padding:0 16px; text-align:left; }
 .brands__head .title b { color:var(--point); font-weight:800; }
+.brands__copy { margin-top:16px; font-size:16px; line-height:1.65; color:var(--gray); }
 .brands__fields { display:none; } /* 휴대폰은 로고만으로 충분해 글을 줄임 */
 .brands__view { margin-top:24px; mix-blend-mode:normal; }
 .brands__track { mix-blend-mode:multiply; animation-duration:72s; }
@@ -182,18 +183,14 @@
   .hero__content { max-width:1296px; margin-inline:auto; } /* 좌우 여백 48을 뺀 내용 폭 1200 */
   .hero__title { font-size:clamp(50px,4.58vw,76px); }
   .brands { margin-top:clamp(140px,9vw,180px); padding:88px 0 72px; }
-  .brands__head { display:grid; grid-template-columns:1fr; gap:48px; max-width:1296px; margin-inline:auto; padding:0 48px; }
-  .brands__fields { display:grid; grid-template-columns:repeat(4,1fr); gap:28px 24px; margin:0; }
+  .brands__head { max-width:1296px; margin-inline:auto; padding:0 48px; }
+  .brands__fields { display:grid; grid-template-columns:repeat(4,1fr); gap:28px 24px; margin:64px 0 0; }
+  .brands__copy { margin-top:24px; font-size:20px; }
   .brands__fields > div { padding-top:16px; border-top:1px solid var(--line); }
-  .brands__fields dt { font-size:18px; font-weight:700; line-height:24px; }
+  .brands__fields dt { font-size:20px; font-weight:700; line-height:28px; }
   .brands__fields dd { margin:6px 0 0; font-size:16px; line-height:1.55; color:var(--gray); }
-  .brands__view { margin-top:40px; }
+  .brands__view { margin-top:48px; }
   .brands__track { animation-duration:84s; }
   .brands__track li { margin-right:64px; }
-}
-@media (min-width:1200px) {
-  .brands__head { grid-template-columns:1fr 520px; align-items:end; }
-  .brands__fields { grid-template-columns:1fr 1fr; }
-  .brands__head .title { font-size:clamp(46px,3.6vw,60px); }
 }
 @media (min-width:768px) and (max-width:1199px) { .brands__fields { grid-template-columns:1fr 1fr; } }

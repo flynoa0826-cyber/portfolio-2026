@@ -104,10 +104,12 @@
 @keyframes show-fig { from { opacity:0; scale:.86; translate:0 8cqh; } }
 @keyframes show-text { from { opacity:0; translate:0 24px; } }
 
+/* PC·태블릿: 슬로건 영역의 위 여백(빌보드와 라벨 사이)과 아래 여백(글과 다음 영역 사이)은 이 값(--intro) 하나로 함께 조절. 모바일은 --chap */
 @media (min-width:768px) {
+  :root { --intro:clamp(140px,9vw,180px); }
   .hero { padding-top:132px; --gap:clamp(48px,6.8svh,76px); --out:32px; }
   .hero__bill { height:calc(100svh - 132px - 118px); min-height:530px; max-height:1080px; }
-  .hero__content { padding:36px 16px 0; }
+  .hero__content { padding:var(--intro) 16px 0; }
   .hero__labels { margin-bottom:28px; }
   .hero__chip { background:var(--sand); backdrop-filter:none; -webkit-backdrop-filter:none; }
   .show { inset:var(--gap) 40px 40px; --r:32px; --cut:calc(50cqw - 37cqh); }
@@ -160,7 +162,7 @@
   .deco img:nth-child(5) { left:calc(var(--pig) + 32 * var(--q)); top:3cqh; width:calc(6 * var(--q)); rotate:24deg; }
   .deco img:nth-child(6) { left:93cqw; right:auto; top:52cqh; width:calc(10 * var(--q)); }
 }
-@media (min-width:1360px) { .hero__content { display:grid; grid-template-columns:1fr auto; align-items:end; } .hero__labels { grid-column:1/-1; } }
+@media (min-width:1360px) { .hero__content { display:grid; grid-template-columns:1fr auto; align-items:end; row-gap:0; } .hero__labels { grid-column:1/-1; } } /* row-gap 0: 라벨과 제목 사이가 좁은 창과 같은 28px이 되게 함 */
 /* 태블릿 폭: 글자를 줄이고 뒤쪽 화면과 장식을 덜어 주인공과 글이 겹치지 않게 함 */
 @media (min-width:768px) and (max-width:1099.98px) {
   .show { inset:var(--gap) 28px 28px; --fs:40px; } .show__back,.show__fig { --dc:min(74cqw,192cqh); }
@@ -191,7 +193,7 @@
 @media (min-width:768px) {
   .hero__content { max-width:1232px; margin-inline:auto; } /* 좌우 여백 16을 뺀 내용 폭 1200 */
   .hero__title { font-size:clamp(50px,4.58vw,76px); }
-  .brands { margin-top:clamp(140px,9vw,180px); padding:88px 0 72px; }
+  .brands { margin-top:var(--intro); padding:88px 0 72px; }
   .brands__head { max-width:1280px; margin-inline:auto; padding:0 40px; }
   .brands__copy { margin-top:24px; font-size:20px; }
   .brands__fields { display:grid; grid-template-columns:repeat(4,1fr); gap:28px 24px; margin:64px 0 0; }
@@ -297,3 +299,6 @@
 
 /* 소개: 다른 영역과 같은 머리말(라벨, 제목, 설명) 구조. 숫자와의 간격은 .head가 맡음 */
 .about .stats { margin-top:0; }
+
+/* PC·태블릿 포트폴리오: 양쪽 열이 내려가는 거리(js/v8.js, 목록 폭의 1/4)만큼 정확히 비워, 창 폭과 관계없이 아래 여백이 위 여백과 같은 140px이 되게 함 */
+@media (min-width:768px) { .works { padding-bottom:25%; } }

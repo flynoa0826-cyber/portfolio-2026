@@ -302,3 +302,9 @@
 
 /* PC·태블릿 포트폴리오: 양쪽 열이 내려가는 거리(js/v8.js, 목록 폭의 1/4)만큼 정확히 비워, 창 폭과 관계없이 아래 여백이 위 여백과 같은 140px이 되게 함 */
 @media (min-width:768px) { .works { padding-bottom:25%; } }
+
+/* 문구 줄바꿈: 한 단어만 다음 줄로 떨어지지 않게 함. .nb는 괄호와 조사처럼 떨어지면 안 되는 말을 묶음 */
+.nb { white-space:nowrap; }
+.lead,.body,.h-card,.brands__copy,.row__desc,.row__proof,.work__desc { text-wrap:pretty; }
+.steps .body { text-wrap:balance; }
+@media (min-width:768px) { .row__proof { line-height:1.6; } } /* 두 줄이 되어도 옆의 설명과 줄 간격이 같게 함 */

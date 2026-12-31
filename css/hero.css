@@ -107,7 +107,7 @@
 @media (min-width:768px) {
   .hero { padding-top:132px; --gap:clamp(48px,6.8svh,76px); --out:32px; }
   .hero__bill { height:calc(100svh - 132px - 118px); min-height:530px; max-height:1080px; }
-  .hero__content { padding:36px 48px 0; }
+  .hero__content { padding:36px 16px 0; }
   .hero__labels { margin-bottom:28px; }
   .hero__chip { background:var(--sand); backdrop-filter:none; -webkit-backdrop-filter:none; }
   .show { inset:var(--gap) 40px 40px; --r:32px; --cut:calc(50cqw - 37cqh); }
@@ -189,10 +189,10 @@
 .brands__track { mix-blend-mode:multiply; animation-duration:72s; }
 .brands__track li { margin-right:32px; }
 @media (min-width:768px) {
-  .hero__content { max-width:1296px; margin-inline:auto; } /* 좌우 여백 48을 뺀 내용 폭 1200 */
+  .hero__content { max-width:1232px; margin-inline:auto; } /* 좌우 여백 16을 뺀 내용 폭 1200 */
   .hero__title { font-size:clamp(50px,4.58vw,76px); }
   .brands { margin-top:clamp(140px,9vw,180px); padding:88px 0 72px; }
-  .brands__head { max-width:1296px; margin-inline:auto; padding:0 48px; }
+  .brands__head { max-width:1280px; margin-inline:auto; padding:0 40px; }
   .brands__copy { margin-top:24px; font-size:20px; }
   .brands__fields { display:grid; grid-template-columns:repeat(4,1fr); gap:28px 24px; margin:64px 0 0; }
   .brands__fields > div { padding-top:16px; border-top:1px solid var(--line); }
@@ -206,7 +206,7 @@
 /* 로고 줄도 글과 같은 1200 선 안에 두고, 양 끝은 서서히 사라지게 함 */
 @media (min-width:768px) {
   .brands { padding:96px 0; }
-  .brands__view { background:#f4f4f4; width:min(1200px,100% - 96px); margin:56px auto 0; -webkit-mask:linear-gradient(90deg,#0000,#000 72px,#000 calc(100% - 72px),#0000); mask:linear-gradient(90deg,#0000,#000 72px,#000 calc(100% - 72px),#0000); }
+  .brands__view { background:#f4f4f4; width:min(1200px,100% - 80px); margin:56px auto 0; -webkit-mask:linear-gradient(90deg,#0000,#000 72px,#000 calc(100% - 72px),#0000); mask:linear-gradient(90deg,#0000,#000 72px,#000 calc(100% - 72px),#0000); }
 }
 @media (min-width:768px) and (max-width:1099px) { .brands__fields { grid-template-columns:1fr 1fr; } }
 /* PC: 타이틀 오른쪽에 첫 화면처럼 비스듬히 흐르는 로고 벽 (js/hero.js 끝에서 만듦). 태블릿과 휴대폰은 위의 한 줄 흐름 */
@@ -294,3 +294,6 @@
 
 /* 모바일: 작업물 사이의 1px 선. 간격 63px의 가운데(위아래 31px)에 놓고 좌우 16px은 비움(영역 여백과 같음). 마지막 작업물 아래에는 없음 */
 @media (max-width:767.98px) { .works { gap:63px; } .work:not(:last-child)::after { content:""; position:absolute; left:0; right:0; bottom:-32px; height:1px; background:var(--line); opacity:.5; } }
+
+/* 소개: 다른 영역과 같은 머리말(라벨, 제목, 설명) 구조. 숫자와의 간격은 .head가 맡음 */
+.about .stats { margin-top:0; }
